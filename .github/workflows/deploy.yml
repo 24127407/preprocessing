@@ -24,6 +24,9 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Prepare and verify datasets
+        run: python src/prepare_data.py
+
       - name: Build Jupyter Book
         run: jupyter-book build book/
 
