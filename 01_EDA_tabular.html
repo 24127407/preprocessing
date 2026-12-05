@@ -742,10 +742,11 @@ Tỷ lệ mất cân bằng lớp : 3.15 : 1 (&lt;=50K: 75.92% | &gt;50K: 24.08%
 <p>Lựa chọn kiểm định theo cỡ mẫu <span class="math notranslate nohighlight">\(n\)</span>:</p>
 <ul class="simple">
 <li><p><strong>Shapiro–Wilk (<span class="math notranslate nohighlight">\(n \le 5{,}000\)</span>):</strong> Tính thống kê <span class="math notranslate nohighlight">\(W = \dfrac{\left(\sum_{i=1}^{n} a_i x_{(i)}\right)^2}{\sum_{i=1}^{n} (x_i - \bar{x})^2}\)</span>, rất nhạy với sai lệch ở đuôi nhưng dễ bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span> quá mức khi <span class="math notranslate nohighlight">\(n\)</span> lớn.</p></li>
-<li><p><strong>D’Agostino–Pearson (<span class="math notranslate nohighlight">\(n &gt; 5{,}000\)</span>):</strong> Kết hợp chuẩn hóa độ lệch (<span class="math notranslate nohighlight">\(g_1\)</span>) và độ nhọn (<span class="math notranslate nohighlight">\(g_2\)</span>) thành thống kê tổng hợp <span class="math notranslate nohighlight">\(K^2\)</span>:
-$<span class="math notranslate nohighlight">\(K^2 = Z^2(g_1) + Z^2(g_2) \;\xrightarrow{d}\; \chi^2_2 \quad \text{dưới } H_0\)</span><span class="math notranslate nohighlight">\(
-trong đó \)</span>g_1 = \dfrac{\frac{1}{n}\sum (x_i - \bar{x})^3}{s^3}<span class="math notranslate nohighlight">\( là hệ số bất đối xứng (skewness) và \)</span>g_2 = \dfrac{\frac{1}{n}\sum (x_i - \bar{x})^4}{s^4} - 3$ là hệ số nhọn dư (excess kurtosis).</p></li>
+<li><p><strong>D’Agostino–Pearson (<span class="math notranslate nohighlight">\(n &gt; 5{,}000\)</span>):</strong> Kết hợp chuẩn hóa độ lệch (<span class="math notranslate nohighlight">\(g_1\)</span>) và độ nhọn (<span class="math notranslate nohighlight">\(g_2\)</span>) thành thống kê tổng hợp <span class="math notranslate nohighlight">\(K^2\)</span>:</p></li>
 </ul>
+<div class="math notranslate nohighlight">
+\[K^2 = Z^2(g_1) + Z^2(g_2) \;\xrightarrow{d}\; \chi^2_2 \quad \text{dưới } H_0\]</div>
+<p>trong đó <span class="math notranslate nohighlight">\(g_1 = \dfrac{\frac{1}{n}\sum (x_i - \bar{x})^3}{s^3}\)</span> là hệ số bất đối xứng (skewness) và <span class="math notranslate nohighlight">\(g_2 = \dfrac{\frac{1}{n}\sum (x_i - \bar{x})^4}{s^4} - 3\)</span> là hệ số nhọn dư (excess kurtosis).</p>
 <p>Do cỡ mẫu của Adult Census Income là <span class="math notranslate nohighlight">\(n = 32{,}561 &gt; 5{,}000\)</span>, ta sử dụng kiểm định <strong>D’Agostino–Pearson</strong> với mức ý nghĩa <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>. Nếu <span class="math notranslate nohighlight">\(\text{p-value} &lt; 0.05\)</span>, ta bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span> và kết luận thuộc tính <strong>không chuẩn</strong>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -941,11 +942,15 @@ trong đó \)</span>g_1 = \dfrac{\frac{1}{n}\sum (x_i - \bar{x})^3}{s^3}<span cl
 <h3>3.1. Cơ sở lý thuyết và công thức toán học<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>Để đánh giá mức độ liên hệ tuyến tính, liên hệ đơn điệu và phát hiện đa cộng tuyến (multicollinearity) giữa các thuộc tính, ta tính đồng thời hai hệ số tương quan:</p>
 <ul class="simple">
-<li><p><strong>Hệ số tương quan Pearson (<span class="math notranslate nohighlight">\(r\)</span>):</strong> Đo mức độ tương quan <strong>tuyến tính</strong> giữa hai biến liên tục <span class="math notranslate nohighlight">\(X, Y\)</span>:
-$<span class="math notranslate nohighlight">\(r_{XY} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2} \sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}\)</span>$</p></li>
-<li><p><strong>Hệ số tương quan hạng Spearman (<span class="math notranslate nohighlight">\(\rho\)</span>):</strong> Đo mức độ tương quan <strong>đơn điệu</strong> dựa trên hạng (rank) <span class="math notranslate nohighlight">\(R(x_i), R(y_i)\)</span>, nhờ đó kháng ngoại lai và không đòi hỏi giả định tuyến tính hay phân phối chuẩn:
-$<span class="math notranslate nohighlight">\(\rho_{XY} = \text{corr}\big(R(X), R(Y)\big)\)</span>$</p></li>
+<li><p><strong>Hệ số tương quan Pearson (<span class="math notranslate nohighlight">\(r\)</span>):</strong> Đo mức độ tương quan <strong>tuyến tính</strong> giữa hai biến liên tục <span class="math notranslate nohighlight">\(X, Y\)</span>:</p></li>
 </ul>
+<div class="math notranslate nohighlight">
+\[r_{XY} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2} \sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}\]</div>
+<ul class="simple">
+<li><p><strong>Hệ số tương quan hạng Spearman (<span class="math notranslate nohighlight">\(\rho\)</span>):</strong> Đo mức độ tương quan <strong>đơn điệu</strong> dựa trên hạng (rank) <span class="math notranslate nohighlight">\(R(x_i), R(y_i)\)</span>, nhờ đó kháng ngoại lai và không đòi hỏi giả định tuyến tính hay phân phối chuẩn:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\rho_{XY} = \text{corr}\big(R(X), R(Y)\big)\]</div>
 <p>Ngưỡng cảnh báo đa cộng tuyến mạnh theo yêu cầu là <span class="math notranslate nohighlight">\(|r| &gt; 0.9\)</span> (hoặc <span class="math notranslate nohighlight">\(|\rho| &gt; 0.9\)</span>). Ngoài ra, vì tập dữ liệu có sự kết hợp giữa biến số và biến phân loại, ta kiểm tra thêm mối quan hệ cấu trúc giữa <code class="docutils literal notranslate"><span class="pre">education</span></code> (phân loại) và <code class="docutils literal notranslate"><span class="pre">education.num</span></code> (số) để phát hiện <strong>dư thừa tuyệt đối (exact redundancy)</strong>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1151,9 +1156,12 @@ Top 5 cặp tương quan Pearson mạnh nhất:
 <section id="phan-tich-ket-qua-tuong-quan-da-bien-de-xuat-xu-ly">
 <h3>3.2. Phân tích kết quả tương quan đa biến &amp; Đề xuất xử lý<a class="headerlink" href="#phan-tich-ket-qua-tuong-quan-da-bien-de-xuat-xu-ly" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Không có đa cộng tuyến mạnh giữa các biến số (<span class="math notranslate nohighlight">\(|r| &gt; 0.9\)</span>):</strong> Cả Pearson và Spearman đều ghi nhận <strong>0 cặp</strong> vượt ngưỡng 0.9. Mối liên hệ lớn nhất chỉ ở mức yếu–trung bình:</p></li>
+<li><p><strong>Không có đa cộng tuyến mạnh giữa các biến số (<span class="math notranslate nohighlight">\(|r| &gt; 0.9\)</span>):</strong> Cả Pearson và Spearman đều ghi nhận <strong>0 cặp</strong> vượt ngưỡng 0.9. Mối liên hệ lớn nhất chỉ ở mức yếu–trung bình:</p>
+<ul>
 <li><p>Ở <strong>Pearson</strong>: <code class="docutils literal notranslate"><span class="pre">education.num</span></code> – <code class="docutils literal notranslate"><span class="pre">hours.per.week</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.148\)</span>) và <code class="docutils literal notranslate"><span class="pre">education.num</span></code> – <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.123\)</span>).</p></li>
 <li><p>Ở <strong>Spearman</strong>: <code class="docutils literal notranslate"><span class="pre">age</span></code> – <code class="docutils literal notranslate"><span class="pre">hours.per.week</span></code> (<span class="math notranslate nohighlight">\(\rho \approx 0.143\)</span>) và <code class="docutils literal notranslate"><span class="pre">education.num</span></code> – <code class="docutils literal notranslate"><span class="pre">hours.per.week</span></code> (<span class="math notranslate nohighlight">\(\rho \approx 0.167\)</span>).</p></li>
+</ul>
+</li>
 <li><p><strong>Sự khác biệt Pearson vs Spearman:</strong> Với cặp <code class="docutils literal notranslate"><span class="pre">age</span></code> – <code class="docutils literal notranslate"><span class="pre">hours.per.week</span></code>, Spearman (<span class="math notranslate nohighlight">\(\rho \approx 0.143\)</span>) cao hơn gấp đôi Pearson (<span class="math notranslate nohighlight">\(r \approx 0.069\)</span>). Điều này phản ánh mối quan hệ <strong>phi tuyến</strong> (số giờ làm tăng từ tuổi thanh niên đến trung niên rồi giảm mạnh ở tuổi nghỉ hưu) và sự ảnh hưởng của ngoại lai lên Pearson.</p></li>
 <li><p><strong>Phát hiện dư thừa cấu trúc quan trọng (<code class="docutils literal notranslate"><span class="pre">education</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">education.num</span></code>):</strong> Kiểm tra ánh xạ chéo cho thấy <code class="docutils literal notranslate"><span class="pre">education</span></code> (biến phân loại 16 mức) và <code class="docutils literal notranslate"><span class="pre">education.num</span></code> (biến số nguyên 1–16) có <strong>tương ứng 1–1 tuyệt đối</strong> (<code class="docutils literal notranslate"><span class="pre">is_edu_exact_redundant</span> <span class="pre">=</span> <span class="pre">True</span></code>). Nếu giữ đồng thời cả hai cột và áp dụng One-Hot Encoding cho <code class="docutils literal notranslate"><span class="pre">education</span></code>, ma trận đặc trưng sẽ bị <strong>đa cộng tuyến hoàn hảo (perfect multicollinearity, <span class="math notranslate nohighlight">\(\text{VIF} = \infty\)</span>)</strong>.</p></li>
 <li><p><strong>Đề xuất xử lý cho Chương 2:</strong> Loại bỏ cột phân loại <code class="docutils literal notranslate"><span class="pre">education</span></code> (giữ lại <code class="docutils literal notranslate"><span class="pre">education.num</span></code> đã mang sẵn thứ bậc số học) trong pipeline huấn luyện chính, đồng thời kiểm chứng hiện tượng tăng vọt VIF khi mã hóa biến phân loại ở Chương 2.</p></li>
@@ -1166,16 +1174,23 @@ Top 5 cặp tương quan Pearson mạnh nhất:
 <h3>4.1. Cơ sở lý thuyết: Cơ chế khuyết thiếu (MCAR, MAR, MNAR) và Little’s MCAR Test<a class="headerlink" href="#co-so-ly-thuyet-co-che-khuyet-thieu-mcar-mar-mnar-va-little-s-mcar-test" title="Link to this heading">#</a></h3>
 <p>Theo phân loại của Rubin (1976), cơ chế phát sinh giá trị khuyết thiếu gồm 3 loại:</p>
 <ol class="arabic simple">
-<li><p><strong>MCAR (Missing Completely At Random):</strong> Xác suất bị khuyết độc lập hoàn toàn với cả dữ liệu quan sát được <span class="math notranslate nohighlight">\(Y_{\text{obs}}\)</span> lẫn dữ liệu bị khuyết <span class="math notranslate nohighlight">\(Y_{\text{mis}}\)</span>:
-$<span class="math notranslate nohighlight">\(P(M \mid Y_{\text{obs}}, Y_{\text{mis}}) = P(M)\)</span>$</p></li>
-<li><p><strong>MAR (Missing At Random):</strong> Xác suất bị khuyết chỉ phụ thuộc vào các biến đã quan sát được <span class="math notranslate nohighlight">\(Y_{\text{obs}}\)</span>, không phụ thuộc trực tiếp vào giá trị bị khuyết <span class="math notranslate nohighlight">\(Y_{\text{mis}}\)</span>:
-$<span class="math notranslate nohighlight">\(P(M \mid Y_{\text{obs}}, Y_{\text{mis}}) = P(M \mid Y_{\text{obs}})\)</span>$</p></li>
+<li><p><strong>MCAR (Missing Completely At Random):</strong> Xác suất bị khuyết độc lập hoàn toàn với cả dữ liệu quan sát được <span class="math notranslate nohighlight">\(Y_{\text{obs}}\)</span> lẫn dữ liệu bị khuyết <span class="math notranslate nohighlight">\(Y_{\text{mis}}\)</span>:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[P(M \mid Y_{\text{obs}}, Y_{\text{mis}}) = P(M)\]</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>MAR (Missing At Random):</strong> Xác suất bị khuyết chỉ phụ thuộc vào các biến đã quan sát được <span class="math notranslate nohighlight">\(Y_{\text{obs}}\)</span>, không phụ thuộc trực tiếp vào giá trị bị khuyết <span class="math notranslate nohighlight">\(Y_{\text{mis}}\)</span>:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[P(M \mid Y_{\text{obs}}, Y_{\text{mis}}) = P(M \mid Y_{\text{obs}})\]</div>
+<ol class="arabic simple" start="3">
 <li><p><strong>MNAR (Missing Not At Random):</strong> Xác suất bị khuyết phụ thuộc trực tiếp vào chính giá trị chưa quan sát được <span class="math notranslate nohighlight">\(Y_{\text{mis}}\)</span> (hoặc yếu tố ẩn không có trong bảng).</p></li>
 </ol>
 <p><strong>Kiểm định Little’s MCAR Test (1988):</strong>
-Chia dữ liệu thành <span class="math notranslate nohighlight">\(J\)</span> mẫu hình khuyết thiếu (missingness patterns). Với mỗi mẫu hình <span class="math notranslate nohighlight">\(j\)</span> có cỡ mẫu <span class="math notranslate nohighlight">\(m_j\)</span>, vector trung bình quan sát <span class="math notranslate nohighlight">\(\bar{\mathbf{y}}_{\text{obs}, j}\)</span>, vector trung bình ước lượng toàn cục <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\mu}}_{\text{obs}, j}\)</span> và ma trận hiệp phương sai <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\Sigma}}_{\text{obs}, j}\)</span>, thống kê Little được định nghĩa là:
-$<span class="math notranslate nohighlight">\(d^2 = \sum_{j=1}^{J} m_j \left(\bar{\mathbf{y}}_{\text{obs}, j} - \hat{\boldsymbol{\mu}}_{\text{obs}, j}\right)^\top \hat{\boldsymbol{\Sigma}}_{\text{obs}, j}^{-1} \left(\bar{\mathbf{y}}_{\text{obs}, j} - \hat{\boldsymbol{\mu}}_{\text{obs}, j}\right) \;\sim\; \chi^2_{\text{df}}\)</span><span class="math notranslate nohighlight">\(
-với bậc tự do \)</span>\text{df} = \sum_{j=1}^{J} p_j - p<span class="math notranslate nohighlight">\(, trong đó \)</span>p_j<span class="math notranslate nohighlight">\( là số biến quan sát được trong mẫu hình \)</span>j<span class="math notranslate nohighlight">\( và \)</span>p$ là tổng số biến đưa vào kiểm định.</p>
+Chia dữ liệu thành <span class="math notranslate nohighlight">\(J\)</span> mẫu hình khuyết thiếu (missingness patterns). Với mỗi mẫu hình <span class="math notranslate nohighlight">\(j\)</span> có cỡ mẫu <span class="math notranslate nohighlight">\(m_j\)</span>, vector trung bình quan sát <span class="math notranslate nohighlight">\(\bar{\mathbf{y}}_{\text{obs}, j}\)</span>, vector trung bình ước lượng toàn cục <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\mu}}_{\text{obs}, j}\)</span> và ma trận hiệp phương sai <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\Sigma}}_{\text{obs}, j}\)</span>, thống kê Little được định nghĩa là:</p>
+<div class="math notranslate nohighlight">
+\[d^2 = \sum_{j=1}^{J} m_j \left(\bar{\mathbf{y}}_{\text{obs}, j} - \hat{\boldsymbol{\mu}}_{\text{obs}, j}\right)^\top \hat{\boldsymbol{\Sigma}}_{\text{obs}, j}^{-1} \left(\bar{\mathbf{y}}_{\text{obs}, j} - \hat{\boldsymbol{\mu}}_{\text{obs}, j}\right) \;\sim\; \chi^2_{\text{df}}\]</div>
+<p>với bậc tự do <span class="math notranslate nohighlight">\(\text{df} = \sum_{j=1}^{J} p_j - p\)</span>, trong đó <span class="math notranslate nohighlight">\(p_j\)</span> là số biến quan sát được trong mẫu hình <span class="math notranslate nohighlight">\(j\)</span> và <span class="math notranslate nohighlight">\(p\)</span> là tổng số biến đưa vào kiểm định.</p>
 <ul class="simple">
 <li><p><span class="math notranslate nohighlight">\(H_0\)</span>: Dữ liệu khuyết thiếu tuân theo cơ chế <strong>MCAR</strong>.</p></li>
 <li><p>Nếu <span class="math notranslate nohighlight">\(\text{p-value} &lt; 0.05\)</span>, ta bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span>, kết luận dữ liệu <strong>không phải MCAR</strong> (tức là MAR hoặc MNAR).</p></li>

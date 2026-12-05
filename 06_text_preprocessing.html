@@ -376,7 +376,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="chuong-3-kham-pha-tien-xu-ly-du-lieu-van-ban">
 <h1>Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản<a class="headerlink" href="#chuong-3-kham-pha-tien-xu-ly-du-lieu-van-ban" title="Link to this heading">#</a></h1>
-<p>Trong chương này, chúng ta triển khai toàn bộ quy trình <strong>Phân tích thống kê văn bản (Text EDA)</strong>, <strong>Pipeline làm sạch &amp; Tokenization</strong>, <strong>Chuẩn hóa từ vựng (Stop words, Stemming vs Lemmatization)</strong>, <strong>Vector hóa truyền thống (BoW, TF-IDF, Word2Vec)</strong> và phần ** Biểu diễn ngữ nghĩa bằng Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>)** trên tập dữ liệu <strong>IMDB Movie Reviews</strong> (20.000 mẫu phân tầng cân bằng 2 nhãn <code class="docutils literal notranslate"><span class="pre">neg</span></code> / <code class="docutils literal notranslate"><span class="pre">pos</span></code>).</p>
+<p>Trong chương này, chúng ta triển khai toàn bộ quy trình <strong>Phân tích thống kê văn bản (Text EDA)</strong>, <strong>Pipeline làm sạch &amp; Tokenization</strong>, <strong>Chuẩn hóa từ vựng (Stop words, Stemming vs Lemmatization)</strong>, <strong>Vector hóa truyền thống (BoW, TF-IDF, Word2Vec)</strong> và phần <strong>Biểu diễn ngữ nghĩa bằng Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>)</strong> trên tập dữ liệu <strong>IMDB Movie Reviews</strong> (20.000 mẫu phân tầng cân bằng 2 nhãn <code class="docutils literal notranslate"><span class="pre">neg</span></code> / <code class="docutils literal notranslate"><span class="pre">pos</span></code>).</p>
 <p>Mọi kỹ thuật đều tuân thủ chặt chẽ cấu trúc 3 phần <strong>(Lý thuyết &amp; Công thức <span class="math notranslate nohighlight">\(\rightarrow\)</span> Mã nguồn Python sạch, lưu biến rõ ràng <span class="math notranslate nohighlight">\(\rightarrow\)</span> Phân tích kết quả &amp; Nhận xét phê bình)</strong> và nguyên tắc <strong>chống rò rỉ dữ liệu (Anti-Leakage)</strong>: mọi từ điển (Tokenizer BPE, Vectorizer BoW/TF-IDF, Word2Vec) đều chỉ <code class="docutils literal notranslate"><span class="pre">fit</span></code> trên tập huấn luyện <code class="docutils literal notranslate"><span class="pre">Train</span></code> sau khi tách <code class="docutils literal notranslate"><span class="pre">Train</span> <span class="pre">/</span> <span class="pre">Test</span></code> phân tầng (<span class="math notranslate nohighlight">\(80/20\)</span>).</p>
 <section id="phan-tich-thong-ke-van-ban-text-eda-kiem-dinh-dinh-luat-zipf">
 <h2>1. Phân tích Thống kê Văn bản (Text EDA) &amp; Kiểm định Định luật Zipf<a class="headerlink" href="#phan-tich-thong-ke-van-ban-text-eda-kiem-dinh-dinh-luat-zipf" title="Link to this heading">#</a></h2>
@@ -384,17 +384,24 @@ document.write(`
 <h3>1.1. Cơ sở lý thuyết và công thức toán học<a class="headerlink" href="#co-so-ly-thuyet-va-cong-thuc-toan-hoc" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Kiểm định Mann–Whitney U (so sánh độ dài văn bản theo lớp):</strong>
-Độ dài văn bản (số từ và số ký tự) thường lệch phải mạnh nên không phù hợp dùng t-test tham số. Kiểm định phi tham số <strong>Mann–Whitney U</strong> kiểm tra <span class="math notranslate nohighlight">\(H_0\)</span>: phân phối độ dài giữa hai lớp <code class="docutils literal notranslate"><span class="pre">neg</span></code> (<span class="math notranslate nohighlight">\(n_1\)</span>) và <code class="docutils literal notranslate"><span class="pre">pos</span></code> (<span class="math notranslate nohighlight">\(n_2\)</span>) là như nhau:
-$<span class="math notranslate nohighlight">\(U = n_1 n_2 + \frac{n_1(n_1 + 1)}{2} - R_1\)</span><span class="math notranslate nohighlight">\(
-trong đó \)</span>R_1$ là tổng hạng (rank sum) của nhóm 1.</p></li>
-<li><p><strong>Độ đa dạng từ vựng – Type–Token Ratio (TTR):</strong>
-$<span class="math notranslate nohighlight">\(\text{TTR} = \frac{|V|}{N_{\text{tokens}}}\)</span><span class="math notranslate nohighlight">\(
-với \)</span>|V|<span class="math notranslate nohighlight">\( là số từ duy nhất (*types*) và \)</span>N_{\text{tokens}}$ là tổng số lượt xuất hiện từ (<em>tokens</em>). Do TTR phụ thuộc vào cỡ văn bản, ta báo cáo cả <strong>TTR toàn cục (Corpus TTR)</strong> và <strong>TTR trung bình theo tài liệu (Mean Document TTR)</strong>.</p></li>
-<li><p><strong>Định luật Zipf (Zipf’s Law):</strong>
-Trong ngôn ngữ tự nhiên, tần suất <span class="math notranslate nohighlight">\(f(r)\)</span> của từ đứng hạng <span class="math notranslate nohighlight">\(r\)</span> tỷ lệ nghịch với hạng của nó:
-$<span class="math notranslate nohighlight">\(f(r) \approx \frac{C}{r^{\alpha}} \;\Longleftrightarrow\; \log_{10} f(r) \approx \log_{10} C - \alpha \log_{10} r\)</span><span class="math notranslate nohighlight">\(
-với hệ số mũ lý thuyết \)</span>\alpha \approx 1.0<span class="math notranslate nohighlight">\(. Ta khớp hồi quy tuyến tính trên đồ thị \)</span>\log_{10}(\text{rank}) \text{ vs } \log_{10}(\text{frequency})<span class="math notranslate nohighlight">\( và đánh giá hệ số góc \)</span>-\alpha<span class="math notranslate nohighlight">\( cùng hệ số xác định \)</span>R^2$.</p></li>
+Độ dài văn bản (số từ và số ký tự) thường lệch phải mạnh nên không phù hợp dùng t-test tham số. Kiểm định phi tham số <strong>Mann–Whitney U</strong> kiểm tra <span class="math notranslate nohighlight">\(H_0\)</span>: phân phối độ dài giữa hai lớp <code class="docutils literal notranslate"><span class="pre">neg</span></code> (<span class="math notranslate nohighlight">\(n_1\)</span>) và <code class="docutils literal notranslate"><span class="pre">pos</span></code> (<span class="math notranslate nohighlight">\(n_2\)</span>) là như nhau:</p></li>
 </ol>
+<div class="math notranslate nohighlight">
+\[U = n_1 n_2 + \frac{n_1(n_1 + 1)}{2} - R_1\]</div>
+<p>trong đó <span class="math notranslate nohighlight">\(R_1\)</span> là tổng hạng (rank sum) của nhóm 1.</p>
+<ol class="arabic simple" start="2">
+<li><p><strong>Độ đa dạng từ vựng – Type–Token Ratio (TTR):</strong></p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\text{TTR} = \frac{|V|}{N_{\text{tokens}}}\]</div>
+<p>với <span class="math notranslate nohighlight">\(|V|\)</span> là số từ duy nhất (<em>types</em>) và <span class="math notranslate nohighlight">\(N_{\text{tokens}}\)</span> là tổng số lượt xuất hiện từ (<em>tokens</em>). Do TTR phụ thuộc vào cỡ văn bản, ta báo cáo cả <strong>TTR toàn cục (Corpus TTR)</strong> và <strong>TTR trung bình theo tài liệu (Mean Document TTR)</strong>.</p>
+<ol class="arabic simple" start="3">
+<li><p><strong>Định luật Zipf (Zipf’s Law):</strong>
+Trong ngôn ngữ tự nhiên, tần suất <span class="math notranslate nohighlight">\(f(r)\)</span> của từ đứng hạng <span class="math notranslate nohighlight">\(r\)</span> tỷ lệ nghịch với hạng của nó:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[f(r) \approx \frac{C}{r^{\alpha}} \;\Longleftrightarrow\; \log_{10} f(r) \approx \log_{10} C - \alpha \log_{10} r\]</div>
+<p>với hệ số mũ lý thuyết <span class="math notranslate nohighlight">\(\alpha \approx 1.0\)</span>. Ta khớp hồi quy tuyến tính trên đồ thị <span class="math notranslate nohighlight">\(\log_{10}(\text{rank}) \text{ vs } \log_{10}(\text{frequency})\)</span> và đánh giá hệ số góc <span class="math notranslate nohighlight">\(-\alpha\)</span> cùng hệ số xác định <span class="math notranslate nohighlight">\(R^2\)</span>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -1156,6 +1163,9 @@ Top 16–50 Positive: ['for', 'was', 'film', 'but', 'movie', 'you', 'on', 'his',
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -1223,14 +1233,20 @@ Top 16–50 Positive: ['for', 'was', 'film', 'but', 'movie', 'you', 'on', 'his',
 <section id="phan-tich-ket-qua-lam-sach-so-sanh-4-chien-luoc-tokenization">
 <h3>2.2. Phân tích kết quả Làm sạch &amp; So sánh 4 Chiến lược Tokenization<a class="headerlink" href="#phan-tich-ket-qua-lam-sach-so-sanh-4-chien-luoc-tokenization" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Tác động mạnh mẽ của Pipeline làm sạch 5 bước:</strong></p></li>
+<li><p><strong>Tác động mạnh mẽ của Pipeline làm sạch 5 bước:</strong></p>
+<ul>
 <li><p>Kích thước từ vựng giảm mạnh từ <strong><code class="docutils literal notranslate"><span class="pre">244.628</span></code></strong> (Raw) <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">219.780</span></code> (<strong>-10.16%</strong> sau Lowercase) <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">206.393</span></code> (<strong>-15.63%</strong> sau xóa HTML/URL/&#64;/#) <span class="math notranslate nohighlight">\(\rightarrow\)</span> <strong><code class="docutils literal notranslate"><span class="pre">73.219</span></code></strong> (<strong>-70.07%</strong> sau lọc ký tự đặc biệt &amp; số). Việc cắt bỏ hơn 70% token nhiễu (chủ yếu do dấu câu dính vào từ như <code class="docutils literal notranslate"><span class="pre">&quot;movie.&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;great!&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;&lt;br</span> <span class="pre">/&gt;&quot;</span></code>) làm sạch không gian từ vựng cực kỳ hiệu quả.</p></li>
 <li><p>Độ dài trung bình giảm từ <code class="docutils literal notranslate"><span class="pre">230.46</span></code> xuống <code class="docutils literal notranslate"><span class="pre">228.18</span></code> từ sau khi xóa thẻ <code class="docutils literal notranslate"><span class="pre">&lt;br</span> <span class="pre">/&gt;</span></code>, rồi tăng nhẹ lên <code class="docutils literal notranslate"><span class="pre">233.50</span></code> từ ở bước 3 do tách các cụm nối bằng gạch ngang/dấu gạch chéo (ví dụ <code class="docutils literal notranslate"><span class="pre">&quot;action-packed&quot;</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">&quot;action&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;packed&quot;</span></code>).</p></li>
-<li><p><strong>Đánh đổi giữa 4 chiến lược Tokenization (trên tập Test 4.000 mẫu):</strong></p></li>
+</ul>
+</li>
+<li><p><strong>Đánh đổi giữa 4 chiến lược Tokenization (trên tập Test 4.000 mẫu):</strong></p>
+<ul>
 <li><p><strong>Sentence-level (NLTK):</strong> Vocab size khổng lồ (<code class="docutils literal notranslate"><span class="pre">191.166</span></code> câu), <strong>Test OOV = <code class="docutils literal notranslate"><span class="pre">96.46%</span></code></strong>, độ dài trung bình <code class="docutils literal notranslate"><span class="pre">12.38</span></code> câu/review — chứng tỏ câu nguyên vẹn hầu như không lặp lại giữa Train và Test.</p></li>
 <li><p><strong>Word-level (NLTK):</strong> Vocab size <code class="docutils literal notranslate"><span class="pre">64.073</span></code>, độ dài gọn (<code class="docutils literal notranslate"><span class="pre">236.30</span></code> tokens), nhưng vẫn còn <strong>Test OOV = <code class="docutils literal notranslate"><span class="pre">0.88%</span></code></strong> (tên riêng, từ ghép hiếm, lỗi chính tả).</p></li>
 <li><p><strong>Character-level:</strong> Vocab siêu nhỏ (<code class="docutils literal notranslate"><span class="pre">28</span></code> ký tự) và <strong>Test OOV = <code class="docutils literal notranslate"><span class="pre">0.00%</span></code></strong>, nhưng độ dài chuỗi phình to gấp <strong>5.3 lần</strong> word-level (<code class="docutils literal notranslate"><span class="pre">1.260.18</span></code> tokens/review).</p></li>
 <li><p><strong>Subword BPE (HuggingFace, <span class="math notranslate nohighlight">\(V=10{,}000\)</span>):</strong> Đạt điểm cân bằng tối ưu — cắt giảm <strong>84.4%</strong> kích thước từ vựng so với Word-level (<code class="docutils literal notranslate"><span class="pre">10.000</span></code> vs <code class="docutils literal notranslate"><span class="pre">64.073</span></code>), đưa <strong>Test OOV về đúng <code class="docutils literal notranslate"><span class="pre">0.0000%</span></code></strong>, trong khi độ dài chuỗi trung bình chỉ tăng nhẹ <strong>10.3%</strong> (<code class="docutils literal notranslate"><span class="pre">260.64</span></code> vs <code class="docutils literal notranslate"><span class="pre">236.30</span></code>). Trên câu mẫu, từ hiếm <code class="docutils literal notranslate"><span class="pre">&quot;breathtakingly&quot;</span></code> được tách thông minh thành <code class="docutils literal notranslate"><span class="pre">['breath',</span> <span class="pre">'tak',</span> <span class="pre">'ingly']</span></code>.</p></li>
+</ul>
+</li>
 </ul>
 </section>
 </section>
@@ -1254,10 +1270,11 @@ Stop words (<code class="docutils literal notranslate"><span class="pre">the</sp
 <ul class="simple">
 <li><p><strong>Porter Stemmer</strong> và <strong>Snowball Stemmer:</strong> Cắt hậu tố dựa trên luật hình thái (nhanh nhưng đôi khi tạo gốc từ không có nghĩa hoặc gộp nhầm từ khác nghĩa — <em>over-stemming</em>).</p></li>
 <li><p><strong>WordNet Lemmatizer:</strong> Tra cứu từ điển hình thái để đưa về từ gốc hợp lệ (<em>lemma</em>).</p></li>
-<li><p><strong>Collision Rate (Tỷ lệ va chạm gốc từ):</strong> Tỷ lệ các từ gốc khác nhau bị ánh xạ về cùng một dạng chuẩn hóa:
-$<span class="math notranslate nohighlight">\(\text{Collision Rate} = 1 - \frac{|V_{\text{after}}|}{|V_{\text{before}}|}\)</span>$
-Đánh giá hiệu năng phân loại bằng <strong>Logistic Regression 5-Fold Cross-Validation (F1-score)</strong> trên tập <code class="docutils literal notranslate"><span class="pre">Train</span></code>.</p></li>
+<li><p><strong>Collision Rate (Tỷ lệ va chạm gốc từ):</strong> Tỷ lệ các từ gốc khác nhau bị ánh xạ về cùng một dạng chuẩn hóa:</p></li>
 </ul>
+<div class="math notranslate nohighlight">
+\[\text{Collision Rate} = 1 - \frac{|V_{\text{after}}|}{|V_{\text{before}}|}\]</div>
+<p>Đánh giá hiệu năng phân loại bằng <strong>Logistic Regression 5-Fold Cross-Validation (F1-score)</strong> trên tập <code class="docutils literal notranslate"><span class="pre">Train</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># --- PHẦN 3A: STOP WORDS REMOVAL ---</span>
@@ -1356,24 +1373,24 @@ $<span class="math notranslate nohighlight">\(\text{Collision Rate} = 1 - \frac{
       <td>Giữ nguyên (Keep Stop words)</td>
       <td>66474</td>
       <td>0.000811</td>
-      <td>0.8355</td>
-      <td>0.8301</td>
+      <td>0.8373</td>
+      <td>0.8319</td>
     </tr>
     <tr>
       <th>1</th>
       <td>Bỏ Stop words NLTK mặc định</td>
       <td>66322</td>
       <td>0.000739</td>
-      <td>0.8500</td>
-      <td>0.8467</td>
+      <td>0.8505</td>
+      <td>0.8471</td>
     </tr>
     <tr>
       <th>2</th>
       <td>Bỏ Stop words (Giữ từ phủ định)</td>
       <td>66344</td>
       <td>0.000753</td>
-      <td>0.8515</td>
-      <td>0.8480</td>
+      <td>0.8512</td>
+      <td>0.8479</td>
     </tr>
   </tbody>
 </table>
@@ -1492,8 +1509,8 @@ $<span class="math notranslate nohighlight">\(\text{Collision Rate} = 1 - \frac{
       <td>66344</td>
       <td>66344</td>
       <td>0.00</td>
-      <td>0.8843</td>
-      <td>0.0026</td>
+      <td>0.8835</td>
+      <td>0.0025</td>
     </tr>
     <tr>
       <th>1</th>
@@ -1524,19 +1541,25 @@ $<span class="math notranslate nohighlight">\(\text{Collision Rate} = 1 - \frac{
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/2e9e8189ca398635f7906a1a59cc6f838eac25ca7899feee7fa8794d5cc332f1.png" src="_images/2e9e8189ca398635f7906a1a59cc6f838eac25ca7899feee7fa8794d5cc332f1.png" />
+</div></div><img alt="_images/44a71cf491f7816815c058793369d1a34cfde8b97f23a67cefbec176a337706c.png" src="_images/44a71cf491f7816815c058793369d1a34cfde8b97f23a67cefbec176a337706c.png" />
 </div>
 </div>
 </section>
 <section id="phan-tich-ket-qua-stop-words-stemming-vs-lemmatization">
 <h3>3.2. Phân tích kết quả Stop Words &amp; Stemming vs Lemmatization<a class="headerlink" href="#phan-tich-ket-qua-stop-words-stemming-vs-lemmatization" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Loại bỏ Stop words có luôn cải thiện kết quả không? (Critical Analysis):</strong></p></li>
+<li><p><strong>Loại bỏ Stop words có luôn cải thiện kết quả không? (Critical Analysis):</strong></p>
+<ul>
 <li><p>Với Naive Bayes trên tập Test 4.000 mẫu, bỏ stop words NLTK mặc định giúp tăng F1 từ <code class="docutils literal notranslate"><span class="pre">0.8490</span></code> lên <code class="docutils literal notranslate"><span class="pre">0.8565</span></code> (+0.75%), nhưng <strong>Mean MI (Top 3k)</strong> lại giảm nhẹ từ <code class="docutils literal notranslate"><span class="pre">0.000798</span></code> xuống <code class="docutils literal notranslate"><span class="pre">0.000726</span></code>. Lý do rất đáng chú ý: danh sách stop words mặc định của NLTK đã xóa nhầm các từ phủ định và phó từ mang MI cao (<code class="docutils literal notranslate"><span class="pre">not</span></code>, <code class="docutils literal notranslate"><span class="pre">no</span></code>, <code class="docutils literal notranslate"><span class="pre">wasn't</span></code>, <code class="docutils literal notranslate"><span class="pre">very</span></code>, <code class="docutils literal notranslate"><span class="pre">too</span></code>), biến <code class="docutils literal notranslate"><span class="pre">&quot;this</span> <span class="pre">movie</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">good</span> <span class="pre">at</span> <span class="pre">all&quot;</span></code> thành <code class="docutils literal notranslate"><span class="pre">&quot;movie</span> <span class="pre">good&quot;</span></code> và <code class="docutils literal notranslate"><span class="pre">&quot;it</span> <span class="pre">wasn't</span> <span class="pre">bad</span> <span class="pre">but</span> <span class="pre">it</span> <span class="pre">wasn't</span> <span class="pre">great&quot;</span></code> thành <code class="docutils literal notranslate"><span class="pre">&quot;bad</span> <span class="pre">great</span> <span class="pre">either&quot;</span></code>!</p></li>
 <li><p>Khi áp dụng <strong>Stop words tùy chỉnh (giữ lại nhóm từ phủ định)</strong>, Mean MI phục hồi lên <code class="docutils literal notranslate"><span class="pre">0.000740</span></code> và Naive Bayes đạt hiệu năng <strong>cao nhất cả 3 cấu hình (<code class="docutils literal notranslate"><span class="pre">Accuracy</span> <span class="pre">=</span> <span class="pre">0.8600</span></code>, <code class="docutils literal notranslate"><span class="pre">F1</span> <span class="pre">=</span> <span class="pre">0.8594</span></code>)</strong>. Điều này khẳng định không nên loại bỏ stop words một cách máy móc trong bài toán Phân tích Cảm xúc.</p></li>
-<li><p><strong>Stemming vs Lemmatization (Collision Rate &amp; 5-Fold CV Logistic Regression):</strong></p></li>
+</ul>
+</li>
+<li><p><strong>Stemming vs Lemmatization (Collision Rate &amp; 5-Fold CV Logistic Regression):</strong></p>
+<ul>
 <li><p><strong>Snowball Stemmer</strong> có Collision Rate cao nhất (<strong><code class="docutils literal notranslate"><span class="pre">36.73%</span></code></strong>, nén từ <code class="docutils literal notranslate"><span class="pre">65.989</span></code> xuống <code class="docutils literal notranslate"><span class="pre">41.752</span></code> từ) và <strong>Porter Stemmer</strong> đạt <strong><code class="docutils literal notranslate"><span class="pre">29.92%</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">46.243</span></code> từ), nhưng cả hai đều làm giảm nhẹ 5-Fold CV F1 xuống <strong><code class="docutils literal notranslate"><span class="pre">0.8764</span></code></strong> và <strong><code class="docutils literal notranslate"><span class="pre">0.8750</span></code></strong> so với không chuẩn hóa (<strong><code class="docutils literal notranslate"><span class="pre">0.8824</span></code></strong>) do hiện tượng <em>over-stemming</em> (gộp các sắc thái từ khác nhau vào chung một gốc).</p></li>
 <li><p><strong>WordNet Lemmatizer</strong> có Collision Rate thấp hơn hẳn (<strong><code class="docutils literal notranslate"><span class="pre">9.90%</span></code></strong>, còn <code class="docutils literal notranslate"><span class="pre">59.458</span></code> từ) vì chỉ gộp các dạng chia hợp lệ theo từ điển, nhờ đó giữ CV F1 cao nhất trong 3 bộ chuẩn hóa gốc từ (<strong><code class="docutils literal notranslate"><span class="pre">0.8795</span> <span class="pre">±</span> <span class="pre">0.0028</span></code></strong>). Khi tập dữ liệu đủ lớn (16.000 review huấn luyện), mô hình tuyến tính có thể học trọng số trực tiếp cho từng biến thể từ, nên Lemmatization nhẹ hoặc giữ nguyên từ sau khi làm sạch cho hiệu năng tốt hơn Stemming mạnh.</p></li>
+</ul>
+</li>
 </ul>
 </section>
 </section>
@@ -1546,19 +1569,23 @@ $<span class="math notranslate nohighlight">\(\text{Collision Rate} = 1 - \frac{
 <h3>4.1. Cơ sở lý thuyết và công thức toán học<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Bag-of-Words (BoW):</strong> Biểu diễn văn bản bằng vector tần suất xuất hiện từ <span class="math notranslate nohighlight">\(c(t, d)\)</span>; ma trận thưa, số chiều lớn.</p></li>
-<li><p><strong>TF-IDF với n-gram (<span class="math notranslate nohighlight">\(n \in \{1, 2, 3\}\)</span>):</strong> Cân bằng tầm quan trọng cục bộ (Term Frequency) và độ hiếm toàn cục (Inverse Document Frequency):
-$<span class="math notranslate nohighlight">\(\text{TF-IDF}(t, d) = \text{tf}(t, d) \times \log\left(\frac{1 + N}{1 + \text{df}(t)}\right) + 1\)</span><span class="math notranslate nohighlight">\(
-Với \)</span>n \in {1, 2, 3}$ (<code class="docutils literal notranslate"><span class="pre">ngram_range=(1,1)</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,2)</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,3)</span></code>), bigram/trigram nắm bắt được cụm phủ định như <code class="docutils literal notranslate"><span class="pre">&quot;not</span> <span class="pre">good&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;waste</span> <span class="pre">of</span> <span class="pre">time&quot;</span></code>.</p></li>
+<li><p><strong>TF-IDF với n-gram (<span class="math notranslate nohighlight">\(n \in \{1, 2, 3\}\)</span>):</strong> Cân bằng tầm quan trọng cục bộ (Term Frequency) và độ hiếm toàn cục (Inverse Document Frequency):</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\text{TF-IDF}(t, d) = \text{tf}(t, d) \times \log\left(\frac{1 + N}{1 + \text{df}(t)}\right) + 1\]</div>
+<p>Với <span class="math notranslate nohighlight">\(n \in \{1, 2, 3\}\)</span> (<code class="docutils literal notranslate"><span class="pre">ngram_range=(1,1)</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,2)</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,3)</span></code>), bigram/trigram nắm bắt được cụm phủ định như <code class="docutils literal notranslate"><span class="pre">&quot;not</span> <span class="pre">good&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;waste</span> <span class="pre">of</span> <span class="pre">time&quot;</span></code>.</p>
+<ol class="arabic simple" start="3">
 <li><p><strong>Word2Vec (Skip-gram / CBOW):</strong> Huấn luyện biểu diễn từ dày đặc (<em>dense</em>) <span class="math notranslate nohighlight">\(d = 100\)</span> chiều trên tập <code class="docutils literal notranslate"><span class="pre">Train</span></code>; vector văn bản được tạo bằng trung bình (<em>mean pooling</em>) các vector từ trong tài liệu.</p></li>
-<li><p>** Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>):** Mô hình Transformer tiền huấn luyện (Siamese BERT-based) ánh xạ trực tiếp toàn bộ đoạn văn vào không gian ngữ nghĩa dày đặc <strong>384 chiều</strong>, hiểu được từ đồng nghĩa, phủ định và ngữ cảnh toàn câu.</p></li>
+<li><p><strong>Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>):</strong> Mô hình Transformer tiền huấn luyện (Siamese BERT-based) ánh xạ trực tiếp toàn bộ đoạn văn vào không gian ngữ nghĩa dày đặc <strong>384 chiều</strong>, hiểu được từ đồng nghĩa, phủ định và ngữ cảnh toàn câu.</p></li>
 </ol>
 <p><strong>Các thước đo đánh giá không gian đặc trưng:</strong></p>
 <ul class="simple">
 <li><p><strong>Sparsity Ratio:</strong> <span class="math notranslate nohighlight">\(\text{Sparsity} = 1 - \dfrac{\text{nnz}}{N \times D}\)</span> (tỷ lệ phần tử bằng 0).</p></li>
 <li><p><strong>Cosine Similarity nội lớp vs khác lớp:</strong> <span class="math notranslate nohighlight">\(\cos(\mathbf{u}, \mathbf{v}) = \dfrac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\| \|\mathbf{v}\|}\)</span>; không gian biểu diễn tốt có <span class="math notranslate nohighlight">\(\Delta_{\text{cos}} = \overline{\cos}_{\text{intra}} - \overline{\cos}_{\text{inter}} &gt; 0\)</span>.</p></li>
-<li><p><strong>Silhouette Score:</strong> Đo độ tách biệt cụm theo nhãn thật (hoặc cụm K-Means):
-$<span class="math notranslate nohighlight">\(s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))} \in [-1, 1]\)</span>$</p></li>
+<li><p><strong>Silhouette Score:</strong> Đo độ tách biệt cụm theo nhãn thật (hoặc cụm K-Means):</p></li>
 </ul>
+<div class="math notranslate nohighlight">
+\[s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))} \in [-1, 1]\]</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sử dụng văn bản đã làm sạch giữ từ phủ định cho BoW, TF-IDF và Word2Vec</span>
@@ -1744,14 +1771,14 @@ $<span class="math notranslate nohighlight">\(s(i) = \frac{b(i) - a(i)}{\max(a(i
       <td>Word2Vec (100d, Train)</td>
       <td>100</td>
       <td>0.000</td>
-      <td>0.6926</td>
-      <td>0.6654</td>
-      <td>0.0272</td>
-      <td>0.0666</td>
+      <td>0.6927</td>
+      <td>0.6657</td>
+      <td>0.0270</td>
+      <td>0.0661</td>
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/0e7663c70d2a173e05feaf6cb5cfa044223afa8e9c830f3ebd41abc1aa259e09.png" src="_images/0e7663c70d2a173e05feaf6cb5cfa044223afa8e9c830f3ebd41abc1aa259e09.png" />
+</div></div><img alt="_images/3cf96d1135da7d4cc6b9660f9f05e5ab1c4b3463a17eacbdf8d39cf686043f55.png" src="_images/3cf96d1135da7d4cc6b9660f9f05e5ab1c4b3463a17eacbdf8d39cf686043f55.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1865,11 +1892,11 @@ $<span class="math notranslate nohighlight">\(s(i) = \frac{b(i) - a(i)}{\max(a(i
       <th>0</th>
       <td>TF-IDF (1–2 gram)</td>
       <td>20000</td>
-      <td>98.964</td>
-      <td>0.0069</td>
+      <td>98.963</td>
+      <td>0.0018</td>
       <td>0.0027</td>
-      <td>0.8583</td>
       <td>0.8600</td>
+      <td>0.8614</td>
     </tr>
     <tr>
       <th>1</th>
@@ -1883,19 +1910,25 @@ $<span class="math notranslate nohighlight">\(s(i) = \frac{b(i) - a(i)}{\max(a(i
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/ab1dc955ae99469822a9275f2e2401241057b9dbc82546f172b2b3585e2bcb86.png" src="_images/ab1dc955ae99469822a9275f2e2401241057b9dbc82546f172b2b3585e2bcb86.png" />
+</div></div><img alt="_images/53dc56a27e6df110ef0e146ff241983a9e42377f643e0b19e37cbe8d526e4c53.png" src="_images/53dc56a27e6df110ef0e146ff241983a9e42377f643e0b19e37cbe8d526e4c53.png" />
 </div>
 </div>
 </section>
 <section id="phan-tich-phe-binh-ve-khong-gian-dac-trung-sentence-transformer">
 <h3>4.2. Phân tích phê bình về Không gian Đặc trưng &amp; Sentence Transformer<a class="headerlink" href="#phan-tich-phe-binh-ve-khong-gian-dac-trung-sentence-transformer" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Độ thưa cực lớn của BoW/TF-IDF vs Không gian dày đặc (Word2Vec &amp; MiniLM):</strong></p></li>
+<li><p><strong>Độ thưa cực lớn của BoW/TF-IDF vs Không gian dày đặc (Word2Vec &amp; MiniLM):</strong></p>
+<ul>
 <li><p><strong>BoW</strong> và <strong>TF-IDF (<span class="math notranslate nohighlight">\(n \in \{1, 2, 3\}\)</span>)</strong> có <code class="docutils literal notranslate"><span class="pre">20.000–25.000</span></code> chiều với <strong>Sparsity <code class="docutils literal notranslate"><span class="pre">99.52%</span> <span class="pre">–</span> <span class="pre">99.55%</span></code></strong>; khoảng cách cosine trung bình giữa hai review bất kỳ rất nhỏ (<code class="docutils literal notranslate"><span class="pre">0.025–0.116</span></code>) và chênh lệch nội lớp vs khác lớp rất mỏng (<code class="docutils literal notranslate"><span class="pre">+0.0023</span></code> đến <code class="docutils literal notranslate"><span class="pre">+0.0056</span></code>), dẫn đến True-Label Silhouette rất thấp (<code class="docutils literal notranslate"><span class="pre">0.0022</span> <span class="pre">–</span> <span class="pre">0.0063</span></code>).</p></li>
 <li><p><strong>Word2Vec (100 chiều)</strong> nén kích thước xuống gấp 200–250 lần với <strong>Sparsity = <code class="docutils literal notranslate"><span class="pre">0.000%</span></code></strong>, nâng Cosine Gap lên <strong><code class="docutils literal notranslate"><span class="pre">+0.0303</span></code></strong> và True-Label Silhouette lên <strong><code class="docutils literal notranslate"><span class="pre">0.0748</span></code></strong> (cao hơn 11–34 lần so với BoW/TF-IDF).</p></li>
-<li><p><strong>Đối chiếu TF-IDF (1–2 gram) vs Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>) trên cùng split (2.400 Train / 600 Test):</strong></p></li>
+</ul>
+</li>
+<li><p><strong>Đối chiếu TF-IDF (1–2 gram) vs Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>) trên cùng split (2.400 Train / 600 Test):</strong></p>
+<ul>
 <li><p><strong>Về cấu trúc cụm không giám sát (K-Means Silhouette):</strong> <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> đạt <strong>K-Means Silhouette = <code class="docutils literal notranslate"><span class="pre">0.0707</span></code></strong> (<strong>cao gấp 10 lần</strong> TF-IDF <code class="docutils literal notranslate"><span class="pre">0.0071</span></code>) và <strong>True-Label Silhouette = <code class="docutils literal notranslate"><span class="pre">0.0192</span></code></strong> (<strong>cao gấp 7 lần</strong> TF-IDF <code class="docutils literal notranslate"><span class="pre">0.0027</span></code>). Trên t-SNE 2D, các vector 384 chiều của MiniLM gom các đánh giá cùng sắc thái ngữ nghĩa lại gần nhau rõ rệt dù dùng từ vựng đồng nghĩa hoàn toàn khác nhau (<em>“masterpiece”</em> vs <em>“brilliant cinema”</em>), điều mà TF-IDF (trùng khớp bề mặt) không làm được.</p></li>
 <li><p><strong>Về phân loại có giám sát (Linear SVM) — Nhận xét phê bình quan trọng:</strong> Trên tập Test này, <strong>TF-IDF (1–2 gram)</strong> đạt Linear SVM F1 = <strong><code class="docutils literal notranslate"><span class="pre">0.8465</span></code></strong> (Acc <code class="docutils literal notranslate"><span class="pre">0.8417</span></code>), cao hơn <strong><code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">F1</span> <span class="pre">=</span> <span class="pre">0.7993</span></code>, Acc <code class="docutils literal notranslate"><span class="pre">0.7967</span></code>). Có hai nguyên nhân kỹ thuật cốt lõi giải thích hiện tượng này:</p></li>
+</ul>
+</li>
 </ul>
 <ol class="arabic simple">
 <li><p><strong>Giới hạn độ dài ngữ cảnh (<code class="docutils literal notranslate"><span class="pre">max_seq_length</span> <span class="pre">=</span> <span class="pre">256</span></code> tokens):</strong> <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> tự động cắt bỏ phần văn bản vượt quá 256 tokens — trong khi các review IMDB trung bình dài ~230 từ và nhiều review dài 400–1.000 từ thường đặt <strong>câu kết luận cảm xúc ở đoạn cuối</strong>!</p></li>

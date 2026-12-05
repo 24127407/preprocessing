@@ -398,7 +398,7 @@ document.write(`
 <li><p><strong>Chuẩn hóa có kiểm định (4 kỹ thuật):</strong> Min-Max, Z-score, Robust Scaling, Quantile Transform (<code class="docutils literal notranslate"><span class="pre">uniform</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">normal</span></code>) — kiểm định <strong>Levene’s test</strong> và trực quan hóa <strong>Violin plot</strong>.</p></li>
 <li><p><strong>Mã hóa biến phân loại nâng cao (5 kỹ thuật + VIF):</strong> One-Hot, Ordinal, Target Encoding (Stratified K-Fold CV), Binary Encoding (cho <code class="docutils literal notranslate"><span class="pre">native.country</span></code> <span class="math notranslate nohighlight">\(&gt; 20\)</span> giá trị) và Frequency Encoding — đo <strong>Variance Inflation Factor (VIF)</strong>.</p></li>
 <li><p><strong>Lựa chọn &amp; Giảm chiều đặc trưng (3 tầng + 5-fold CV F1):</strong> Filter (ANOVA F, Chi-square, Mutual Information), Embedded/Wrapper (Random Forest, Gradient Boosting, RFE-CV), và Giảm chiều (PCA, t-SNE, UMAP).</p></li>
-<li><p>** Xử lý mất cân bằng lớp:** SMOTE, ADASYN, Random Under-sampling trên tập <code class="docutils literal notranslate"><span class="pre">Train</span></code>, đánh giá Precision, Recall, F1-macro và AUC-ROC trên tập <code class="docutils literal notranslate"><span class="pre">Test</span></code> gốc chưa tái cân bằng.</p></li>
+<li><p><strong>Xử lý mất cân bằng lớp:</strong> SMOTE, ADASYN, Random Under-sampling trên tập <code class="docutils literal notranslate"><span class="pre">Train</span></code>, đánh giá Precision, Recall, F1-macro và AUC-ROC trên tập <code class="docutils literal notranslate"><span class="pre">Test</span></code> gốc chưa tái cân bằng.</p></li>
 </ol>
 <section id="tai-du-lieu-tach-tap-train-test-chong-ro-ri-du-lieu">
 <h2>0. Tải dữ liệu &amp; Tách tập Train/Test (Chống rò rỉ dữ liệu)<a class="headerlink" href="#tai-du-lieu-tach-tap-train-test-chong-ro-ri-du-lieu" title="Link to this heading">#</a></h2>
@@ -510,12 +510,16 @@ Thuộc tính phân loại (7): ['workclass', 'marital.status', 'occupation', 'r
 <li><p><strong>Mean Imputation:</strong> Thay bằng trung bình mẫu <span class="math notranslate nohighlight">\(\hat{x}_j = \bar{x}_j\)</span>.</p></li>
 <li><p><strong>Median Imputation:</strong> Thay bằng trung vị mẫu <span class="math notranslate nohighlight">\(\hat{x}_j = \text{median}(x_j)\)</span> (kháng ngoại lai).</p></li>
 <li><p><strong>Mode Imputation:</strong> Thay bằng giá trị phổ biến nhất <span class="math notranslate nohighlight">\(\hat{x}_j = \arg\max_v \text{count}(x_j = v)\)</span>.</p></li>
-<li><p><strong>k-NN Imputation (<span class="math notranslate nohighlight">\(k \in \{3, 5, 10\}\)</span>):</strong> Trung bình của <span class="math notranslate nohighlight">\(k\)</span> láng giềng gần nhất theo khoảng cách Euclidean trên các biến quan sát được:
-$<span class="math notranslate nohighlight">\(\hat{x}_{ij} = \frac{1}{k} \sum_{l \in \mathcal{N}_k(i)} x_{lj}\)</span>$</p></li>
+<li><p><strong>k-NN Imputation (<span class="math notranslate nohighlight">\(k \in \{3, 5, 10\}\)</span>):</strong> Trung bình của <span class="math notranslate nohighlight">\(k\)</span> láng giềng gần nhất theo khoảng cách Euclidean trên các biến quan sát được:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\hat{x}_{ij} = \frac{1}{k} \sum_{l \in \mathcal{N}_k(i)} x_{lj}\]</div>
+<ol class="arabic simple" start="5">
 <li><p><strong>MICE (Multiple Imputation by Chained Equations):</strong> Hồi quy lặp tuần tự từng biến bị khuyết dựa trên các biến còn lại cho đến khi hội tụ (<code class="docutils literal notranslate"><span class="pre">IterativeImputer</span></code> với hồi quy Ridge/BayesianRidge).</p></li>
 </ol>
-<p>Tiêu chí đánh giá định lượng là <strong>RMSE điền khuyết (Imputation RMSE)</strong> chỉ tính trên tập vị trí bị che nhân tạo <span class="math notranslate nohighlight">\(\Omega_{\text{mask}}\)</span>:
-$<span class="math notranslate nohighlight">\(\text{RMSE}_{\text{imp}} = \sqrt{\frac{1}{|\Omega_{\text{mask}}|} \sum_{(i, j) \in \Omega_{\text{mask}}} \left(x_{ij}^{\text{true}} - \hat{x}_{ij}\right)^2}\)</span>$</p>
+<p>Tiêu chí đánh giá định lượng là <strong>RMSE điền khuyết (Imputation RMSE)</strong> chỉ tính trên tập vị trí bị che nhân tạo <span class="math notranslate nohighlight">\(\Omega_{\text{mask}}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\text{RMSE}_{\text{imp}} = \sqrt{\frac{1}{|\Omega_{\text{mask}}|} \sum_{(i, j) \in \Omega_{\text{mask}}} \left(x_{ij}^{\text{true}} - \hat{x}_{ij}\right)^2}\]</div>
 <p><em>Lưu ý hiệu năng:</em> Do k-NN tính ma trận khoảng cách cặp <span class="math notranslate nohighlight">\(O(N^2)\)</span>, việc benchmark 7 biến thể điền khuyết được thực hiện trên tập con phân tầng 6.000 dòng của <code class="docutils literal notranslate"><span class="pre">X_train</span></code> (đảm bảo tốc độ nhanh, tái sản xuất và đại diện đầy đủ phân phối). Với các cột phân loại khuyết thiếu tự nhiên (<code class="docutils literal notranslate"><span class="pre">workclass</span></code>, <code class="docutils literal notranslate"><span class="pre">occupation</span></code>, <code class="docutils literal notranslate"><span class="pre">native.country</span></code>), ta điền bằng Mode (<code class="docutils literal notranslate"><span class="pre">most_frequent</span></code>) học từ <code class="docutils literal notranslate"><span class="pre">X_train</span></code> và bổ sung cờ nhị phân <code class="docutils literal notranslate"><span class="pre">workclass_missing</span></code> để lưu giữ tín hiệu MAR đã phát hiện ở Chương 1.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -668,11 +672,11 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
     <tr>
       <th>3</th>
       <td>k-NN (k=10)</td>
-      <td>1.0481</td>
-      <td>13.12</td>
-      <td>114066.15</td>
-      <td>2.55</td>
-      <td>9079.72</td>
+      <td>1.0478</td>
+      <td>13.13</td>
+      <td>113894.31</td>
+      <td>2.56</td>
+      <td>9055.46</td>
       <td>428.54</td>
       <td>12.03</td>
     </tr>
@@ -690,11 +694,11 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
     <tr>
       <th>5</th>
       <td>k-NN (k=5)</td>
-      <td>1.0931</td>
-      <td>13.84</td>
-      <td>119731.43</td>
-      <td>2.65</td>
-      <td>9460.87</td>
+      <td>1.0912</td>
+      <td>13.87</td>
+      <td>119332.87</td>
+      <td>2.66</td>
+      <td>9377.13</td>
       <td>444.80</td>
       <td>12.45</td>
     </tr>
@@ -711,7 +715,7 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/c88ac2811f52472c02d9609c02f1bcb1abfdbd0a81f7ddef00a7170e5a67d8f1.png" src="_images/c88ac2811f52472c02d9609c02f1bcb1abfdbd0a81f7ddef00a7170e5a67d8f1.png" />
+</div></div><img alt="_images/5bc088e08ab7c2318ac0e8abc5b5f08fc42af629a52981af51d2484af6d1121e.png" src="_images/5bc088e08ab7c2318ac0e8abc5b5f08fc42af629a52981af51d2484af6d1121e.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Kiểm tra số giá trị thiếu còn lại — Train: 0, Test: 0
 </pre></div>
 </div>
@@ -742,17 +746,24 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
 </ul>
 <ol class="arabic simple" start="2">
 <li><p><strong>Isolation Forest (<span class="math notranslate nohighlight">\(\text{contamination} \in \{0.01, 0.05, 0.1\}\)</span>):</strong> Cô lập các điểm bất thường bằng cây phân hoạch ngẫu nhiên; điểm bất thường có độ dài đường đi trung bình <span class="math notranslate nohighlight">\(E[h(x)]\)</span> ngắn hơn hẳn.</p></li>
-<li><p><strong>Local Outlier Factor – LOF (<span class="math notranslate nohighlight">\(\text{n\_neighbors} \in \{10, 20, 50\}\)</span>):</strong> So sánh mật độ cục bộ của điểm <span class="math notranslate nohighlight">\(x\)</span> với mật độ cục bộ trung bình của <span class="math notranslate nohighlight">\(k\)</span> láng giềng:
-$<span class="math notranslate nohighlight">\(\text{LOF}_k(x) = \frac{\sum_{o \in \mathcal{N}_k(x)} \frac{\text{lrd}_k(o)}{\text{lrd}_k(x)}}{|\mathcal{N}_k(x)|}\)</span>$</p></li>
+<li><p><strong>Local Outlier Factor – LOF (<span class="math notranslate nohighlight">\(\text{n\_neighbors} \in \{10, 20, 50\}\)</span>):</strong> So sánh mật độ cục bộ của điểm <span class="math notranslate nohighlight">\(x\)</span> với mật độ cục bộ trung bình của <span class="math notranslate nohighlight">\(k\)</span> láng giềng:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\text{LOF}_k(x) = \frac{\sum_{o \in \mathcal{N}_k(x)} \frac{\text{lrd}_k(o)}{\text{lrd}_k(x)}}{|\mathcal{N}_k(x)|}\]</div>
+<ol class="arabic simple" start="4">
 <li><p><strong>DBSCAN:</strong> Gom cụm theo mật độ với bán kính <span class="math notranslate nohighlight">\(\varepsilon\)</span> và số điểm tối thiểu <code class="docutils literal notranslate"><span class="pre">min_samples</span></code>; các điểm nhiễu không thuộc cụm nào (nhãn <code class="docutils literal notranslate"><span class="pre">-1</span></code>) là ngoại lai.</p></li>
 </ol>
 <p><strong>Đánh giá độ chồng chéo &amp; tác động phân phối:</strong></p>
 <ul class="simple">
-<li><p><strong>Jaccard Similarity</strong> giữa hai tập ngoại lai <span class="math notranslate nohighlight">\(A, B\)</span>:
-$<span class="math notranslate nohighlight">\(J(A, B) = \frac{|A \cap B|}{|A \cup B|} \in [0, 1]\)</span>$</p></li>
-<li><p><strong>Kiểm định Kolmogorov–Smirnov (KS) 2 mẫu:</strong> Đo khoảng cách lớn nhất giữa hai hàm phân phối tích lũy thực nghiệm (ECDF) trước (<span class="math notranslate nohighlight">\(F_1\)</span>) và sau (<span class="math notranslate nohighlight">\(F_2\)</span>) khi loại bỏ ngoại lai:
-$<span class="math notranslate nohighlight">\(D = \sup_x |F_1(x) - F_2(x)|\)</span>$</p></li>
+<li><p><strong>Jaccard Similarity</strong> giữa hai tập ngoại lai <span class="math notranslate nohighlight">\(A, B\)</span>:</p></li>
 </ul>
+<div class="math notranslate nohighlight">
+\[J(A, B) = \frac{|A \cap B|}{|A \cup B|} \in [0, 1]\]</div>
+<ul class="simple">
+<li><p><strong>Kiểm định Kolmogorov–Smirnov (KS) 2 mẫu:</strong> Đo khoảng cách lớn nhất giữa hai hàm phân phối tích lũy thực nghiệm (ECDF) trước (<span class="math notranslate nohighlight">\(F_1\)</span>) và sau (<span class="math notranslate nohighlight">\(F_2\)</span>) khi loại bỏ ngoại lai:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[D = \sup_x |F_1(x) - F_2(x)|\]</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sử dụng tập con phân tầng 10,000 dòng từ X_train để LOF và DBSCAN chạy nhanh, ổn định trên CPU</span>
@@ -1050,11 +1061,14 @@ Name: Significant Shift (p&lt;0.05), dtype: int64
 <h3>2.2. Phân tích kết quả ngoại lai &amp; Quyết định xử lý (Critical Analysis)<a class="headerlink" href="#phan-tich-ket-qua-ngoai-lai-quyet-dinh-xu-ly-critical-analysis" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>IQR đánh dấu quá mức nghiêm trọng (<code class="docutils literal notranslate"><span class="pre">41.66%</span></code> mẫu):</strong> Vì <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code> và <code class="docutils literal notranslate"><span class="pre">capital.loss</span></code> có <span class="math notranslate nohighlight">\(Q_1 = Q_3 = 0 \Rightarrow \text{IQR} = 0\)</span>, quy tắc <span class="math notranslate nohighlight">\(Q_3 + 1.5\,\text{IQR} = 0\)</span> đánh dấu ngoại lai cho toàn bộ bản ghi có thu nhập/lỗ vốn khác 0. Kiểm định KS xác nhận xóa ngoại lai theo IQR làm <strong>6/6 thuộc tính số dịch chuyển phân phối có ý nghĩa thống kê</strong> (đặc biệt <code class="docutils literal notranslate"><span class="pre">hours.per.week</span></code> với <span class="math notranslate nohighlight">\(D = 0.1649\)</span> và <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code> với <span class="math notranslate nohighlight">\(D = 0.0824\)</span>).</p></li>
-<li><p><strong>So sánh các phương pháp đa biến:</strong></p></li>
+<li><p><strong>So sánh các phương pháp đa biến:</strong></p>
+<ul>
 <li><p><strong>Isolation Forest</strong> (<span class="math notranslate nohighlight">\(c \in \{0.01, 0.05, 0.10\}\)</span>) phát hiện đúng tỷ lệ cấu hình (<code class="docutils literal notranslate"><span class="pre">1%</span></code>, <code class="docutils literal notranslate"><span class="pre">5%</span></code>, <code class="docutils literal notranslate"><span class="pre">10%</span></code>), trong đó nhóm top 1% có tỷ lệ nhãn <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> lên tới <strong>75.00%</strong> (gấp hơn 3 lần tỷ lệ trung bình <code class="docutils literal notranslate"><span class="pre">24.09%</span></code>), và top 5% đạt <strong>56.00%</strong> (chỉ làm dịch chuyển 1/6 thuộc tính trên KS test).</p></li>
 <li><p><strong>Z-score (<span class="math notranslate nohighlight">\(|z| &gt; 3\)</span>)</strong> gắn nhãn <strong>8.46%</strong> (<code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> đạt <strong>44.09%</strong>, 1/6 thuộc tính dịch chuyển trên KS).</p></li>
 <li><p><strong>DBSCAN</strong> cô lập <strong>1.21%</strong> điểm nhiễu mật độ thấp (<code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> đạt <strong>53.72%</strong>, 0/6 thuộc tính dịch chuyển trên KS).</p></li>
 <li><p><strong>LOF</strong> (<span class="math notranslate nohighlight">\(k \in \{10, 20, 50\}\)</span>) đo bất thường mật độ cục bộ nên độ chồng chéo Jaccard với nhóm toàn cục thấp và hầu như không làm thay đổi phân phối tổng thể (0/6 thuộc tính dịch chuyển trên KS).</p></li>
+</ul>
+</li>
 <li><p><strong>Quyết định thiết kế pipeline:</strong> Các “ngoại lai” có <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code> hoặc <code class="docutils literal notranslate"><span class="pre">hours.per.week</span></code> cao thực chất là <strong>tín hiệu đặc trưng cực mạnh của lớp thiểu số <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code></strong>, không phải lỗi đo lường. Vì vậy ta <strong>không loại bỏ ngoại lai</strong>, mà xử lý độ lệch thang đo ở bước chuẩn hóa tiếp theo.</p></li>
 </ul>
 </section>
@@ -1238,14 +1252,18 @@ Kiểm tra xem phương sai giữa hai nhóm nhãn (<code class="docutils litera
 <ol class="arabic simple">
 <li><p><strong>One-Hot Encoding:</strong> Tạo <span class="math notranslate nohighlight">\(K - 1\)</span> biến giả (<code class="docutils literal notranslate"><span class="pre">drop='first'</span></code>) tránh bẫy biến giả (dummy variable trap), nhưng làm bùng nổ số chiều với biến high-cardinality.</p></li>
 <li><p><strong>Ordinal Encoding:</strong> Ánh xạ mỗi nhãn thành một số nguyên <span class="math notranslate nohighlight">\(\{0, 1, \dots, K-1\}\)</span> (ngầm áp đặt thứ tự tuyến tính nhân tạo).</p></li>
-<li><p><strong>Target Encoding (Mean Encoding) với Stratified K-Fold CV:</strong> Để tránh <strong>target leakage</strong>, giá trị mã hóa của mỗi dòng trong fold <span class="math notranslate nohighlight">\(k\)</span> được tính chỉ từ <span class="math notranslate nohighlight">\(K - 1\)</span> fold còn lại với làm mượt (smoothing):
-$<span class="math notranslate nohighlight">\(\hat{\mu}_c = \frac{n_c \bar{y}_c + m \bar{y}_{\text{global}}}{n_c + m}\)</span>$</p></li>
+<li><p><strong>Target Encoding (Mean Encoding) với Stratified K-Fold CV:</strong> Để tránh <strong>target leakage</strong>, giá trị mã hóa của mỗi dòng trong fold <span class="math notranslate nohighlight">\(k\)</span> được tính chỉ từ <span class="math notranslate nohighlight">\(K - 1\)</span> fold còn lại với làm mượt (smoothing):</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\hat{\mu}_c = \frac{n_c \bar{y}_c + m \bar{y}_{\text{global}}}{n_c + m}\]</div>
+<ol class="arabic simple" start="4">
 <li><p><strong>Binary Encoding:</strong> Áp dụng đặc thù cho biến high-cardinality (<code class="docutils literal notranslate"><span class="pre">native.country</span></code>, 41 giá trị) — chuyển mã số nguyên sang biểu diễn nhị phân, chỉ cần <span class="math notranslate nohighlight">\(\lceil \log_2(41) \rceil = 6\)</span> cột thay vì 40 cột One-Hot!</p></li>
 <li><p><strong>Frequency Encoding:</strong> Thay mỗi nhãn <span class="math notranslate nohighlight">\(c\)</span> bằng tỷ lệ xuất hiện <span class="math notranslate nohighlight">\(f_c = \dfrac{n_c}{N_{\text{train}}}\)</span> học trên tập <code class="docutils literal notranslate"><span class="pre">Train</span></code>.</p></li>
 </ol>
-<p><strong>Đo lường đa cộng tuyến mới phát sinh bằng VIF (Variance Inflation Factor):</strong>
-$<span class="math notranslate nohighlight">\(\text{VIF}_j = \frac{1}{1 - R_j^2}\)</span><span class="math notranslate nohighlight">\(
-trong đó \)</span>R_j^2<span class="math notranslate nohighlight">\( là hệ số xác định khi hồi quy đặc trưng \)</span>j<span class="math notranslate nohighlight">\( theo toàn bộ các đặc trưng còn lại. Quy ước chuẩn: \)</span>\text{VIF} &gt; 5<span class="math notranslate nohighlight">\( cảnh báo đa cộng tuyến trung bình, \)</span>\text{VIF} &gt; 10$ là đa cộng tuyến nghiêm trọng.</p>
+<p><strong>Đo lường đa cộng tuyến mới phát sinh bằng VIF (Variance Inflation Factor):</strong></p>
+<div class="math notranslate nohighlight">
+\[\text{VIF}_j = \frac{1}{1 - R_j^2}\]</div>
+<p>trong đó <span class="math notranslate nohighlight">\(R_j^2\)</span> là hệ số xác định khi hồi quy đặc trưng <span class="math notranslate nohighlight">\(j\)</span> theo toàn bộ các đặc trưng còn lại. Quy ước chuẩn: <span class="math notranslate nohighlight">\(\text{VIF} &gt; 5\)</span> cảnh báo đa cộng tuyến trung bình, <span class="math notranslate nohighlight">\(\text{VIF} &gt; 10\)</span> là đa cộng tuyến nghiêm trọng.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">compute_vif_summary</span><span class="p">(</span><span class="n">df_encoded</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">max_rows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
@@ -1510,9 +1528,10 @@ trong đó \)</span>R_j^2<span class="math notranslate nohighlight">\( là hệ 
 <ul class="simple">
 <li><p><strong>ANOVA F-test</strong> (cho thuộc tính số): <span class="math notranslate nohighlight">\(F = \dfrac{\text{MS}_{\text{between}}}{\text{MS}_{\text{within}}}\)</span>, đo tỷ số phương sai giữa các lớp so với trong từng lớp.</p></li>
 <li><p><strong>Chi-square test (<span class="math notranslate nohighlight">\(\chi^2\)</span>)</strong> (cho thuộc tính phân loại không âm): <span class="math notranslate nohighlight">\(\chi^2 = \sum \dfrac{(O - E)^2}{E}\)</span>.</p></li>
-<li><p><strong>Mutual Information (MI):</strong> Đo lượng thông tin chia sẻ phi tuyến giữa đặc trưng <span class="math notranslate nohighlight">\(X\)</span> và nhãn <span class="math notranslate nohighlight">\(Y\)</span>:
-$<span class="math notranslate nohighlight">\(I(X; Y) = \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x)p(y)}\)</span>$</p></li>
+<li><p><strong>Mutual Information (MI):</strong> Đo lượng thông tin chia sẻ phi tuyến giữa đặc trưng <span class="math notranslate nohighlight">\(X\)</span> và nhãn <span class="math notranslate nohighlight">\(Y\)</span>:</p></li>
 </ul>
+<div class="math notranslate nohighlight">
+\[I(X; Y) = \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x)p(y)}\]</div>
 <ol class="arabic simple" start="2">
 <li><p><strong>Tầng 2 – Dựa trên mô hình (Embedded &amp; Wrapper):</strong></p></li>
 </ol>
@@ -1929,7 +1948,7 @@ $<span class="math notranslate nohighlight">\(I(X; Y) = \sum_{x, y} p(x, y) \log
 PCA: Cần 11 thành phần cho &gt;= 90% phương sai và 12 thành phần cho &gt;= 95% phương sai.
 </pre></div>
 </div>
-<img alt="_images/a6f94572c43b6d3c011746e7553a1cec6994484398a42d7280e7ef3689064471.png" src="_images/a6f94572c43b6d3c011746e7553a1cec6994484398a42d7280e7ef3689064471.png" />
+<img alt="_images/ba3a445f58dae8339ad1ca9f30cf9c46ca9ad94f035d81ef5980578574a25322.png" src="_images/ba3a445f58dae8339ad1ca9f30cf9c46ca9ad94f035d81ef5980578574a25322.png" />
 </div>
 </div>
 </section>
@@ -1938,9 +1957,12 @@ PCA: Cần 11 thành phần cho &gt;= 90% phương sai và 12 thành phần cho 
 <ul class="simple">
 <li><p><strong>Sự đồng thuận cao giữa Filter và Embedded:</strong> Cả <strong>Mutual Information</strong>, <strong>Random Forest</strong> và <strong>Gradient Boosting</strong> đều xếp nhóm đặc trưng dẫn đầu là <code class="docutils literal notranslate"><span class="pre">marital.status_te</span></code>, <code class="docutils literal notranslate"><span class="pre">relationship_te</span></code>, <code class="docutils literal notranslate"><span class="pre">education.num</span></code>, <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>, <code class="docutils literal notranslate"><span class="pre">age</span></code> và <code class="docutils literal notranslate"><span class="pre">occupation_te</span></code>. Ngược lại, <code class="docutils literal notranslate"><span class="pre">fnlwgt</span></code> (trọng số lấy mẫu điều tra dân số) có ANOVA F-test rất nhỏ và MI gần bằng 0 — chứng minh <code class="docutils literal notranslate"><span class="pre">fnlwgt</span></code> hầu như là nhiễu đối với bài toán dự đoán thu nhập.</p></li>
 <li><p><strong>Đường cong 5-Fold CV F1-score theo số đặc trưng (<span class="math notranslate nohighlight">\(k\)</span>):</strong> Hiệu năng tăng rất nhanh từ <span class="math notranslate nohighlight">\(k=2\)</span> đến <span class="math notranslate nohighlight">\(k \approx 8\text{–}10\)</span> rồi bão hòa (thậm chí giảm nhẹ khi đưa các biến nhiễu như <code class="docutils literal notranslate"><span class="pre">fnlwgt</span></code> vào). Điều này xác nhận loại bỏ các đặc trưng kém thông tin giúp mô hình gọn hơn mà không đánh đổi độ chính xác.</p></li>
-<li><p><strong>So sánh không gian giảm chiều (PCA vs t-SNE vs UMAP):</strong></p></li>
+<li><p><strong>So sánh không gian giảm chiều (PCA vs t-SNE vs UMAP):</strong></p>
+<ul>
 <li><p><strong>PCA 2D</strong> chỉ giữ được một phần nhỏ phương sai toàn cục nên hai lớp <code class="docutils literal notranslate"><span class="pre">&lt;=50K</span></code> và <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> còn chồng lấp nhiều.</p></li>
 <li><p><strong>t-SNE 2D</strong> và <strong>UMAP 2D</strong> bóc tách cấu trúc cụm phi tuyến tốt hơn hẳn: các nhóm có thu nhập <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> (màu đỏ) tập trung rõ rệt thành các cụm tách biệt (đặc biệt là cụm người đã kết hôn, trình độ học vấn cao, hoặc có <code class="docutils literal notranslate"><span class="pre">capital.gain</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>). UMAP đồng thời bảo toàn cấu trúc khoảng cách giữa các cụm tốt hơn và chạy nhanh hơn t-SNE.</p></li>
+</ul>
+</li>
 </ul>
 </section>
 </section>
@@ -1952,8 +1974,11 @@ PCA: Cần 11 thành phần cho &gt;= 90% phương sai và 12 thành phần cho 
 <p>Ta so sánh 4 kịch bản trên cùng một mô hình phân loại (<strong>Logistic Regression</strong> và kiểm chứng chéo với <strong>Random Forest</strong>):</p>
 <ol class="arabic simple">
 <li><p><strong>Baseline (No Resampling):</strong> Huấn luyện trực tiếp trên <code class="docutils literal notranslate"><span class="pre">X_train</span></code> gốc.</p></li>
-<li><p><strong>SMOTE (Synthetic Minority Over-sampling Technique):</strong> Sinh mẫu tổng hợp cho lớp thiểu số bằng nội suy tuyến tính giữa mẫu <span class="math notranslate nohighlight">\(x_i\)</span> và một trong <span class="math notranslate nohighlight">\(k\)</span> láng giềng cùng lớp <span class="math notranslate nohighlight">\(x_{\text{nn}}\)</span>:
-$<span class="math notranslate nohighlight">\(x_{\text{new}} = x_i + \lambda \cdot (x_{\text{nn}} - x_i), \quad \lambda \sim \mathcal{U}(0, 1)\)</span>$</p></li>
+<li><p><strong>SMOTE (Synthetic Minority Over-sampling Technique):</strong> Sinh mẫu tổng hợp cho lớp thiểu số bằng nội suy tuyến tính giữa mẫu <span class="math notranslate nohighlight">\(x_i\)</span> và một trong <span class="math notranslate nohighlight">\(k\)</span> láng giềng cùng lớp <span class="math notranslate nohighlight">\(x_{\text{nn}}\)</span>:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[x_{\text{new}} = x_i + \lambda \cdot (x_{\text{nn}} - x_i), \quad \lambda \sim \mathcal{U}(0, 1)\]</div>
+<ol class="arabic simple" start="3">
 <li><p><strong>ADASYN (Adaptive Synthetic Sampling):</strong> Mở rộng SMOTE bằng cách sinh <strong>nhiều mẫu hơn ở vùng biên khó học</strong> (nơi tỷ lệ láng giềng thuộc lớp đa số cao).</p></li>
 <li><p><strong>Random Under-sampling (RUS):</strong> Lấy mẫu ngẫu nhiên giảm lớp đa số xuống bằng cỡ lớp thiểu số.</p></li>
 </ol>
@@ -2136,12 +2161,18 @@ $<span class="math notranslate nohighlight">\(x_{\text{new}} = x_i + \lambda \cd
 <section id="phan-tich-phe-binh-ve-danh-doi-precisionrecall-ket-luan-chuong-2">
 <h3>6.2. Phân tích phê bình về đánh đổi Precision–Recall &amp; Kết luận Chương 2<a class="headerlink" href="#phan-tich-phe-binh-ve-danh-doi-precisionrecall-ket-luan-chuong-2" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Đánh đổi kinh điển Precision vs Recall trên tập Test gốc (6.508 mẫu):</strong></p></li>
+<li><p><strong>Đánh đổi kinh điển Precision vs Recall trên tập Test gốc (6.508 mẫu):</strong></p>
+<ul>
 <li><p><strong>Baseline (No Resampling)</strong> đạt <strong>Precision cao nhất (<code class="docutils literal notranslate"><span class="pre">0.7837</span></code>)</strong>, <strong>F1-macro cao nhất (<code class="docutils literal notranslate"><span class="pre">0.7900</span></code>)</strong> và <strong>AUC-ROC cao nhất (<code class="docutils literal notranslate"><span class="pre">0.9126</span></code>)</strong>, nhưng <strong>Recall trên lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> chỉ đạt <code class="docutils literal notranslate"><span class="pre">0.5823</span></code></strong> (bỏ sót hơn 41% người có thu nhập cao).</p></li>
 <li><p>Cả 3 kỹ thuật resampling đều đẩy <strong>Recall lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> tăng vọt</strong> lên <code class="docutils literal notranslate"><span class="pre">0.8533</span></code> – <code class="docutils literal notranslate"><span class="pre">0.9101</span></code>, đổi lại <strong>Precision giảm mạnh</strong> (<code class="docutils literal notranslate"><span class="pre">0.4731</span></code> – <code class="docutils literal notranslate"><span class="pre">0.5605</span></code>) do tăng số lượng False Positives ở vùng ranh giới.</p></li>
-<li><p><strong>Phát hiện đáng chú ý: Random Under-sampling (RUS) vượt trội hơn SMOTE và ADASYN trên tập dữ liệu này!</strong></p></li>
+</ul>
+</li>
+<li><p><strong>Phát hiện đáng chú ý: Random Under-sampling (RUS) vượt trội hơn SMOTE và ADASYN trên tập dữ liệu này!</strong></p>
+<ul>
 <li><p><strong>RUS</strong> đạt <strong>F1(<code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>) = <code class="docutils literal notranslate"><span class="pre">0.6766</span></code></strong> (cao nhất cả 4 phương pháp, vượt Baseline <code class="docutils literal notranslate"><span class="pre">0.6681</span></code>), <strong>F1-macro = <code class="docutils literal notranslate"><span class="pre">0.7677</span></code></strong> và <strong>AUC-ROC = <code class="docutils literal notranslate"><span class="pre">0.9109</span></code></strong> (gần như ngang bằng Baseline <code class="docutils literal notranslate"><span class="pre">0.9126</span></code>) trong khi kích thước tập huấn luyện chỉ còn <code class="docutils literal notranslate"><span class="pre">12.542</span></code> dòng (huấn luyện nhanh gấp 3 lần SMOTE/ADASYN).</p></li>
 <li><p><strong>SMOTE (<code class="docutils literal notranslate"><span class="pre">F1-macro</span> <span class="pre">=</span> <span class="pre">0.7270</span></code>, <code class="docutils literal notranslate"><span class="pre">AUC</span> <span class="pre">=</span> <span class="pre">0.8907</span></code>)</strong> và <strong>ADASYN (<code class="docutils literal notranslate"><span class="pre">F1-macro</span> <span class="pre">=</span> <span class="pre">0.7087</span></code>, <code class="docutils literal notranslate"><span class="pre">AUC</span> <span class="pre">=</span> <span class="pre">0.8707</span></code>)</strong> dù đẩy Recall lên cực cao (<code class="docutils literal notranslate"><span class="pre">0.8999</span></code> và <code class="docutils literal notranslate"><span class="pre">0.9101</span></code>) nhưng lại làm giảm AUC-ROC và Precision nhiều hơn RUS. Nguyên nhân là tỷ lệ mất cân bằng của Adult Census ở mức <strong>trung bình (<code class="docutils literal notranslate"><span class="pre">3.15:1</span></code>)</strong> với hơn 6.200 mẫu lớp thiểu số thật; việc nội suy mẫu tổng hợp trên các cột đã Target-Encode và biến zero-inflated (<code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>) tạo thêm điểm nhiễu vào vùng chồng lấp giữa hai lớp, đặc biệt rõ ở ADASYN (vốn tập trung sinh mẫu ngay sát biên khó).</p></li>
+</ul>
+</li>
 <li><p><strong>Khuyến nghị triển khai:</strong> Với bài toán mất cân bằng trung bình và dữ liệu lớn, <strong>Random Under-sampling (RUS)</strong> hoặc <strong>Baseline kết hợp tinh chỉnh ngưỡng xác suất (threshold tuning)</strong> mang lại tỷ lệ đánh đổi Precision–Recall và độ hiệu chỉnh xác suất tốt hơn so với oversampling tổng hợp cứng (SMOTE/ADASYN).</p></li>
 </ul>
 </section>
