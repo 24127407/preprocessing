@@ -1,6 +1,6 @@
 # Đồ án Tiền xử lý Dữ liệu (Data Preprocessing)
 
-Chào mừng đến với cuốn **Jupyter Book** tổng hợp toàn bộ quá trình phân tích thống kê khám phá (EDA), thiết kế pipeline tiền xử lý định lượng, báo cáo đối chiếu phê bình và cả 2 mục `[Nâng cao]` cho Đồ án Tiền xử lý Dữ liệu.
+Book này tổng hợp toàn bộ quá trình phân tích thống kê khám phá (EDA), thiết kế pipeline tiền xử lý định lượng, báo cáo đối chiếu phê bình cho Đồ án Tiền xử lý Dữ liệu.
 
 - **Sinh viên thực hiện:** Mã Đức Khải
 - **MSSV:** 24127407
