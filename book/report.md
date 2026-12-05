@@ -52,7 +52,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 | Phương pháp mã hóa | Số đặc trưng | Mean VIF | Median VIF | Max VIF | Số cột VIF > 5 / > 10 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | One-Hot (`drop='first'`) | **81** | 5.67 | 2.25 | **105.85** | **15 / 8** |
-| Binary Encoding | **31** (-62%) | 2.26 | 1.47 | $\infty^*$ | 3 / 2 |
+| Binary Encoding | **31** (-62%) | 2.74 | 1.71 | $\infty^*$ | 4 / 4 |
 | Target Encoding (5-Fold CV) | **13** | 3.60 | 1.14 | 17.33 | 2 / 2 (`marital.status_te`, `relationship_te`) |
 | Frequency Encoding | **13** | 1.27 | 1.13 | 2.25 | **0 / 0** |
 | Ordinal Encoding | **13** | 1.14 | 1.04 | 1.67 | **0 / 0** |
