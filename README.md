@@ -2,8 +2,8 @@
 
 - **Sinh viên thực hiện:** Mã Đức Khải
 - **MSSV:** 24127407
-- **Liên kết Jupyter Book (GitHub Pages):** https://TheBrilliantCoder.github.io/24127407/
-- **Mã nguồn (GitHub Repository):** https://github.com/TheBrilliantCoder/24127407
+- **Liên kết Jupyter Book (GitHub Pages):** https://24127407.github.io/preprocessing/
+- **Mã nguồn (GitHub Repository):** https://github.com/24127407/preprocessing
 
 ---
 

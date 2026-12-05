@@ -4,8 +4,8 @@ Chào mừng đến với cuốn **Jupyter Book** tổng hợp toàn bộ quá t
 
 - **Sinh viên thực hiện:** Mã Đức Khải
 - **MSSV:** 24127407
-- **Repository:** [TheBrilliantCoder/24127407](https://github.com/TheBrilliantCoder/24127407)
-- **Trang xuất bản (GitHub Pages):** [https://TheBrilliantCoder.github.io/24127407/](https://TheBrilliantCoder.github.io/24127407/)
+- **Repository:** [24127407/preprocessing](https://github.com/24127407/preprocessing)
+- **Trang xuất bản (GitHub Pages):** [https://24127407.github.io/preprocessing/](https://24127407.github.io/preprocessing/)
 
 ---
 
