@@ -348,9 +348,9 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-ket-qua-text-eda-dinh-luat-zipf">1.2. Phân tích kết quả Text EDA &amp; Định luật Zipf</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline-chuan-hoa-van-ban-5-buoc-so-sanh-4-chien-luoc-tokenization">2. Pipeline Chuẩn hóa Văn bản (5 Bước) &amp; So sánh 4 Chiến lược Tokenization</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline-chuan-hoa-van-ban-so-sanh-tokenization">2. Pipeline Chuẩn hóa Văn bản &amp; So sánh Tokenization</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet">2.1. Cơ sở lý thuyết</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-ket-qua-lam-sach-so-sanh-4-chien-luoc-tokenization">2.2. Phân tích kết quả Làm sạch &amp; So sánh 4 Chiến lược Tokenization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-ket-qua-lam-sach-tokenization">2.2. Phân tích kết quả Làm sạch &amp; Tokenization</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loai-bo-stop-words-so-sanh-stemming-vs-lemmatization">3. Loại bỏ Stop Words &amp; So sánh Stemming vs Lemmatization</a><ul class="nav section-nav flex-column">
@@ -912,8 +912,8 @@ Top 16–50 Positive: ['for', 'was', 'film', 'but', 'movie', 'you', 'on', 'his',
 </ul>
 </section>
 </section>
-<section id="pipeline-chuan-hoa-van-ban-5-buoc-so-sanh-4-chien-luoc-tokenization">
-<h2>2. Pipeline Chuẩn hóa Văn bản (5 Bước) &amp; So sánh 4 Chiến lược Tokenization<a class="headerlink" href="#pipeline-chuan-hoa-van-ban-5-buoc-so-sanh-4-chien-luoc-tokenization" title="Link to this heading">#</a></h2>
+<section id="pipeline-chuan-hoa-van-ban-so-sanh-tokenization">
+<h2>2. Pipeline Chuẩn hóa Văn bản &amp; So sánh Tokenization<a class="headerlink" href="#pipeline-chuan-hoa-van-ban-so-sanh-tokenization" title="Link to this heading">#</a></h2>
 <section id="co-so-ly-thuyet">
 <h3>2.1. Cơ sở lý thuyết<a class="headerlink" href="#co-so-ly-thuyet" title="Link to this heading">#</a></h3>
 <p><strong>Pipeline chuẩn hóa 5 bước có kiểm soát</strong> (ghi nhận kích thước từ vựng và độ dài văn bản trung bình sau từng bước):</p>
@@ -1232,8 +1232,8 @@ Top 16–50 Positive: ['for', 'was', 'film', 'but', 'movie', 'you', 'on', 'his',
 </div>
 </div>
 </section>
-<section id="phan-tich-ket-qua-lam-sach-so-sanh-4-chien-luoc-tokenization">
-<h3>2.2. Phân tích kết quả Làm sạch &amp; So sánh 4 Chiến lược Tokenization<a class="headerlink" href="#phan-tich-ket-qua-lam-sach-so-sanh-4-chien-luoc-tokenization" title="Link to this heading">#</a></h3>
+<section id="phan-tich-ket-qua-lam-sach-tokenization">
+<h3>2.2. Phân tích kết quả Làm sạch &amp; Tokenization<a class="headerlink" href="#phan-tich-ket-qua-lam-sach-tokenization" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Tác động mạnh mẽ của Pipeline làm sạch 5 bước (kèm giữ dấu nháy đơn nội từ):</strong></p>
 <ul>
@@ -1560,7 +1560,7 @@ Stop words (<code class="docutils literal notranslate"><span class="pre">the</sp
 <li><p><strong>Stemming vs Lemmatization (Collision Rate &amp; 5-Fold CV Logistic Regression):</strong></p>
 <ul>
 <li><p><strong>Snowball Stemmer</strong> có Collision Rate cao nhất (<strong><code class="docutils literal notranslate"><span class="pre">37.44%</span></code></strong>, nén từ <code class="docutils literal notranslate"><span class="pre">66.961</span></code> xuống <code class="docutils literal notranslate"><span class="pre">41.893</span></code> từ) và <strong>Porter Stemmer</strong> đạt <strong><code class="docutils literal notranslate"><span class="pre">29.43%</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">47.252</span></code> từ), nhưng cả hai đều làm giảm nhẹ 5-Fold CV F1 xuống <strong><code class="docutils literal notranslate"><span class="pre">0.8758</span></code></strong> và <strong><code class="docutils literal notranslate"><span class="pre">0.8749</span></code></strong> so với không chuẩn hóa (<strong><code class="docutils literal notranslate"><span class="pre">0.8817</span></code></strong>) do hiện tượng <em>over-stemming</em>.</p></li>
-<li><p><strong>WordNet Lemmatizer</strong> có Collision Rate thấp hơn hẳn (<strong><code class="docutils literal notranslate"><span class="pre">9.78%</span></code></strong>, còn <code class="docutils literal notranslate"><span class="pre">60.413</span></code> từ) và giữ CV F1 cao nhất trong 3 bộ chuẩn hóa gốc từ (<strong><code class="docutils literal notranslate"><span class="pre">0.8801</span> <span class="pre">±</span> <span class="pre">0.0026</span></code></strong>). <em>Lưu ý kỹ thuật:</em> Gọi <code class="docutils literal notranslate"><span class="pre">lemmatizer.lemmatize(w)</span></code> không truyền tham số POS sẽ mặc định <code class="docutils literal notranslate"><span class="pre">pos='n'</span></code> (chỉ đưa danh từ số nhiều về số ít, giữ nguyên động từ/tính từ như <code class="docutils literal notranslate"><span class="pre">watching</span></code> hay <code class="docutils literal notranslate"><span class="pre">better</span></code>), giải thích trực tiếp vì sao tỷ lệ va chạm chỉ ở mức <code class="docutils literal notranslate"><span class="pre">9.78%</span></code> và ít gây nhiễu ngữ nghĩa nhất.</p></li>
+<li><p><strong>WordNet Lemmatizer</strong> có Collision Rate thấp hơn hẳn (<strong><code class="docutils literal notranslate"><span class="pre">9.78%</span></code></strong>, còn <code class="docutils literal notranslate"><span class="pre">60.413</span></code> từ) và giữ CV F1 cao nhất trong 3 bộ chuẩn hóa gốc từ (<strong><code class="docutils literal notranslate"><span class="pre">0.8801</span> <span class="pre">±</span> <span class="pre">0.0026</span></code></strong>).</p></li>
 </ul>
 </li>
 </ul>
@@ -1774,14 +1774,14 @@ Stop words (<code class="docutils literal notranslate"><span class="pre">the</sp
       <td>Word2Vec (100d, Train)</td>
       <td>100</td>
       <td>0.000</td>
-      <td>0.6967</td>
-      <td>0.6695</td>
-      <td>0.0272</td>
-      <td>0.0671</td>
+      <td>0.6962</td>
+      <td>0.6688</td>
+      <td>0.0274</td>
+      <td>0.0679</td>
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/6371215a823e101403748fe5bbf682506d4981bca4717a0447811bef22774d22.png" src="_images/6371215a823e101403748fe5bbf682506d4981bca4717a0447811bef22774d22.png" />
+</div></div><img alt="_images/ab2484f9e10a1c1498e867b4aad7f4b085c8cc539272ea965b8f0a2300b6d3ae.png" src="_images/ab2484f9e10a1c1498e867b4aad7f4b085c8cc539272ea965b8f0a2300b6d3ae.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1913,7 +1913,7 @@ Stop words (<code class="docutils literal notranslate"><span class="pre">the</sp
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/2e836e942d9f3b167c92ab8a6d107f2a4932d77eb4b5fa5240f4c6255044cbde.png" src="_images/2e836e942d9f3b167c92ab8a6d107f2a4932d77eb4b5fa5240f4c6255044cbde.png" />
+</div></div><img alt="_images/9e6b0478c25d5d7a257ab61be0b6d88fe4b0f642413e5c8ef20b194db788b43c.png" src="_images/9e6b0478c25d5d7a257ab61be0b6d88fe4b0f642413e5c8ef20b194db788b43c.png" />
 </div>
 </div>
 </section>
@@ -2012,9 +2012,9 @@ Stop words (<code class="docutils literal notranslate"><span class="pre">the</sp
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-ket-qua-text-eda-dinh-luat-zipf">1.2. Phân tích kết quả Text EDA &amp; Định luật Zipf</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline-chuan-hoa-van-ban-5-buoc-so-sanh-4-chien-luoc-tokenization">2. Pipeline Chuẩn hóa Văn bản (5 Bước) &amp; So sánh 4 Chiến lược Tokenization</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline-chuan-hoa-van-ban-so-sanh-tokenization">2. Pipeline Chuẩn hóa Văn bản &amp; So sánh Tokenization</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet">2.1. Cơ sở lý thuyết</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-ket-qua-lam-sach-so-sanh-4-chien-luoc-tokenization">2.2. Phân tích kết quả Làm sạch &amp; So sánh 4 Chiến lược Tokenization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-ket-qua-lam-sach-tokenization">2.2. Phân tích kết quả Làm sạch &amp; Tokenization</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loai-bo-stop-words-so-sanh-stemming-vs-lemmatization">3. Loại bỏ Stop Words &amp; So sánh Stemming vs Lemmatization</a><ul class="nav section-nav flex-column">
