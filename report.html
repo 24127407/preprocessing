@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Chương 4: Báo cáo Tổng hợp &amp; Phân tích So sánh &#8212; Đồ án Tiền xử lý Dữ liệu</title>
+    <title>Chương 4: Báo cáo Tổng hợp, Phân tích Phê bình &amp; Thảo luận Đánh đổi &#8212; Đồ án Tiền xử lý Dữ liệu</title>
   
   
   
@@ -57,10 +57,12 @@
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'report';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản" href="06_text_preprocessing.html" />
+    <link rel="prev" title="Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản ([Nâng cao] Sentence Transformer)" href="06_text_preprocessing.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -175,8 +177,8 @@
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_EDA_tabular.html">Chương 1: Phân tích Thống kê Khám phá Dữ liệu Bảng (Tabular EDA)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_preprocessing_tabular.html">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng &amp; Xử lý Mất cân bằng <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="06_text_preprocessing.html">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 4: Báo cáo Tổng hợp &amp; Phân tích So sánh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_text_preprocessing.html">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Sentence Transformer)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 4: Báo cáo Tổng hợp, Phân tích Phê bình &amp; Thảo luận Đánh đổi</a></li>
 </ul>
 
     </div>
@@ -330,7 +332,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Chương 4: Báo cáo Tổng hợp & Phân tích So sánh</h1>
+    <h1>Chương 4: Báo cáo Tổng hợp, Phân tích Phê bình & Thảo luận Đánh đổi</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -340,9 +342,29 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-ket-qua-phan-a-du-lieu-dang-bang">1. Tổng hợp kết quả Phần (a) – Dữ liệu dạng bảng</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-ket-qua-phan-b-du-lieu-van-ban">2. Tổng hợp kết quả Phần (b) – Dữ liệu văn bản</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-phe-binh-critical-analysis-ket-luan">3. Phân tích phê bình (Critical Analysis) &amp; Kết luận</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-phan-tich-phe-binh-phan-a-du-lieu-dang-bang">1. Tổng hợp &amp; Phân tích Phê bình Phần (a) – Dữ liệu Dạng bảng</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chan-doan-thong-ke-ban-dau-eda-chuong-1">1.1. Chẩn đoán thống kê ban đầu (EDA – Chương 1)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#doi-chieu-dinh-luong-6-khoi-ky-thuat-tien-xu-ly-chuong-2">1.2. Đối chiếu định lượng 6 khối kỹ thuật tiền xử lý (Chương 2)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dien-khuyet-co-kiem-soat-10-mcar-nhan-tao">(1) Điền khuyết có kiểm soát (+10% MCAR nhân tạo)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phat-hien-ngoai-lai-4-nhom-phuong-phap-jaccard-ks-test">(2) Phát hiện ngoại lai (4 nhóm phương pháp + Jaccard + KS Test)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-hoa-levene-s-test-ma-hoa-bien-phan-loai-vif">(3) Chuẩn hóa (Levene’s Test) &amp; Mã hóa biến phân loại (VIF)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop">(4) Lựa chọn &amp; Giảm chiều 3 tầng + <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Mất cân bằng lớp</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-phan-tich-phe-binh-phan-b-du-lieu-van-ban">2. Tổng hợp &amp; Phân tích Phê bình Phần (b) – Dữ liệu Văn bản</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chan-doan-text-eda-zipf-lam-sach-5-buoc-chuong-3">2.1. Chẩn đoán Text EDA, Zipf &amp; Làm sạch 5 bước (Chương 3)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#doi-chieu-tokenization-stop-words-chuan-hoa-goc-tu">2.2. Đối chiếu Tokenization, Stop words &amp; Chuẩn hóa gốc từ</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#doi-chieu-khong-gian-bieu-dien-nang-cao-sentence-transformer-all-minilm-l6-v2">2.3. Đối chiếu Không gian Biểu diễn &amp; <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-ket-danh-doi-trade-offs-anti-leakage-khuyen-nghi-kien-truc">3. Tổng kết Đánh đổi (Trade-offs), Anti-Leakage &amp; Khuyến nghị Kiến trúc</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bon-danh-doi-cot-loi-rut-ra-tu-do-an">3.1. Bốn đánh đổi cốt lõi rút ra từ đồ án</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nguyen-tac-anti-leakage-da-kiem-chung-xuyen-suot-ca-2-phan">3.2. Nguyên tắc Anti-Leakage đã kiểm chứng xuyên suốt cả 2 phần</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kien-truc-pipeline-de-xuat-cho-trien-khai-thuc-te">3.3. Kiến trúc Pipeline đề xuất cho triển khai thực tế</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -354,35 +376,465 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="chuong-4-bao-cao-tong-hop-phan-tich-so-sanh">
-<h1>Chương 4: Báo cáo Tổng hợp &amp; Phân tích So sánh<a class="headerlink" href="#chuong-4-bao-cao-tong-hop-phan-tich-so-sanh" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="chuong-4-bao-cao-tong-hop-phan-tich-phe-binh-thao-luan-danh-doi">
+<h1>Chương 4: Báo cáo Tổng hợp, Phân tích Phê bình &amp; Thảo luận Đánh đổi<a class="headerlink" href="#chuong-4-bao-cao-tong-hop-phan-tich-phe-binh-thao-luan-danh-doi" title="Link to this heading">#</a></h1>
+<p>Chương này tổng hợp có hệ thống toàn bộ kết quả định lượng từ <strong>Phần (a) – Dữ liệu dạng bảng</strong> (<em>Adult Census Income</em>, 32.561 bản ghi) và <strong>Phần (b) – Dữ liệu văn bản</strong> (<em>IMDB Movie Reviews</em>, 20.000 mẫu phân tầng), đối chiếu đa chiều giữa các kỹ thuật tiền xử lý, giải thích nguyên nhân thống kê đằng sau các phát hiện thực nghiệm (bao gồm những kết quả <em>trái trực giác</em> so với lý thuyết thông thường) và rút ra các nguyên tắc thiết kế pipeline tái sản xuất, chống rò rỉ dữ liệu.</p>
+<hr class="docutils" />
+<section id="tong-hop-phan-tich-phe-binh-phan-a-du-lieu-dang-bang">
+<h2>1. Tổng hợp &amp; Phân tích Phê bình Phần (a) – Dữ liệu Dạng bảng<a class="headerlink" href="#tong-hop-phan-tich-phe-binh-phan-a-du-lieu-dang-bang" title="Link to this heading">#</a></h2>
+<section id="chan-doan-thong-ke-ban-dau-eda-chuong-1">
+<h3>1.1. Chẩn đoán thống kê ban đầu (EDA – Chương 1)<a class="headerlink" href="#chan-doan-thong-ke-ban-dau-eda-chuong-1" title="Link to this heading">#</a></h3>
+<p>Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xuất phát từ bằng chứng kiểm định thống kê ở Chương 1:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Hạng mục chẩn đoán</p></th>
+<th class="head text-left"><p>Kiểm định / Thước đo</p></th>
+<th class="head text-left"><p>Kết quả thực nghiệm</p></th>
+<th class="head text-left"><p>Hệ quả thiết kế Pipeline</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Phân phối 6 biến số</strong></p></td>
+<td class="text-left"><p>D’Agostino–Pearson (<span class="math notranslate nohighlight">\(n = 32{,}561\)</span>)</p></td>
+<td class="text-left"><p><strong>0/6 chuẩn</strong> (<span class="math notranslate nohighlight">\(p \ll 0.05\)</span>); <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code> Skew = <code class="docutils literal notranslate"><span class="pre">11.95</span></code>, Kurt = <code class="docutils literal notranslate"><span class="pre">154.78</span></code></p></td>
+<td class="text-left"><p>Tránh giả định chuẩn; ưu tiên Quantile/Z-score có kiểm định</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Tương quan đa biến</strong></p></td>
+<td class="text-left"><p>Pearson &amp; Spearman</p></td>
+<td class="text-left"><p><strong>0 cặp số</strong> có <span class="math notranslate nohighlight">\(|r| &gt; 0.9\)</span> (<span class="math notranslate nohighlight">\(\max|r| = 0.148\)</span>, <span class="math notranslate nohighlight">\(\max|\rho| = 0.167\)</span>)</p></td>
+<td class="text-left"><p>Không có đa cộng tuyến tuyến tính giữa 6 biến số</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Dư thừa cấu trúc</strong></p></td>
+<td class="text-left"><p>Ánh xạ chéo phân loại–số</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">education</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">education.num</span></code> <strong>tương ứng 1–1 tuyệt đối</strong></p></td>
+<td class="text-left"><p>Loại bỏ <code class="docutils literal notranslate"><span class="pre">education</span></code> tránh <span class="math notranslate nohighlight">\(\text{VIF} = \infty\)</span> khi mã hóa</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Cơ chế khuyết thiếu</strong></p></td>
+<td class="text-left"><p>Little’s MCAR Test (<span class="math notranslate nohighlight">\(J = 5\)</span>)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(d^2 = 1194.03\)</span>, <span class="math notranslate nohighlight">\(\text{df} = 29\)</span>, <span class="math notranslate nohighlight">\(p = 6.93 \times 10^{-233}\)</span></p></td>
+<td class="text-left"><p><strong>Bác bỏ MCAR</strong>; chứng minh <strong>MAR</strong> (<code class="docutils literal notranslate"><span class="pre">workclass</span></code>/<code class="docutils literal notranslate"><span class="pre">occupation</span></code> trùng khớp 100%) + <strong>MNAR</strong> (<code class="docutils literal notranslate"><span class="pre">native.country</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Mất cân bằng lớp</strong></p></td>
+<td class="text-left"><p>Tỷ lệ nhãn <code class="docutils literal notranslate"><span class="pre">income</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">&lt;=50K</span></code>: <code class="docutils literal notranslate"><span class="pre">75.92%</span></code> vs <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>: <code class="docutils literal notranslate"><span class="pre">24.08%</span></code> (<code class="docutils literal notranslate"><span class="pre">3.15</span> <span class="pre">:</span> <span class="pre">1</span></code>)</p></td>
+<td class="text-left"><p>Đánh giá bằng F1-macro, Precision/Recall lớp thiểu số &amp; AUC-ROC</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="doi-chieu-dinh-luong-6-khoi-ky-thuat-tien-xu-ly-chuong-2">
+<h3>1.2. Đối chiếu định lượng 6 khối kỹ thuật tiền xử lý (Chương 2)<a class="headerlink" href="#doi-chieu-dinh-luong-6-khoi-ky-thuat-tien-xu-ly-chuong-2" title="Link to this heading">#</a></h3>
+<section id="dien-khuyet-co-kiem-soat-10-mcar-nhan-tao">
+<h4>(1) Điền khuyết có kiểm soát (+10% MCAR nhân tạo)<a class="headerlink" href="#dien-khuyet-co-kiem-soat-10-mcar-nhan-tao" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Xếp hạng</p></th>
+<th class="head text-left"><p>Chiến lược điền khuyết</p></th>
+<th class="head text-center"><p>Standardized RMSE</p></th>
+<th class="head text-left"><p>Nhận xét thống kê</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><strong>1</strong></p></td>
+<td class="text-left"><p><strong>MICE (<code class="docutils literal notranslate"><span class="pre">IterativeImputer</span></code>)</strong></p></td>
+<td class="text-center"><p><strong>1.0195</strong></p></td>
+<td class="text-left"><p>Tốt nhất nhờ hồi quy lặp đa biến khai thác tương quan đồng thời giữa các cột</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-left"><p>Mean</p></td>
+<td class="text-center"><p>1.0284</p></td>
+<td class="text-left"><p>Ổn định, tối ưu sai số bình phương khi tương quan tuyến tính yếu</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-left"><p>Median</p></td>
+<td class="text-center"><p>1.0376</p></td>
+<td class="text-left"><p>Kháng ngoại lai nhưng lệch so với kỳ vọng trung bình trên biến zero-inflated</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>4</p></td>
+<td class="text-left"><p>k-NN (<span class="math notranslate nohighlight">\(k = 10\)</span>)</p></td>
+<td class="text-center"><p>1.0478</p></td>
+<td class="text-left"><p>Giảm phương sai so với <span class="math notranslate nohighlight">\(k=3, 5\)</span> nhưng chi phí <span class="math notranslate nohighlight">\(O(N^2)\)</span> cao</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>5</p></td>
+<td class="text-left"><p>Mode (Most Frequent)</p></td>
+<td class="text-center"><p>1.0524</p></td>
+<td class="text-left"><p>Không tối ưu cho biến liên tục; phù hợp cho biến phân loại</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>6</p></td>
+<td class="text-left"><p>k-NN (<span class="math notranslate nohighlight">\(k = 5\)</span>)</p></td>
+<td class="text-center"><p>1.0912</p></td>
+<td class="text-left"><p>Phương sai nội suy tăng khi <span class="math notranslate nohighlight">\(k\)</span> giảm</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>7</p></td>
+<td class="text-left"><p>k-NN (<span class="math notranslate nohighlight">\(k = 3\)</span>)</p></td>
+<td class="text-center"><p>1.1595</p></td>
+<td class="text-left"><p>Kém nhất do phương sai cao trong không gian 6 chiều có ngoại lai cực trị</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <blockquote>
-<div><p><em>Trạng thái: Khung chương khởi tạo (Giai đoạn 1). Nội dung phân tích đối chiếu định lượng đầy đủ sẽ được tổng hợp sau khi hoàn tất Phần (a) và Phần (b).</em></p>
+<div><p><strong>Phân tích phê bình:</strong> Một phát hiện thú vị là <strong>k-NN (<span class="math notranslate nohighlight">\(k=3, 5\)</span>) có RMSE kém hơn cả Mean đơn giản</strong>. Nguyên nhân đến từ Chương 1: 6 biến số có tương quan cặp rất yếu (<span class="math notranslate nohighlight">\(\max |r| = 0.148\)</span>) kèm ngoại lai cực đại ở <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>, khiến khoảng cách Euclidean giữa các điểm kém tin cậy khi chỉ lấy 3–5 láng giềng. Trong pipeline thực tế, vì 3 cột khuyết tự nhiên (<code class="docutils literal notranslate"><span class="pre">workclass</span></code>, <code class="docutils literal notranslate"><span class="pre">occupation</span></code>, <code class="docutils literal notranslate"><span class="pre">native.country</span></code>) đều là biến phân loại theo cơ chế <strong>MAR</strong>, ta kết hợp <strong>Mode Imputation</strong> (fit trên Train) cùng biến cờ nhị phân <strong><code class="docutils literal notranslate"><span class="pre">is_workclass_missing</span></code></strong> để không đánh mất tín hiệu dự báo từ chính việc khuyết dữ liệu.</p>
 </div></blockquote>
-<section id="tong-hop-ket-qua-phan-a-du-lieu-dang-bang">
-<h2>1. Tổng hợp kết quả Phần (a) – Dữ liệu dạng bảng<a class="headerlink" href="#tong-hop-ket-qua-phan-a-du-lieu-dang-bang" title="Link to this heading">#</a></h2>
+</section>
+<section id="phat-hien-ngoai-lai-4-nhom-phuong-phap-jaccard-ks-test">
+<h4>(2) Phát hiện ngoại lai (4 nhóm phương pháp + Jaccard + KS Test)<a class="headerlink" href="#phat-hien-ngoai-lai-4-nhom-phuong-phap-jaccard-ks-test" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phương pháp</p></th>
+<th class="head text-center"><p>Tỷ lệ ngoại lai (%)</p></th>
+<th class="head text-center"><p>Tỷ lệ <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> trong ngoại lai (%)</p></th>
+<th class="head text-center"><p>Số biến dịch chuyển trên KS (<span class="math notranslate nohighlight">\(p &lt; 0.05\)</span>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>IQR (<span class="math notranslate nohighlight">\(1.5 \times \text{IQR}\)</span>)</p></td>
+<td class="text-center"><p>41.66%</p></td>
+<td class="text-center"><p>28.54%</p></td>
+<td class="text-center"><p><strong>6 / 6</strong> (méo phân phối nặng)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Z-score (<span class="math notranslate nohighlight">\(|z| &gt; 3\)</span>)</p></td>
+<td class="text-center"><p>8.46%</p></td>
+<td class="text-center"><p>44.09%</p></td>
+<td class="text-center"><p>1 / 6 (<code class="docutils literal notranslate"><span class="pre">capital.loss</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Isolation Forest (<span class="math notranslate nohighlight">\(c = 0.01 / 0.05 / 0.10\)</span>)</p></td>
+<td class="text-center"><p>1.00% / 5.00% / 10.00%</p></td>
+<td class="text-center"><p><strong>75.00% / 56.00% / 47.90%</strong></p></td>
+<td class="text-center"><p>1 / 6 (ở <span class="math notranslate nohighlight">\(c = 0.05\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>LOF (<span class="math notranslate nohighlight">\(k = 10 / 20 / 50\)</span>)</p></td>
+<td class="text-center"><p>5.00%</p></td>
+<td class="text-center"><p>23.60% / 29.00% / 38.40%</p></td>
+<td class="text-center"><p>0 / 6 (ở <span class="math notranslate nohighlight">\(k = 20\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>DBSCAN</p></td>
+<td class="text-center"><p>1.21%</p></td>
+<td class="text-center"><p><strong>53.72%</strong></p></td>
+<td class="text-center"><p>0 / 6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong>Phân tích phê bình:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Cạm bẫy IQR trên biến Zero-Inflated:</strong> Vì <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code> và <code class="docutils literal notranslate"><span class="pre">capital.loss</span></code> có <span class="math notranslate nohighlight">\(Q_1 = Q_3 = 0 \Rightarrow \text{IQR} = 0\)</span>, quy tắc IQR đánh dấu sai <strong>41.66%</strong> tập dữ liệu và phá vỡ phân phối 6/6 thuộc tính trên kiểm định KS.</p></li>
+<li><p><strong>Ngoại lai <span class="math notranslate nohighlight">\(\ne\)</span> Nhiễu:</strong> Nhóm ngoại lai của Isolation Forest (<span class="math notranslate nohighlight">\(c=0.01\)</span>) có tỷ lệ <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> lên tới <strong>75.00%</strong> (gấp hơn 3 lần trung bình <code class="docutils literal notranslate"><span class="pre">24.09%</span></code>). Xóa ngoại lai một cách cơ học sẽ tiêu diệt chính tín hiệu phân biệt mạnh nhất của lớp thiểu số.</p></li>
+</ol>
+</div></blockquote>
+</section>
+<section id="chuan-hoa-levene-s-test-ma-hoa-bien-phan-loai-vif">
+<h4>(3) Chuẩn hóa (Levene’s Test) &amp; Mã hóa biến phân loại (VIF)<a class="headerlink" href="#chuan-hoa-levene-s-test-ma-hoa-bien-phan-loai-vif" title="Link to this heading">#</a></h4>
 <ul class="simple">
-<li><p>Đối chiếu RMSE của 5 chiến lược điền khuyết (Mean, Median, Mode, k-NN, MICE).</p></li>
-<li><p>So sánh độ chồng chéo (Jaccard) và tác động phân phối (KS test) giữa 4 nhóm phát hiện ngoại lai.</p></li>
-<li><p>Đánh giá đồng nhất phương sai (Levene’s test) sau chuẩn hóa và đa cộng tuyến (VIF) sau mã hóa biến phân loại.</p></li>
-<li><p>So sánh hiệu năng CV F1-score qua 3 tầng chọn/giảm chiều đặc trưng và tác động của SMOTE/ADASYN/RUS.</p></li>
+<li><p><strong>Chuẩn hóa:</strong> <code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> bộc lộ điểm yếu tương tự IQR khi <span class="math notranslate nohighlight">\(\text{IQR} = 0\)</span> trên <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code> (phương sai bùng nổ lên <span class="math notranslate nohighlight">\(9.32 \times 10^6\)</span>). <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> đưa phương sai 6 biến về đúng <code class="docutils literal notranslate"><span class="pre">1.0000</span></code> (<code class="docutils literal notranslate"><span class="pre">Std</span> <span class="pre">of</span> <span class="pre">Variances</span> <span class="pre">=</span> <span class="pre">0</span></code>), còn <code class="docutils literal notranslate"><span class="pre">QuantileTransformer</span> <span class="pre">(normal)</span></code> hạ thống kê Levene giữa các thuộc tính xuống <code class="docutils literal notranslate"><span class="pre">606.55</span></code> (giảm mạnh so với Min-Max <code class="docutils literal notranslate"><span class="pre">9458.66</span></code>) và khử lệch nặng hiệu quả.</p></li>
+<li><p><strong>Mã hóa &amp; VIF:</strong></p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Phương pháp mã hóa</p></th>
+<th class="head text-center"><p>Số đặc trưng</p></th>
+<th class="head text-center"><p>Mean VIF</p></th>
+<th class="head text-center"><p>Median VIF</p></th>
+<th class="head text-center"><p>Max VIF</p></th>
+<th class="head text-center"><p>Số cột VIF &gt; 5 / &gt; 10</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>One-Hot (<code class="docutils literal notranslate"><span class="pre">drop='first'</span></code>)</p></td>
+<td class="text-center"><p><strong>81</strong></p></td>
+<td class="text-center"><p>5.67</p></td>
+<td class="text-center"><p>2.25</p></td>
+<td class="text-center"><p><strong>105.85</strong></p></td>
+<td class="text-center"><p><strong>15 / 8</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Binary Encoding</p></td>
+<td class="text-center"><p><strong>31</strong> (-62%)</p></td>
+<td class="text-center"><p>2.74</p></td>
+<td class="text-center"><p>1.71</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\infty^*\)</span></p></td>
+<td class="text-center"><p>4 / 4</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Target Encoding (5-Fold CV)</p></td>
+<td class="text-center"><p><strong>13</strong></p></td>
+<td class="text-center"><p>3.60</p></td>
+<td class="text-center"><p>1.14</p></td>
+<td class="text-center"><p>17.33</p></td>
+<td class="text-center"><p>2 / 2 (<code class="docutils literal notranslate"><span class="pre">marital.status_te</span></code>, <code class="docutils literal notranslate"><span class="pre">relationship_te</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Frequency Encoding</p></td>
+<td class="text-center"><p><strong>13</strong></p></td>
+<td class="text-center"><p>1.27</p></td>
+<td class="text-center"><p>1.13</p></td>
+<td class="text-center"><p>2.25</p></td>
+<td class="text-center"><p><strong>0 / 0</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Ordinal Encoding</p></td>
+<td class="text-center"><p><strong>13</strong></p></td>
+<td class="text-center"><p>1.14</p></td>
+<td class="text-center"><p>1.04</p></td>
+<td class="text-center"><p>1.67</p></td>
+<td class="text-center"><p><strong>0 / 0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>*Trong Binary Encoding, 2 cột bit của biến nhị phân 2 mức (<code class="docutils literal notranslate"><span class="pre">sex</span></code>) tạo đa cộng tuyến hoàn hảo và dễ dàng loại bỏ; đối với biến high-cardinality <code class="docutils literal notranslate"><span class="pre">native.country</span></code> (41 quốc gia), Binary Encoding nén hiệu quả từ 40 cột One-Hot xuống chỉ còn 6 bit.</em></p>
+</section>
+<section id="lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop">
+<h4>(4) Lựa chọn &amp; Giảm chiều 3 tầng + <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Mất cân bằng lớp<a class="headerlink" href="#lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p><strong>Lựa chọn &amp; Giảm chiều:</strong> ANOVA F-test chứng minh <code class="docutils literal notranslate"><span class="pre">fnlwgt</span></code> hoàn toàn không có ý nghĩa thống kê (<span class="math notranslate nohighlight">\(F = 1.19, p = 0.276 &gt; 0.05\)</span>). Cả Filter (MI), Embedded (RF, GB) và Wrapper (RFE-CV, <span class="math notranslate nohighlight">\(k^* = 14\)</span>, 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.6520</span></code>) đều đồng thuận nhóm đặc trưng chủ chốt là <code class="docutils literal notranslate"><span class="pre">relationship</span></code>, <code class="docutils literal notranslate"><span class="pre">marital.status</span></code>, <code class="docutils literal notranslate"><span class="pre">education.num</span></code>, <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>, <code class="docutils literal notranslate"><span class="pre">age</span></code> và <code class="docutils literal notranslate"><span class="pre">occupation</span></code>. Về giảm chiều, <strong>PCA</strong> cần <strong>11 PC</strong> để giữ <span class="math notranslate nohighlight">\(\ge 90\%\)</span> phương sai (<code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">PC</span></code> cho <span class="math notranslate nohighlight">\(\ge 95\%\)</span>); <strong>t-SNE</strong> và <strong>UMAP</strong> bóc tách cụm phi tuyến rõ hơn hẳn PCA 2D (<code class="docutils literal notranslate"><span class="pre">31.12%</span></code> phương sai).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Imbalanced Learning (đánh giá trên Tập Test gốc 6.508 mẫu chưa tái cân bằng):</strong></p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Chiến lược Resampling (chỉ trên Train)</p></th>
+<th class="head text-center"><p>Cỡ Train</p></th>
+<th class="head text-center"><p>Precision (<code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>)</p></th>
+<th class="head text-center"><p>Recall (<code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>)</p></th>
+<th class="head text-center"><p>F1-macro</p></th>
+<th class="head text-center"><p>F1 (<code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>)</p></th>
+<th class="head text-center"><p>AUC-ROC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Baseline (No Resampling)</strong></p></td>
+<td class="text-center"><p>26.029</p></td>
+<td class="text-center"><p><strong>0.7837</strong></p></td>
+<td class="text-center"><p>0.5823</p></td>
+<td class="text-center"><p><strong>0.7900</strong></p></td>
+<td class="text-center"><p>0.6681</p></td>
+<td class="text-center"><p><strong>0.9126</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Random Under-sampling (RUS)</strong></p></td>
+<td class="text-center"><p><strong>12.542</strong></p></td>
+<td class="text-center"><p>0.5605</p></td>
+<td class="text-center"><p>0.8533</p></td>
+<td class="text-center"><p>0.7677</p></td>
+<td class="text-center"><p><strong>0.6766</strong></p></td>
+<td class="text-center"><p>0.9109</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>SMOTE</p></td>
+<td class="text-center"><p>39.516</p></td>
+<td class="text-center"><p>0.4956</p></td>
+<td class="text-center"><p>0.8999</p></td>
+<td class="text-center"><p>0.7270</p></td>
+<td class="text-center"><p>0.6392</p></td>
+<td class="text-center"><p>0.8907</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>ADASYN</p></td>
+<td class="text-center"><p>39.116</p></td>
+<td class="text-center"><p>0.4731</p></td>
+<td class="text-center"><p><strong>0.9101</strong></p></td>
+<td class="text-center"><p>0.7087</p></td>
+<td class="text-center"><p>0.6226</p></td>
+<td class="text-center"><p>0.8707</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong>Phân tích phê bình sâu sắc:</strong> Trái với định kiến phổ biến rằng SMOTE/ADASYN luôn tốt hơn Under-sampling, trên Adult Census <strong>Random Under-sampling (RUS) vượt SMOTE và ADASYN trên cả 3 chỉ số F1-macro (<code class="docutils literal notranslate"><span class="pre">0.7677</span></code>), F1 lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> (<code class="docutils literal notranslate"><span class="pre">0.6766</span></code> – cao nhất toàn bảng) và AUC-ROC (<code class="docutils literal notranslate"><span class="pre">0.9109</span></code>)</strong> với thời gian huấn luyện giảm 3 lần. Nguyên nhân là tỷ lệ mất cân bằng ở đây chỉ ở mức trung bình (<code class="docutils literal notranslate"><span class="pre">3.15:1</span></code>) và số lượng mẫu lớp thiểu số thật đã rất lớn (&gt;6.200 dòng); việc nội suy tuyến tính của SMOTE/ADASYN trên các đặc trưng đã Target-Encode và biến zero-inflated (<code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>) sinh ra các mẫu tổng hợp phi thực tế ở vùng biên chồng lấp, làm suy giảm Precision nặng hơn RUS.</p>
+</div></blockquote>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="tong-hop-phan-tich-phe-binh-phan-b-du-lieu-van-ban">
+<h2>2. Tổng hợp &amp; Phân tích Phê bình Phần (b) – Dữ liệu Văn bản<a class="headerlink" href="#tong-hop-phan-tich-phe-binh-phan-b-du-lieu-van-ban" title="Link to this heading">#</a></h2>
+<section id="chan-doan-text-eda-zipf-lam-sach-5-buoc-chuong-3">
+<h3>2.1. Chẩn đoán Text EDA, Zipf &amp; Làm sạch 5 bước (Chương 3)<a class="headerlink" href="#chan-doan-text-eda-zipf-lam-sach-5-buoc-chuong-3" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Độ dài văn bản (Mann–Whitney U):</strong> Không có khác biệt ý nghĩa thống kê giữa <code class="docutils literal notranslate"><span class="pre">Negative</span></code> và <code class="docutils literal notranslate"><span class="pre">Positive</span></code> ở <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span> (số từ: <span class="math notranslate nohighlight">\(p = 0.0712\)</span>; số ký tự: <span class="math notranslate nohighlight">\(p = 0.2646\)</span>) <span class="math notranslate nohighlight">\(\rightarrow\)</span> độ dài không phải đặc trưng phân loại cảm xúc.</p></li>
+<li><p><strong>Định luật Zipf &amp; TTR:</strong> Toàn bộ <code class="docutils literal notranslate"><span class="pre">68.388</span></code> từ tuân thủ chặt đường tuyến tính log-log với <strong><span class="math notranslate nohighlight">\(R^2 = 0.9752\)</span></strong> và <span class="math notranslate nohighlight">\(\alpha = 1.6001\)</span>; <code class="docutils literal notranslate"><span class="pre">Positive</span></code> có từ vựng phong phú hơn nhẹ (<code class="docutils literal notranslate"><span class="pre">51.457</span></code> vs <code class="docutils literal notranslate"><span class="pre">48.806</span></code> types).</p></li>
+<li><p><strong>Pipeline làm sạch 5 bước:</strong> Xóa thẻ HTML (<code class="docutils literal notranslate"><span class="pre">br</span></code> từng đứng hạng 6 và hạng 8 trong dữ liệu thô!), URL, ký tự đặc biệt và chuẩn hóa khoảng trắng giúp cắt giảm <strong>70.07% kích thước từ vựng nhiễu</strong> (<code class="docutils literal notranslate"><span class="pre">244.628</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">73.219</span></code> từ).</p></li>
 </ul>
 </section>
-<section id="tong-hop-ket-qua-phan-b-du-lieu-van-ban">
-<h2>2. Tổng hợp kết quả Phần (b) – Dữ liệu văn bản<a class="headerlink" href="#tong-hop-ket-qua-phan-b-du-lieu-van-ban" title="Link to this heading">#</a></h2>
+<section id="doi-chieu-tokenization-stop-words-chuan-hoa-goc-tu">
+<h3>2.2. Đối chiếu Tokenization, Stop words &amp; Chuẩn hóa gốc từ<a class="headerlink" href="#doi-chieu-tokenization-stop-words-chuan-hoa-goc-tu" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Kỹ thuật</p></th>
+<th class="head text-left"><p>Biến thể</p></th>
+<th class="head text-center"><p>Vocab Size</p></th>
+<th class="head text-center"><p>Chỉ số cốt lõi</p></th>
+<th class="head text-left"><p>Hiệu năng / Nhận xét</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Tokenization</strong></p></td>
+<td class="text-left"><p>Word-level (NLTK)</p></td>
+<td class="text-center"><p>64.073</p></td>
+<td class="text-center"><p>OOV = <code class="docutils literal notranslate"><span class="pre">0.88%</span></code></p></td>
+<td class="text-left"><p>Chuỗi gọn (<code class="docutils literal notranslate"><span class="pre">236.3</span></code> tokens) nhưng vẫn còn OOV</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Sentence-level (NLTK)</p></td>
+<td class="text-center"><p>191.166</p></td>
+<td class="text-center"><p>OOV = <code class="docutils literal notranslate"><span class="pre">96.46%</span></code></p></td>
+<td class="text-left"><p>Không tái sử dụng được làm đơn vị từ vựng</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Character-level</p></td>
+<td class="text-center"><p>28</p></td>
+<td class="text-center"><p>OOV = <code class="docutils literal notranslate"><span class="pre">0.00%</span></code></p></td>
+<td class="text-left"><p>Chuỗi phình gấp 5.3× (<code class="docutils literal notranslate"><span class="pre">1.260.2</span></code> tokens)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>Subword BPE (HF, <span class="math notranslate nohighlight">\(V=10\text{k}\)</span>)</strong></p></td>
+<td class="text-center"><p><strong>10.000</strong></p></td>
+<td class="text-center"><p><strong>OOV = <code class="docutils literal notranslate"><span class="pre">0.00%</span></code></strong></p></td>
+<td class="text-left"><p>Giảm 84.4% vocab so với Word, chuỗi chỉ tăng 10.3% (<code class="docutils literal notranslate"><span class="pre">260.6</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Stop words</strong></p></td>
+<td class="text-left"><p>Giữ nguyên</p></td>
+<td class="text-center"><p>66.119</p></td>
+<td class="text-center"><p>Mean MI = <code class="docutils literal notranslate"><span class="pre">0.000798</span></code></p></td>
+<td class="text-left"><p>NB F1 = <code class="docutils literal notranslate"><span class="pre">0.8490</span></code> (Acc <code class="docutils literal notranslate"><span class="pre">0.8510</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>NLTK mặc định</p></td>
+<td class="text-center"><p>65.967</p></td>
+<td class="text-center"><p>Mean MI = <code class="docutils literal notranslate"><span class="pre">0.000726</span></code></p></td>
+<td class="text-left"><p>NB F1 = <code class="docutils literal notranslate"><span class="pre">0.8565</span></code> — <strong>phá vỡ câu phủ định</strong> (<code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">good</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">good</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>Tùy chỉnh (Giữ phủ định)</strong></p></td>
+<td class="text-center"><p>65.989</p></td>
+<td class="text-center"><p>Mean MI = <code class="docutils literal notranslate"><span class="pre">0.000740</span></code></p></td>
+<td class="text-left"><p><strong>NB F1 = <code class="docutils literal notranslate"><span class="pre">0.8594</span></code> (Acc <code class="docutils literal notranslate"><span class="pre">0.8600</span></code>) — cao nhất!</strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Stem / Lemma</strong></p></td>
+<td class="text-left"><p>Không chuẩn hóa (Base)</p></td>
+<td class="text-center"><p>65.989</p></td>
+<td class="text-center"><p>Collision = <code class="docutils literal notranslate"><span class="pre">0.00%</span></code></p></td>
+<td class="text-left"><p><strong>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8824</span> <span class="pre">±</span> <span class="pre">0.0025</span></code></strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>WordNet Lemmatizer</strong></p></td>
+<td class="text-center"><p>59.458</p></td>
+<td class="text-center"><p><strong>Collision = <code class="docutils literal notranslate"><span class="pre">9.90%</span></code></strong></p></td>
+<td class="text-left"><p><strong>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8795</span> <span class="pre">±</span> <span class="pre">0.0028</span></code></strong> (ít mất ngữ nghĩa nhất)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Snowball Stemmer</p></td>
+<td class="text-center"><p>41.752</p></td>
+<td class="text-center"><p>Collision = <code class="docutils literal notranslate"><span class="pre">36.73%</span></code></p></td>
+<td class="text-left"><p>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8764</span> <span class="pre">±</span> <span class="pre">0.0041</span></code> (<em>over-stemming</em>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p>Porter Stemmer</p></td>
+<td class="text-center"><p>46.243</p></td>
+<td class="text-center"><p>Collision = <code class="docutils literal notranslate"><span class="pre">29.92%</span></code></p></td>
+<td class="text-left"><p>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8750</span> <span class="pre">±</span> <span class="pre">0.0038</span></code> (<em>over-stemming</em>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="doi-chieu-khong-gian-bieu-dien-nang-cao-sentence-transformer-all-minilm-l6-v2">
+<h3>2.3. Đối chiếu Không gian Biểu diễn &amp; <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>)<a class="headerlink" href="#doi-chieu-khong-gian-bieu-dien-nang-cao-sentence-transformer-all-minilm-l6-v2" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Giai đoạn đánh giá</p></th>
+<th class="head text-left"><p>Biểu diễn văn bản</p></th>
+<th class="head text-center"><p>Số chiều</p></th>
+<th class="head text-center"><p>Sparsity (%)</p></th>
+<th class="head text-center"><p>Silhouette Score</p></th>
+<th class="head text-center"><p>Cosine Gap / Linear SVM F1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Truyền thống</strong> <em>(Test 1.600 mẫu)</em></p></td>
+<td class="text-left"><p>BoW (1-gram)</p></td>
+<td class="text-center"><p>20.000</p></td>
+<td class="text-center"><p>99.523%</p></td>
+<td class="text-center"><p>0.0063 <em>(True)</em></p></td>
+<td class="text-center"><p>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0056</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>TF-IDF (1-gram)</p></td>
+<td class="text-center"><p>20.000</p></td>
+<td class="text-center"><p>99.523%</p></td>
+<td class="text-center"><p>0.0027 <em>(True)</em></p></td>
+<td class="text-center"><p>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0028</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p>TF-IDF (1–2 gram)</p></td>
+<td class="text-center"><p>25.000</p></td>
+<td class="text-center"><p>99.548%</p></td>
+<td class="text-center"><p>0.0022 <em>(True)</em></p></td>
+<td class="text-center"><p>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0023</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>TF-IDF (1–3 gram)</p></td>
+<td class="text-center"><p>25.000</p></td>
+<td class="text-center"><p>99.547%</p></td>
+<td class="text-center"><p>0.0022 <em>(True)</em></p></td>
+<td class="text-center"><p>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0023</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>Word2Vec (100d, Train)</strong></p></td>
+<td class="text-center"><p><strong>100</strong></p></td>
+<td class="text-center"><p><strong>0.000%</strong></p></td>
+<td class="text-center"><p><strong>0.0748</strong> <em>(True)</em></p></td>
+<td class="text-center"><p><strong>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0303</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code></strong> <em>(2.400 Tr / 600 Te)</em></p></td>
+<td class="text-left"><p><strong>TF-IDF (1–2 gram)</strong></p></td>
+<td class="text-center"><p>20.000</p></td>
+<td class="text-center"><p>98.963%</p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0.0071</span></code> <em>(K-Means)</em> / <code class="docutils literal notranslate"><span class="pre">0.0027</span></code> <em>(True)</em></p></td>
+<td class="text-center"><p><strong>Linear SVM F1 = <code class="docutils literal notranslate"><span class="pre">0.8465</span></code></strong> (Acc <code class="docutils literal notranslate"><span class="pre">0.8417</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>)</strong></p></td>
+<td class="text-center"><p><strong>384</strong></p></td>
+<td class="text-center"><p><strong>0.000%</strong></p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">0.0707</span></code></strong> <em>(K-Means, <strong>10×</strong>)</em> / <strong><code class="docutils literal notranslate"><span class="pre">0.0192</span></code></strong> <em>(True, <strong>7×</strong>)</em></p></td>
+<td class="text-center"><p>Linear SVM F1 = <code class="docutils literal notranslate"><span class="pre">0.7993</span></code> (Acc <code class="docutils literal notranslate"><span class="pre">0.7967</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong>Phân tích phê bình sâu sắc (TF-IDF vs <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>):</strong></p>
 <ul class="simple">
-<li><p>Tổng kết đặc trưng ngôn ngữ (Mann-Whitney U, TTR, định luật Zipf).</p></li>
-<li><p>Đánh giá đánh đổi giữa 4 chiến lược Tokenization (Vocab size, OOV rate, độ dài chuỗi).</p></li>
-<li><p>Tác động của loại bỏ Stop words (MI, Naive Bayes) và chuẩn hóa gốc từ (Collision rate, Logistic Regression CV).</p></li>
-<li><p>So sánh không gian biểu diễn thưa (BoW, TF-IDF) vs dày đặc (Word2Vec, <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>) qua Silhouette score và Linear SVM F1-score.</p></li>
+<li><p><strong>Phân cụm không giám sát (Clustering):</strong> <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> vượt trội <strong>10 lần về K-Means Silhouette (<code class="docutils literal notranslate"><span class="pre">0.0707</span></code> vs <code class="docutils literal notranslate"><span class="pre">0.0071</span></code>)</strong> và <strong>7 lần về True-Label Silhouette (<code class="docutils literal notranslate"><span class="pre">0.0192</span></code> vs <code class="docutils literal notranslate"><span class="pre">0.0027</span></code>)</strong> vì ánh xạ các câu đồng nghĩa vào cùng lân cận trong không gian dày đặc 384 chiều, thay vì trực giao hóa mọi từ khác mặt chữ như TF-IDF.</p></li>
+<li><p><strong>Phân loại có giám sát (Linear SVM) trên văn bản dài:</strong> TF-IDF (1–2 gram) lại nhỉnh hơn (<code class="docutils literal notranslate"><span class="pre">0.8465</span></code> vs <code class="docutils literal notranslate"><span class="pre">0.7993</span></code>) do hai nguyên nhân kỹ thuật rõ ràng: (1) <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> bị giới hạn ngữ cảnh <strong><code class="docutils literal notranslate"><span class="pre">max_seq_length</span> <span class="pre">=</span> <span class="pre">256</span> <span class="pre">tokens</span></code></strong>, cắt mất đoạn kết luận của các review IMDB dài (&gt;256 từ); và (2) mô hình MiniLM được huấn luyện tối ưu độ tương đồng <em>chủ đề ngữ nghĩa</em> (nên 2 review cùng chủ đề phim kinh dị nhưng trái chiều cảm xúc vẫn có thể ở gần nhau), trong khi Linear SVM trên 20.000 n-gram TF-IDF đọc trọn 100% văn bản và gán trọng số trực tiếp vào từ/cụm phân cực cảm xúc.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="tong-ket-danh-doi-trade-offs-anti-leakage-khuyen-nghi-kien-truc">
+<h2>3. Tổng kết Đánh đổi (Trade-offs), Anti-Leakage &amp; Khuyến nghị Kiến trúc<a class="headerlink" href="#tong-ket-danh-doi-trade-offs-anti-leakage-khuyen-nghi-kien-truc" title="Link to this heading">#</a></h2>
+<section id="bon-danh-doi-cot-loi-rut-ra-tu-do-an">
+<h3>3.1. Bốn đánh đổi cốt lõi rút ra từ đồ án<a class="headerlink" href="#bon-danh-doi-cot-loi-rut-ra-tu-do-an" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Độ chính xác dự báo vs Khả năng diễn giải &amp; Chi phí tính toán:</strong> Trong dữ liệu bảng, MICE đạt RMSE điền khuyết tốt nhất nhưng nặng hơn Mean/Median; Target Encoding (13 chiều) và Binary Encoding (31 chiều) giảm mạnh số chiều so với One-Hot (81 chiều) nhưng đòi hỏi thiết kế Out-of-Fold CV chặt chẽ. Trong văn bản, TF-IDF chạy tính bằng giây trên CPU và đọc trọn văn bản dài, trong khi Sentence Transformer tốn tài nguyên hơn gấp hàng chục lần nhưng vượt trội về phân cụm ngữ nghĩa.</p></li>
+<li><p><strong>Bảo toàn thông tin vs Loại nhiễu:</strong> Xóa ngoại lai theo IQR làm mất 41.66% dữ liệu và đánh mất lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>; xóa stop words mặc định làm mất từ phủ định; Stemming mạnh (Snowball, collision 36.73%) làm mất sắc thái từ. Mọi bước “làm sạch” đều phải được <strong>kiểm chứng định lượng</strong> trên tập kiểm định thay vì áp dụng theo thói quen.</p></li>
+<li><p><strong>Precision vs Recall trong dữ liệu mất cân bằng:</strong> Resampling (SMOTE, ADASYN, RUS) luôn dịch chuyển ranh giới quyết định theo hướng tăng Recall và giảm Precision. Việc lựa chọn phụ thuộc trực tiếp vào chi phí sai số nghiệp vụ (False Negative vs False Positive), và không phải lúc nào oversampling tổng hợp cũng thắng under-sampling hay hiệu chỉnh ngưỡng (<em>threshold tuning</em>).</p></li>
+<li><p><strong>Tính thưa (Sparsity) vs Độ dài ngữ cảnh:</strong> Không gian thưa (BoW/TF-IDF, sparsity &gt; 99.5%) không bị giới hạn chiều dài tài liệu nhưng mù ngữ nghĩa đồng nghĩa; không gian dày đặc (MiniLM, sparsity 0%) hiểu ngữ nghĩa sâu nhưng chịu trần độ dài token (trừ khi áp dụng <em>chunking + pooling</em>).</p></li>
+</ol>
+</section>
+<section id="nguyen-tac-anti-leakage-da-kiem-chung-xuyen-suot-ca-2-phan">
+<h3>3.2. Nguyên tắc Anti-Leakage đã kiểm chứng xuyên suốt cả 2 phần<a class="headerlink" href="#nguyen-tac-anti-leakage-da-kiem-chung-xuyen-suot-ca-2-phan" title="Link to this heading">#</a></h3>
+<p>Trong toàn bộ đồ án, ranh giới <code class="docutils literal notranslate"><span class="pre">Train</span> <span class="pre">/</span> <span class="pre">Test</span></code> phân tầng (<span class="math notranslate nohighlight">\(80/20\)</span>, <code class="docutils literal notranslate"><span class="pre">random_state=42</span></code>) được thiết lập <strong>trước mọi bước học tham số</strong>:</p>
+<ul class="simple">
+<li><p><strong>Dữ liệu bảng:</strong> <code class="docutils literal notranslate"><span class="pre">SimpleImputer</span></code>, <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code>/<code class="docutils literal notranslate"><span class="pre">QuantileTransformer</span></code>, <code class="docutils literal notranslate"><span class="pre">TargetEncoder</span></code> (dùng Out-of-Fold Stratified 5-Fold CV bên trong <code class="docutils literal notranslate"><span class="pre">Train</span></code>), <code class="docutils literal notranslate"><span class="pre">PCA</span></code>, <code class="docutils literal notranslate"><span class="pre">RFECV</span></code> và toàn bộ <code class="docutils literal notranslate"><span class="pre">SMOTE</span></code>/<code class="docutils literal notranslate"><span class="pre">ADASYN</span></code>/<code class="docutils literal notranslate"><span class="pre">RUS</span></code> đều chỉ <code class="docutils literal notranslate"><span class="pre">fit</span></code> trên <code class="docutils literal notranslate"><span class="pre">Train</span></code>; đánh giá cuối cùng luôn thực hiện trên tập <code class="docutils literal notranslate"><span class="pre">Test</span></code> gốc chưa tái cân bằng.</p></li>
+<li><p><strong>Dữ liệu văn bản:</strong> Từ điển <code class="docutils literal notranslate"><span class="pre">Word-level</span></code>, <code class="docutils literal notranslate"><span class="pre">Subword</span> <span class="pre">BPE</span></code>, <code class="docutils literal notranslate"><span class="pre">CountVectorizer</span></code>, <code class="docutils literal notranslate"><span class="pre">TfidfVectorizer</span></code> và mô hình <code class="docutils literal notranslate"><span class="pre">Word2Vec</span></code> đều chỉ huấn luyện trên <code class="docutils literal notranslate"><span class="pre">X_train</span></code>, đảm bảo tỷ lệ OOV và hiệu năng Naive Bayes / Logistic Regression / Linear SVM trên <code class="docutils literal notranslate"><span class="pre">X_test</span></code> phản ánh đúng năng lực tổng quát hóa thực tế.</p></li>
 </ul>
 </section>
-<section id="phan-tich-phe-binh-critical-analysis-ket-luan">
-<h2>3. Phân tích phê bình (Critical Analysis) &amp; Kết luận<a class="headerlink" href="#phan-tich-phe-binh-critical-analysis-ket-luan" title="Link to this heading">#</a></h2>
+<section id="kien-truc-pipeline-de-xuat-cho-trien-khai-thuc-te">
+<h3>3.3. Kiến trúc Pipeline đề xuất cho triển khai thực tế<a class="headerlink" href="#kien-truc-pipeline-de-xuat-cho-trien-khai-thuc-te" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Thảo luận các đánh đổi (<em>trade-offs</em>) chính về độ chính xác, chi phí tính toán và khả năng diễn giải.</p></li>
-<li><p>Các bài học về chống rò rỉ dữ liệu (<em>Data Leakage</em>) trong thiết kế pipeline thực tế.</p></li>
+<li><p><strong>Pipeline tối ưu cho Adult Census Income (Tabular):</strong> Loại trùng lặp &amp; bỏ <code class="docutils literal notranslate"><span class="pre">education</span></code> dư thừa <span class="math notranslate nohighlight">\(\rightarrow\)</span> Chia <code class="docutils literal notranslate"><span class="pre">Train/Test</span></code> phân tầng <span class="math notranslate nohighlight">\(\rightarrow\)</span> Điền khuyết phân loại bằng Mode + cờ <code class="docutils literal notranslate"><span class="pre">is_workclass_missing</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> Giữ nguyên ngoại lai hợp lệ <span class="math notranslate nohighlight">\(\rightarrow\)</span> Chuẩn hóa <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> / <code class="docutils literal notranslate"><span class="pre">QuantileTransformer(normal)</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> Mã hóa <code class="docutils literal notranslate"><span class="pre">Target</span> <span class="pre">Encoding</span> <span class="pre">(5-Fold</span> <span class="pre">CV)</span></code> hoặc <code class="docutils literal notranslate"><span class="pre">Hybrid</span> <span class="pre">(One-Hot</span> <span class="pre">+</span> <span class="pre">Binary</span> <span class="pre">cho</span> <span class="pre">native.country)</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> Chọn đặc trưng loại <code class="docutils literal notranslate"><span class="pre">fnlwgt</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> Xử lý mất cân bằng bằng <strong>Random Under-sampling</strong> (nếu ưu tiên F1 lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>) hoặc <strong>Baseline + Threshold Tuning</strong> (nếu ưu tiên Precision &amp; xác suất hiệu chỉnh).</p></li>
+<li><p><strong>Pipeline tối ưu cho IMDB Movie Reviews (Text):</strong> Chia <code class="docutils literal notranslate"><span class="pre">Train/Test</span></code> phân tầng <span class="math notranslate nohighlight">\(\rightarrow\)</span> Làm sạch 5 bước (bắt buộc xóa HTML <code class="docutils literal notranslate"><span class="pre">&lt;br</span> <span class="pre">/&gt;</span></code>) <span class="math notranslate nohighlight">\(\rightarrow\)</span> Lọc stop words <strong>giữ lại từ phủ định</strong> <span class="math notranslate nohighlight">\(\rightarrow\)</span> Dùng <strong>WordNet Lemmatizer</strong> (hoặc giữ nguyên từ sạch khi cỡ mẫu lớn) <span class="math notranslate nohighlight">\(\rightarrow\)</span> Chọn <strong>TF-IDF (1–2 gram) + Linear SVM</strong> cho phân loại cảm xúc văn bản dài trên CPU, hoặc <strong>Subword BPE / Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> kết hợp chunking cho văn bản &gt; 256 tokens)</strong> cho bài toán phân cụm &amp; tìm kiếm ngữ nghĩa.</p></li>
 </ul>
+</section>
 </section>
 </section>
 
@@ -422,7 +874,7 @@ document.write(`
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản</p>
+        <p class="prev-next-title">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Sentence Transformer)</p>
       </div>
     </a>
 </div>
@@ -441,9 +893,29 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-ket-qua-phan-a-du-lieu-dang-bang">1. Tổng hợp kết quả Phần (a) – Dữ liệu dạng bảng</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-ket-qua-phan-b-du-lieu-van-ban">2. Tổng hợp kết quả Phần (b) – Dữ liệu văn bản</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-phe-binh-critical-analysis-ket-luan">3. Phân tích phê bình (Critical Analysis) &amp; Kết luận</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-phan-tich-phe-binh-phan-a-du-lieu-dang-bang">1. Tổng hợp &amp; Phân tích Phê bình Phần (a) – Dữ liệu Dạng bảng</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chan-doan-thong-ke-ban-dau-eda-chuong-1">1.1. Chẩn đoán thống kê ban đầu (EDA – Chương 1)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#doi-chieu-dinh-luong-6-khoi-ky-thuat-tien-xu-ly-chuong-2">1.2. Đối chiếu định lượng 6 khối kỹ thuật tiền xử lý (Chương 2)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dien-khuyet-co-kiem-soat-10-mcar-nhan-tao">(1) Điền khuyết có kiểm soát (+10% MCAR nhân tạo)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phat-hien-ngoai-lai-4-nhom-phuong-phap-jaccard-ks-test">(2) Phát hiện ngoại lai (4 nhóm phương pháp + Jaccard + KS Test)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-hoa-levene-s-test-ma-hoa-bien-phan-loai-vif">(3) Chuẩn hóa (Levene’s Test) &amp; Mã hóa biến phân loại (VIF)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop">(4) Lựa chọn &amp; Giảm chiều 3 tầng + <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Mất cân bằng lớp</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-phan-tich-phe-binh-phan-b-du-lieu-van-ban">2. Tổng hợp &amp; Phân tích Phê bình Phần (b) – Dữ liệu Văn bản</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chan-doan-text-eda-zipf-lam-sach-5-buoc-chuong-3">2.1. Chẩn đoán Text EDA, Zipf &amp; Làm sạch 5 bước (Chương 3)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#doi-chieu-tokenization-stop-words-chuan-hoa-goc-tu">2.2. Đối chiếu Tokenization, Stop words &amp; Chuẩn hóa gốc từ</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#doi-chieu-khong-gian-bieu-dien-nang-cao-sentence-transformer-all-minilm-l6-v2">2.3. Đối chiếu Không gian Biểu diễn &amp; <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-ket-danh-doi-trade-offs-anti-leakage-khuyen-nghi-kien-truc">3. Tổng kết Đánh đổi (Trade-offs), Anti-Leakage &amp; Khuyến nghị Kiến trúc</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bon-danh-doi-cot-loi-rut-ra-tu-do-an">3.1. Bốn đánh đổi cốt lõi rút ra từ đồ án</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nguyen-tac-anti-leakage-da-kiem-chung-xuyen-suot-ca-2-phan">3.2. Nguyên tắc Anti-Leakage đã kiểm chứng xuyên suốt cả 2 phần</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kien-truc-pipeline-de-xuat-cho-trien-khai-thuc-te">3.3. Kiến trúc Pipeline đề xuất cho triển khai thực tế</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

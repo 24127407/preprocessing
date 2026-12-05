@@ -178,8 +178,8 @@
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 1: Phân tích Thống kê Khám phá Dữ liệu Bảng (Tabular EDA)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02_preprocessing_tabular.html">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng &amp; Xử lý Mất cân bằng <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="06_text_preprocessing.html">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản</a></li>
-<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 4: Báo cáo Tổng hợp &amp; Phân tích So sánh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_text_preprocessing.html">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Sentence Transformer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 4: Báo cáo Tổng hợp, Phân tích Phê bình &amp; Thảo luận Đánh đổi</a></li>
 </ul>
 
     </div>
@@ -460,53 +460,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Downloading readme: 0.00B [00:00, ?B/s]
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Downloading readme: 1.61kB [00:00, 4.97MB/s]
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Downloading data:   0%|          | 0.00/4.10M [00:00&lt;?, ?B/s]
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Downloading data:  14%|█▍        | 584k/4.10M [00:00&lt;00:00, 4.74MB/s]
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Downloading data: 100%|██████████| 4.10M/4.10M [00:00&lt;00:00, 28.8MB/s]
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Generating train split:   0%|          | 0/32561 [00:00&lt;?, ? examples/s]
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Generating train split: 100%|██████████| 32561/32561 [00:00&lt;00:00, 469650.93 examples/s]
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== KIỂM TRA DỮ LIỆU BẢNG (PHẦN A) ===
-- Số dòng: 32,561 (Yêu cầu &gt;= 10,000)
-- Số thuộc tính: 15 (Yêu cầu &gt;= 10)
-- Thuộc tính số (6): ['age', 'fnlwgt', 'education.num', 'capital.gain', 'capital.loss', 'hours.per.week']
-- Thuộc tính phân loại (9): ['workclass', 'education', 'marital.status', 'occupation', 'relationship', 'race', 'sex', 'native.country', 'income']
-- Cột missing &gt;= 5%:
-occupation    5.66
-workclass     5.64
-dtype: float64
-- Cột high-cardinality (&gt;20 giá trị): ['native.country']
-- Phân bố nhãn mục tiêu:
-income
-&lt;=50K    0.7592
-&gt;50K     0.2408
-Name: proportion, dtype: float64
-
-Kích thước tập dữ liệu : 32,561 dòng × 15 cột
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Kích thước tập dữ liệu : 32,561 dòng × 15 cột
 Số dòng trùng lặp hoàn toàn : 24 (0.07%)
 Thuộc tính số (6)      : ['age', 'fnlwgt', 'education.num', 'capital.gain', 'capital.loss', 'hours.per.week']
 Thuộc tính phân loại (8): ['workclass', 'education', 'marital.status', 'occupation', 'relationship', 'race', 'sex', 'native.country']

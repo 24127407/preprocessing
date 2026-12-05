@@ -62,7 +62,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '02_preprocessing_tabular';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản" href="06_text_preprocessing.html" />
+    <link rel="next" title="Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản ([Nâng cao] Sentence Transformer)" href="06_text_preprocessing.html" />
     <link rel="prev" title="Chương 1: Phân tích Thống kê Khám phá Dữ liệu Bảng (Tabular EDA)" href="01_EDA_tabular.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -178,8 +178,8 @@
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01_EDA_tabular.html">Chương 1: Phân tích Thống kê Khám phá Dữ liệu Bảng (Tabular EDA)</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng &amp; Xử lý Mất cân bằng <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code></a></li>
-<li class="toctree-l1"><a class="reference internal" href="06_text_preprocessing.html">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản</a></li>
-<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 4: Báo cáo Tổng hợp &amp; Phân tích So sánh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06_text_preprocessing.html">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Sentence Transformer)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 4: Báo cáo Tổng hợp, Phân tích Phê bình &amp; Thảo luận Đánh đổi</a></li>
 </ul>
 
     </div>
@@ -437,7 +437,6 @@ document.write(`
     <span class="n">mean_squared_error</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">,</span> <span class="n">roc_auc_score</span><span class="p">,</span> <span class="n">roc_curve</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.stats.outliers_influence</span><span class="w"> </span><span class="kn">import</span> <span class="n">variance_inflation_factor</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">category_encoders</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ce</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">umap</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">imblearn.over_sampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">SMOTE</span><span class="p">,</span> <span class="n">ADASYN</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">imblearn.under_sampling</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomUnderSampler</span>
@@ -669,11 +668,11 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
     <tr>
       <th>3</th>
       <td>k-NN (k=10)</td>
-      <td>1.0481</td>
-      <td>13.12</td>
-      <td>114066.15</td>
-      <td>2.55</td>
-      <td>9079.72</td>
+      <td>1.0478</td>
+      <td>13.13</td>
+      <td>113894.31</td>
+      <td>2.56</td>
+      <td>9055.46</td>
       <td>428.54</td>
       <td>12.03</td>
     </tr>
@@ -691,11 +690,11 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
     <tr>
       <th>5</th>
       <td>k-NN (k=5)</td>
-      <td>1.0931</td>
-      <td>13.84</td>
-      <td>119731.43</td>
-      <td>2.65</td>
-      <td>9460.87</td>
+      <td>1.0912</td>
+      <td>13.87</td>
+      <td>119332.87</td>
+      <td>2.66</td>
+      <td>9377.13</td>
       <td>444.80</td>
       <td>12.45</td>
     </tr>
@@ -712,7 +711,7 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/c88ac2811f52472c02d9609c02f1bcb1abfdbd0a81f7ddef00a7170e5a67d8f1.png" src="_images/c88ac2811f52472c02d9609c02f1bcb1abfdbd0a81f7ddef00a7170e5a67d8f1.png" />
+</div></div><img alt="_images/5bc088e08ab7c2318ac0e8abc5b5f08fc42af629a52981af51d2484af6d1121e.png" src="_images/5bc088e08ab7c2318ac0e8abc5b5f08fc42af629a52981af51d2484af6d1121e.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Kiểm tra số giá trị thiếu còn lại — Train: 0, Test: 0
 </pre></div>
 </div>
@@ -1333,10 +1332,29 @@ trong đó \)</span>R_j^2<span class="math notranslate nohighlight">\( là hệ 
     <span class="n">full_map</span> <span class="o">=</span> <span class="p">(</span><span class="n">full_stats</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">*</span> <span class="n">full_stats</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]</span> <span class="o">+</span> <span class="n">SMOOTHING</span> <span class="o">*</span> <span class="n">global_mean</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">full_stats</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">+</span> <span class="n">SMOOTHING</span><span class="p">)</span>
     <span class="n">X_te_target</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">_te"</span><span class="p">]</span> <span class="o">=</span> <span class="n">X_test_imp</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">full_map</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">global_mean</span><span class="p">)</span>
 
-<span class="c1"># 4. Binary Encoding (tối ưu cho high-cardinality: native.country + các cột phân loại)</span>
-<span class="n">bin_enc</span> <span class="o">=</span> <span class="n">ce</span><span class="o">.</span><span class="n">BinaryEncoder</span><span class="p">(</span><span class="n">cols</span><span class="o">=</span><span class="n">cat_cols</span><span class="p">,</span> <span class="n">return_df</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">X_tr_bin</span> <span class="o">=</span> <span class="n">bin_enc</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_train_imp</span><span class="p">[</span><span class="n">cat_cols</span><span class="p">])</span>
-<span class="n">X_te_bin</span> <span class="o">=</span> <span class="n">bin_enc</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_test_imp</span><span class="p">[</span><span class="n">cat_cols</span><span class="p">])</span>
+<span class="c1"># 4. Binary Encoding tự cài đặt bằng NumPy/Pandas thuần (fit chỉ trên Train, tối ưu cho high-cardinality)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">binary_encode_train_test</span><span class="p">(</span><span class="n">tr_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">te_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">cols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">'''Mã hóa nhị phân (Binary Encoding) bằng NumPy/Pandas thuần, fit ánh xạ chỉ trên tập Train.'''</span>
+    <span class="n">tr_parts</span><span class="p">,</span> <span class="n">te_parts</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">:</span>
+        <span class="n">categories</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">tr_df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+        <span class="c1"># Đánh mã 1..K (0 dành cho giá trị chưa từng thấy ở Test)</span>
+        <span class="n">cat_to_int</span> <span class="o">=</span> <span class="p">{</span><span class="n">cat</span><span class="p">:</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">cat</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">categories</span><span class="p">)}</span>
+        <span class="n">n_bits</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">categories</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))))</span>
+        <span class="n">bit_shifts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_bits</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">tr_codes</span> <span class="o">=</span> <span class="n">tr_df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">cat_to_int</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+        <span class="n">te_codes</span> <span class="o">=</span> <span class="n">te_df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">cat_to_int</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+
+        <span class="n">tr_bits</span> <span class="o">=</span> <span class="p">((</span><span class="n">tr_codes</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">&gt;&gt;</span> <span class="n">bit_shifts</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">te_bits</span> <span class="o">=</span> <span class="p">((</span><span class="n">te_codes</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">&gt;&gt;</span> <span class="n">bit_shifts</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">bit_cols</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">_bin_</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_bits</span><span class="p">)]</span>
+        <span class="n">tr_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">tr_bits</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">bit_cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">tr_df</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+        <span class="n">te_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">te_bits</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">bit_cols</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">te_df</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">tr_parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">te_parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">X_tr_bin</span><span class="p">,</span> <span class="n">X_te_bin</span> <span class="o">=</span> <span class="n">binary_encode_train_test</span><span class="p">(</span><span class="n">X_train_imp</span><span class="p">,</span> <span class="n">X_test_imp</span><span class="p">,</span> <span class="n">cat_cols</span><span class="p">)</span>
 
 <span class="c1"># 5. Frequency Encoding (fit chỉ trên Train)</span>
 <span class="n">X_tr_freq</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">X_train_imp</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
@@ -1451,11 +1469,11 @@ trong đó \)</span>R_j^2<span class="math notranslate nohighlight">\( là hệ 
       <th>3</th>
       <td>Binary Encoding</td>
       <td>31</td>
-      <td>2.26</td>
-      <td>1.47</td>
+      <td>2.74</td>
+      <td>1.71</td>
       <td>inf</td>
-      <td>3</td>
-      <td>2</td>
+      <td>4</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>4</th>
@@ -1477,7 +1495,7 @@ trong đó \)</span>R_j^2<span class="math notranslate nohighlight">\( là hệ 
 <h3>4.2. Phân tích kết quả mã hóa &amp; Đa cộng tuyến (VIF)<a class="headerlink" href="#phan-tich-ket-qua-ma-hoa-da-cong-tuyen-vif" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>One-Hot Encoding (<code class="docutils literal notranslate"><span class="pre">drop='first'</span></code>) làm bùng nổ số chiều và đa cộng tuyến nặng:</strong> Tạo tới <strong>81 đặc trưng</strong>, <code class="docutils literal notranslate"><span class="pre">Mean</span> <span class="pre">VIF</span> <span class="pre">=</span> <span class="pre">5.67</span></code>, <code class="docutils literal notranslate"><span class="pre">Max</span> <span class="pre">VIF</span> <span class="pre">=</span> <span class="pre">105.85</span></code>, có <strong>15 đặc trưng vượt VIF &gt; 5</strong> và <strong>8 đặc trưng vượt VIF &gt; 10</strong> (phát sinh từ quan hệ chồng chéo mạnh giữa các biến giả của <code class="docutils literal notranslate"><span class="pre">marital.status</span></code> và <code class="docutils literal notranslate"><span class="pre">relationship</span></code> cũng như 40 cột thưa của <code class="docutils literal notranslate"><span class="pre">native.country</span></code>).</p></li>
-<li><p><strong>Binary Encoding giảm 62% số chiều so với One-Hot (<code class="docutils literal notranslate"><span class="pre">31</span></code> vs <code class="docutils literal notranslate"><span class="pre">81</span></code> đặc trưng):</strong> Nén hiệu quả biến high-cardinality <code class="docutils literal notranslate"><span class="pre">native.country</span></code> (41 quốc gia <span class="math notranslate nohighlight">\(\rightarrow\)</span> 6 bit nhị phân), hạ <code class="docutils literal notranslate"><span class="pre">Mean</span> <span class="pre">VIF</span></code> xuống <code class="docutils literal notranslate"><span class="pre">2.26</span></code> và <code class="docutils literal notranslate"><span class="pre">Median</span> <span class="pre">VIF</span></code> xuống <code class="docutils literal notranslate"><span class="pre">1.47</span></code>. Lưu ý có 2 cột bit đạt <span class="math notranslate nohighlight">\(\text{VIF} = \infty\)</span> do cột nhị phân dư khi mã hóa biến 2 mức (<code class="docutils literal notranslate"><span class="pre">sex</span></code>), có thể loại bỏ đơn giản bằng kiểm tra tương quan.</p></li>
+<li><p><strong>Binary Encoding giảm 62% số chiều so với One-Hot (<code class="docutils literal notranslate"><span class="pre">31</span></code> vs <code class="docutils literal notranslate"><span class="pre">81</span></code> đặc trưng):</strong> Nén hiệu quả biến high-cardinality <code class="docutils literal notranslate"><span class="pre">native.country</span></code> (41 quốc gia <span class="math notranslate nohighlight">\(\rightarrow\)</span> 6 bit nhị phân), hạ <code class="docutils literal notranslate"><span class="pre">Mean</span> <span class="pre">VIF</span></code> xuống <code class="docutils literal notranslate"><span class="pre">2.74</span></code> và <code class="docutils literal notranslate"><span class="pre">Median</span> <span class="pre">VIF</span></code> xuống <code class="docutils literal notranslate"><span class="pre">1.71</span></code>. Lưu ý có các cột bit đạt <span class="math notranslate nohighlight">\(\text{VIF} = \infty\)</span> do cột nhị phân bù nhau khi mã hóa biến 2 mức (<code class="docutils literal notranslate"><span class="pre">sex</span></code>), có thể loại bỏ đơn giản bằng kiểm tra tương quan.</p></li>
 <li><p><strong>Target Encoding (5-Fold CV):</strong> Gọn chỉ còn <strong>13 đặc trưng</strong> (<code class="docutils literal notranslate"><span class="pre">Median</span> <span class="pre">VIF</span> <span class="pre">=</span> <span class="pre">1.14</span></code>), nhưng ghi nhận <strong>2 đặc trưng có VIF &gt; 10</strong> (<code class="docutils literal notranslate"><span class="pre">Max</span> <span class="pre">VIF</span> <span class="pre">=</span> <span class="pre">17.33</span></code>) là <code class="docutils literal notranslate"><span class="pre">marital.status_te</span></code> và <code class="docutils literal notranslate"><span class="pre">relationship_te</span></code> — phản ánh bản chất thực tế rằng hai thuộc tính này mang thông tin thu nhập gần như song hành (<code class="docutils literal notranslate"><span class="pre">Married-civ-spouse</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">Husband</span></code>/<code class="docutils literal notranslate"><span class="pre">Wife</span></code>).</p></li>
 <li><p><strong>Frequency Encoding (<code class="docutils literal notranslate"><span class="pre">Max</span> <span class="pre">VIF</span> <span class="pre">=</span> <span class="pre">2.25</span></code>) và Ordinal Encoding (<code class="docutils literal notranslate"><span class="pre">Max</span> <span class="pre">VIF</span> <span class="pre">=</span> <span class="pre">1.67</span></code>):</strong> Không phát sinh bất kỳ cột nào có <span class="math notranslate nohighlight">\(\text{VIF} &gt; 5\)</span> (0/13), nhưng Ordinal áp đặt thứ tự nhân tạo không phù hợp cho mô hình tuyến tính.</p></li>
 </ul>
@@ -1913,7 +1931,7 @@ $<span class="math notranslate nohighlight">\(I(X; Y) = \sum_{x, y} p(x, y) \log
 PCA: Cần 11 thành phần cho &gt;= 90% phương sai và 12 thành phần cho &gt;= 95% phương sai.
 </pre></div>
 </div>
-<img alt="_images/a6f94572c43b6d3c011746e7553a1cec6994484398a42d7280e7ef3689064471.png" src="_images/a6f94572c43b6d3c011746e7553a1cec6994484398a42d7280e7ef3689064471.png" />
+<img alt="_images/ba3a445f58dae8339ad1ca9f30cf9c46ca9ad94f035d81ef5980578574a25322.png" src="_images/ba3a445f58dae8339ad1ca9f30cf9c46ca9ad94f035d81ef5980578574a25322.png" />
 </div>
 </div>
 </section>
@@ -2185,7 +2203,7 @@ $<span class="math notranslate nohighlight">\(x_{\text{new}} = x_i + \lambda \cd
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản</p>
+        <p class="prev-next-title">Chương 3: Khám phá &amp; Tiền xử lý Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Sentence Transformer)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
