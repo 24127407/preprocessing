@@ -30,7 +30,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 | 6 | k-NN ($k = 5$) | 1.0912 | Phương sai nội suy tăng khi $k$ giảm |
 | 7 | k-NN ($k = 3$) | 1.1595 | Kém nhất do phương sai cao trong không gian 6 chiều có ngoại lai cực trị |
 
-> **Phân tích phê bình:**  **k-NN ($k=3, 5$) có RMSE kém hơn cả Mean đơn giản**. Nguyên nhân đến từ Chương 1: 6 biến số có tương quan cặp rất yếu ($\max |r| = 0.148$) kèm ngoại lai cực đại ở `capital.gain`, khiến khoảng cách Euclidean giữa các điểm kém tin cậy khi chỉ lấy 3–5 láng giềng. Trong pipeline thực tế, vì 3 cột khuyết tự nhiên (`workclass`, `occupation`, `native.country`) đều là biến phân loại theo cơ chế **MAR**, ta kết hợp **Mode Imputation** (fit trên Train) cùng biến cờ nhị phân **`is_workclass_missing`** để không đánh mất tín hiệu dự báo từ chính việc khuyết dữ liệu.
+> **Phân tích:**  **k-NN ($k=3, 5$) có RMSE kém hơn cả Mean đơn giản**. Nguyên nhân đến từ Chương 1: 6 biến số có tương quan cặp rất yếu ($\max |r| = 0.148$) kèm ngoại lai cực đại ở `capital.gain`, khiến khoảng cách Euclidean giữa các điểm kém tin cậy khi chỉ lấy 3–5 láng giềng. Trong pipeline thực tế, vì 3 cột khuyết tự nhiên (`workclass`, `occupation`, `native.country`) đều là biến phân loại theo cơ chế **MAR**, ta kết hợp **Mode Imputation** (fit trên Train) cùng biến cờ nhị phân **`is_workclass_missing`** để không đánh mất tín hiệu dự báo từ chính việc khuyết dữ liệu.
 
 #### (2) Phát hiện ngoại lai (4 nhóm phương pháp + Jaccard + KS Test)
 | Phương pháp | Tỷ lệ ngoại lai (%) | Tỷ lệ `>50K` trong ngoại lai (%) | Số biến dịch chuyển trên KS ($p < 0.05$) |
@@ -41,7 +41,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 | LOF ($k = 10 / 20 / 50$) | 5.00% | 23.60% / 29.00% / 38.40% | 0 / 6 (ở $k = 20$) |
 | DBSCAN | 1.21% | **53.72%** | 0 / 6 |
 
-> **Phân tích phê bình:**
+> **Phân tích:**
 > 1. **Cạm bẫy IQR trên biến Zero-Inflated:** Vì `capital.gain` và `capital.loss` có $Q_1 = Q_3 = 0 \Rightarrow \text{IQR} = 0$, quy tắc IQR đánh dấu sai **41.66%** tập dữ liệu và phá vỡ phân phối 6/6 thuộc tính trên kiểm định KS.
 > 2. **Ngoại lai $\ne$ Nhiễu:** Nhóm ngoại lai của Isolation Forest ($c=0.01$) có tỷ lệ `>50K` lên tới **75.00%** (gấp hơn 3 lần trung bình `24.09%`). Xóa ngoại lai một cách cơ học sẽ tiêu diệt chính tín hiệu phân biệt mạnh nhất của lớp thiểu số.
 
@@ -72,7 +72,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 | | SMOTE | 39.516 | 0.4956 | 0.8999 | 0.7270 | 0.6392 | 0.8907 |
 | | ADASYN | 39.116 | 0.4731 | **0.9101** | 0.7087 | 0.6226 | 0.8707 |
 
-> **Phân tích phê bình sâu sắc:** Trái với định kiến phổ biến rằng SMOTE/ADASYN luôn tốt hơn Under-sampling, trên **cả Logistic Regression lẫn Random Forest**, **Random Under-sampling (RUS)** đều đạt **F1 lớp `>50K` cao nhất (`0.6651` trên LR và `0.6766` trên RF)** và **AUC-ROC vượt trội SMOTE/ADASYN (`0.8972` trên LR và `0.9109` trên RF)** với thời gian huấn luyện giảm 3 lần. Nguyên nhân là tỷ lệ mất cân bằng ở đây chỉ ở mức trung bình (`3.15:1`) và số lượng mẫu lớp thiểu số thật đã rất lớn (>6.200 dòng); việc nội suy tuyến tính của SMOTE/ADASYN trên các đặc trưng đã Target-Encode và biến zero-inflated (`capital.gain`) sinh ra các mẫu tổng hợp phi thực tế ở vùng biên chồng lấp, làm suy giảm Precision nặng hơn RUS.
+> **Phân tích:** Trái với định kiến phổ biến rằng SMOTE/ADASYN luôn tốt hơn Under-sampling, trên **cả Logistic Regression lẫn Random Forest**, **Random Under-sampling (RUS)** đều đạt **F1 lớp `>50K` cao nhất (`0.6651` trên LR và `0.6766` trên RF)** và **AUC-ROC vượt trội SMOTE/ADASYN (`0.8972` trên LR và `0.9109` trên RF)** với thời gian huấn luyện giảm 3 lần. Nguyên nhân là tỷ lệ mất cân bằng ở đây chỉ ở mức trung bình (`3.15:1`) và số lượng mẫu lớp thiểu số thật đã rất lớn (>6.200 dòng); việc nội suy tuyến tính của SMOTE/ADASYN trên các đặc trưng đã Target-Encode và biến zero-inflated (`capital.gain`) sinh ra các mẫu tổng hợp phi thực tế ở vùng biên chồng lấp, làm suy giảm Precision nặng hơn RUS.
 
 ---
 
@@ -111,7 +111,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 | **`[Nâng cao]`** *(2.400 Tr / 600 Te)* | **TF-IDF (1–2 gram)** | 20.000 | 98.963% | `0.0071` *(K-Means)* / `0.0027` *(True)* | **Linear SVM F1 = `0.8465`** (Acc `0.8417`) |
 | | **Sentence Transformer (`all-MiniLM-L6-v2`)** | **384** | **0.000%** | **`0.0637`** *(K-Means, **9×**)* / **`0.0190`** *(True, **7×**)* | Linear SVM F1 = `0.8152` (Acc `0.8133`) |
 
-> **Phân tích phê bình sâu sắc (TF-IDF vs `all-MiniLM-L6-v2`):**
+> **Phân tích (TF-IDF vs `all-MiniLM-L6-v2`):**
 > - **Phân cụm không giám sát (Clustering):** `all-MiniLM-L6-v2` vượt trội **9 lần về K-Means Silhouette (`0.0637` vs `0.0071`)** và **7 lần về True-Label Silhouette (`0.0190` vs `0.0027`)** vì ánh xạ các câu đồng nghĩa vào cùng lân cận trong không gian dày đặc 384 chiều, thay vì trực giao hóa mọi từ khác mặt chữ như TF-IDF.
 > - **Phân loại có giám sát (Linear SVM) trên văn bản dài:** Khi giữ đúng các từ phủ định viết tắt (`don't`, `wasn't`), `all-MiniLM-L6-v2` đạt `F1 = 0.8152`, nhưng TF-IDF (1–2 gram) vẫn nhỉnh hơn (`0.8465`) do hai nguyên nhân kỹ thuật rõ ràng: (1) `all-MiniLM-L6-v2` bị giới hạn ngữ cảnh **`max_seq_length = 256 tokens`**, cắt mất đoạn kết luận của các review IMDB dài (>256 từ); và (2) mô hình MiniLM được huấn luyện tối ưu độ tương đồng *chủ đề ngữ nghĩa* (nên 2 review cùng chủ đề phim kinh dị nhưng trái chiều cảm xúc vẫn có thể ở gần nhau), trong khi Linear SVM trên 20.000 n-gram TF-IDF đọc trọn 100% văn bản và gán trọng số trực tiếp vào từ/cụm phân cực cảm xúc.
 
@@ -125,7 +125,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 3. **Precision vs Recall trong dữ liệu mất cân bằng:** Resampling (SMOTE, ADASYN, RUS) luôn dịch chuyển ranh giới quyết định theo hướng tăng Recall và giảm Precision. Việc lựa chọn phụ thuộc trực tiếp vào chi phí sai số nghiệp vụ (False Negative vs False Positive), và không phải lúc nào oversampling tổng hợp cũng thắng under-sampling hay hiệu chỉnh ngưỡng (*threshold tuning*).
 4. **Tính thưa (Sparsity) vs Độ dài ngữ cảnh:** Không gian thưa (BoW/TF-IDF, sparsity > 99.5%) không bị giới hạn chiều dài tài liệu nhưng mù ngữ nghĩa đồng nghĩa; không gian dày đặc (MiniLM, sparsity 0%) hiểu ngữ nghĩa sâu nhưng chịu trần độ dài token (trừ khi áp dụng *chunking + pooling*).
 
-### 3.2. Nguyên tắc Anti-Leakage đã kiểm chứng xuyên suốt cả 2 phần
+### 3.2. Nguyên tắc Anti-Leakage 
 Trong toàn bộ đồ án, ranh giới `Train / Test` phân tầng ($80/20$, `random_state=42`) được thiết lập **trước mọi bước học tham số**:
 - **Dữ liệu bảng:** `SimpleImputer`, `StandardScaler`/`QuantileTransformer`, `TargetEncoder` (dùng Out-of-Fold Stratified 5-Fold CV bên trong `Train`), `PCA`, `RFECV` và toàn bộ `SMOTE`/`ADASYN`/`RUS` đều chỉ `fit` trên `Train`; đánh giá cuối cùng luôn thực hiện trên tập `Test` gốc chưa tái cân bằng.
 - **Dữ liệu văn bản:** Từ điển `Word-level`, `Subword BPE`, `CountVectorizer`, `TfidfVectorizer` và mô hình `Word2Vec` đều chỉ huấn luyện trên `X_train`, đảm bảo tỷ lệ OOV và hiệu năng Naive Bayes / Logistic Regression / Linear SVM trên `X_test` phản ánh đúng năng lực tổng quát hóa thực tế.
