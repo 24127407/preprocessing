@@ -410,8 +410,8 @@ document.write(`
 <td class="text-left"><p>Loại bỏ <code class="docutils literal notranslate"><span class="pre">education</span></code> tránh <span class="math notranslate nohighlight">\(\text{VIF} = \infty\)</span> khi mã hóa</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Cơ chế khuyết thiếu</strong></p></td>
-<td class="text-left"><p>Little’s MCAR Test (<span class="math notranslate nohighlight">\(J = 5\)</span>)</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(d^2 = 1194.03\)</span>, <span class="math notranslate nohighlight">\(\text{df} = 29\)</span>, <span class="math notranslate nohighlight">\(p = 6.93 \times 10^{-233}\)</span></p></td>
+<td class="text-left"><p>Little’s MCAR Test (<span class="math notranslate nohighlight">\(J = 5, p = 6\)</span>)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(d^2 = 1180.50\)</span>, <span class="math notranslate nohighlight">\(\text{df} = 24\)</span>, <span class="math notranslate nohighlight">\(p = 3.51 \times 10^{-234}\)</span></p></td>
 <td class="text-left"><p><strong>Bác bỏ MCAR</strong>; chứng minh <strong>MAR</strong> (<code class="docutils literal notranslate"><span class="pre">workclass</span></code>/<code class="docutils literal notranslate"><span class="pre">occupation</span></code> trùng khớp 100%) + <strong>MNAR</strong> (<code class="docutils literal notranslate"><span class="pre">native.country</span></code>)</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Mất cân bằng lớp</strong></p></td>
@@ -585,12 +585,13 @@ document.write(`
 <section id="lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop">
 <h4>(4) Lựa chọn &amp; Giảm chiều 3 tầng + <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Mất cân bằng lớp<a class="headerlink" href="#lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop" title="Link to this heading">#</a></h4>
 <ul class="simple">
-<li><p><strong>Lựa chọn &amp; Giảm chiều:</strong> ANOVA F-test chứng minh <code class="docutils literal notranslate"><span class="pre">fnlwgt</span></code> hoàn toàn không có ý nghĩa thống kê (<span class="math notranslate nohighlight">\(F = 1.19, p = 0.276 &gt; 0.05\)</span>). Cả Filter (MI), Embedded (RF, GB) và Wrapper (RFE-CV, <span class="math notranslate nohighlight">\(k^* = 14\)</span>, 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.6520</span></code>) đều đồng thuận nhóm đặc trưng chủ chốt là <code class="docutils literal notranslate"><span class="pre">relationship</span></code>, <code class="docutils literal notranslate"><span class="pre">marital.status</span></code>, <code class="docutils literal notranslate"><span class="pre">education.num</span></code>, <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>, <code class="docutils literal notranslate"><span class="pre">age</span></code> và <code class="docutils literal notranslate"><span class="pre">occupation</span></code>. Về giảm chiều, <strong>PCA</strong> cần <strong>11 PC</strong> để giữ <span class="math notranslate nohighlight">\(\ge 90\%\)</span> phương sai (<code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">PC</span></code> cho <span class="math notranslate nohighlight">\(\ge 95\%\)</span>); <strong>t-SNE</strong> và <strong>UMAP</strong> bóc tách cụm phi tuyến rõ hơn hẳn PCA 2D (<code class="docutils literal notranslate"><span class="pre">31.12%</span></code> phương sai).</p></li>
+<li><p><strong>Lựa chọn &amp; Giảm chiều:</strong> ANOVA F-test chứng minh <code class="docutils literal notranslate"><span class="pre">fnlwgt</span></code> hoàn toàn không có ý nghĩa thống kê (<span class="math notranslate nohighlight">\(F = 1.19, p = 0.276 &gt; 0.05\)</span>). Chi-square contingency test khẳng định <code class="docutils literal notranslate"><span class="pre">relationship</span></code> (<span class="math notranslate nohighlight">\(\chi^2 = 5422.08\)</span>, Cramér’s <span class="math notranslate nohighlight">\(V = 0.4564\)</span>) và <code class="docutils literal notranslate"><span class="pre">marital.status</span></code> (<span class="math notranslate nohighlight">\(\chi^2 = 5249.45\)</span>, <span class="math notranslate nohighlight">\(V = 0.4491\)</span>) là biến phân loại mạnh nhất. Khi đặt <code class="docutils literal notranslate"><span class="pre">SmoothedTargetEncoder</span></code> bên trong <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> từng fold CV chống <em>nested leakage</em>, <strong>RFE-CV</strong> chọn tối ưu <strong><span class="math notranslate nohighlight">\(k^* = 12\)</span> đặc trưng</strong> (<strong>5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.6539</span></code></strong>). Về giảm chiều, <strong>PCA</strong> cần <strong>11 PC</strong> để giữ <span class="math notranslate nohighlight">\(\ge 90\%\)</span> phương sai (<code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">PC</span></code> cho <span class="math notranslate nohighlight">\(\ge 95\%\)</span>); <strong>t-SNE</strong> và <strong>UMAP</strong> bóc tách cụm phi tuyến rõ hơn hẳn PCA 2D (<code class="docutils literal notranslate"><span class="pre">31.12%</span></code> phương sai).</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Imbalanced Learning (đánh giá trên Tập Test gốc 6.508 mẫu chưa tái cân bằng):</strong></p></li>
 </ul>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head text-left"><p>Chiến lược Resampling (chỉ trên Train)</p></th>
+<tr class="row-odd"><th class="head text-left"><p>Mô hình</p></th>
+<th class="head text-left"><p>Chiến lược Resampling (chỉ trên Train)</p></th>
 <th class="head text-center"><p>Cỡ Train</p></th>
 <th class="head text-center"><p>Precision (<code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>)</p></th>
 <th class="head text-center"><p>Recall (<code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>)</p></th>
@@ -600,7 +601,44 @@ document.write(`
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td class="text-left"><p><strong>Baseline (No Resampling)</strong></p></td>
+<tr class="row-even"><td class="text-left"><p><strong>Logistic Regression</strong></p></td>
+<td class="text-left"><p>Baseline (No Resampling)</p></td>
+<td class="text-center"><p>26.029</p></td>
+<td class="text-center"><p><strong>0.7250</strong></p></td>
+<td class="text-center"><p>0.5816</p></td>
+<td class="text-center"><p><strong>0.7736</strong></p></td>
+<td class="text-center"><p>0.6454</p></td>
+<td class="text-center"><p>0.8967</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>Random Under-sampling (RUS)</strong></p></td>
+<td class="text-center"><p><strong>12.542</strong></p></td>
+<td class="text-center"><p>0.5606</p></td>
+<td class="text-center"><p>0.8176</p></td>
+<td class="text-center"><p>0.7621</p></td>
+<td class="text-center"><p><strong>0.6651</strong></p></td>
+<td class="text-center"><p><strong>0.8972</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p>SMOTE</p></td>
+<td class="text-center"><p>39.516</p></td>
+<td class="text-center"><p>0.5598</p></td>
+<td class="text-center"><p>0.8087</p></td>
+<td class="text-center"><p>0.7602</p></td>
+<td class="text-center"><p>0.6616</p></td>
+<td class="text-center"><p>0.8965</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>ADASYN</p></td>
+<td class="text-center"><p>39.116</p></td>
+<td class="text-center"><p>0.5215</p></td>
+<td class="text-center"><p><strong>0.8737</strong></p></td>
+<td class="text-center"><p>0.7441</p></td>
+<td class="text-center"><p>0.6532</p></td>
+<td class="text-center"><p>0.8949</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Random Forest</strong></p></td>
+<td class="text-left"><p><strong>Baseline (No Resampling)</strong></p></td>
 <td class="text-center"><p>26.029</p></td>
 <td class="text-center"><p><strong>0.7837</strong></p></td>
 <td class="text-center"><p>0.5823</p></td>
@@ -608,7 +646,8 @@ document.write(`
 <td class="text-center"><p>0.6681</p></td>
 <td class="text-center"><p><strong>0.9126</strong></p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><strong>Random Under-sampling (RUS)</strong></p></td>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>Random Under-sampling (RUS)</strong></p></td>
 <td class="text-center"><p><strong>12.542</strong></p></td>
 <td class="text-center"><p>0.5605</p></td>
 <td class="text-center"><p>0.8533</p></td>
@@ -616,7 +655,8 @@ document.write(`
 <td class="text-center"><p><strong>0.6766</strong></p></td>
 <td class="text-center"><p>0.9109</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p>SMOTE</p></td>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p>SMOTE</p></td>
 <td class="text-center"><p>39.516</p></td>
 <td class="text-center"><p>0.4956</p></td>
 <td class="text-center"><p>0.8999</p></td>
@@ -624,7 +664,8 @@ document.write(`
 <td class="text-center"><p>0.6392</p></td>
 <td class="text-center"><p>0.8907</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p>ADASYN</p></td>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p>ADASYN</p></td>
 <td class="text-center"><p>39.116</p></td>
 <td class="text-center"><p>0.4731</p></td>
 <td class="text-center"><p><strong>0.9101</strong></p></td>
@@ -636,7 +677,7 @@ document.write(`
 </table>
 </div>
 <blockquote>
-<div><p><strong>Phân tích phê bình sâu sắc:</strong> Trái với định kiến phổ biến rằng SMOTE/ADASYN luôn tốt hơn Under-sampling, trên Adult Census <strong>Random Under-sampling (RUS) vượt SMOTE và ADASYN trên cả 3 chỉ số F1-macro (<code class="docutils literal notranslate"><span class="pre">0.7677</span></code>), F1 lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> (<code class="docutils literal notranslate"><span class="pre">0.6766</span></code> – cao nhất toàn bảng) và AUC-ROC (<code class="docutils literal notranslate"><span class="pre">0.9109</span></code>)</strong> với thời gian huấn luyện giảm 3 lần. Nguyên nhân là tỷ lệ mất cân bằng ở đây chỉ ở mức trung bình (<code class="docutils literal notranslate"><span class="pre">3.15:1</span></code>) và số lượng mẫu lớp thiểu số thật đã rất lớn (&gt;6.200 dòng); việc nội suy tuyến tính của SMOTE/ADASYN trên các đặc trưng đã Target-Encode và biến zero-inflated (<code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>) sinh ra các mẫu tổng hợp phi thực tế ở vùng biên chồng lấp, làm suy giảm Precision nặng hơn RUS.</p>
+<div><p><strong>Phân tích phê bình sâu sắc:</strong> Trái với định kiến phổ biến rằng SMOTE/ADASYN luôn tốt hơn Under-sampling, trên <strong>cả Logistic Regression lẫn Random Forest</strong>, <strong>Random Under-sampling (RUS)</strong> đều đạt <strong>F1 lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code> cao nhất (<code class="docutils literal notranslate"><span class="pre">0.6651</span></code> trên LR và <code class="docutils literal notranslate"><span class="pre">0.6766</span></code> trên RF)</strong> và <strong>AUC-ROC vượt trội SMOTE/ADASYN (<code class="docutils literal notranslate"><span class="pre">0.8972</span></code> trên LR và <code class="docutils literal notranslate"><span class="pre">0.9109</span></code> trên RF)</strong> với thời gian huấn luyện giảm 3 lần. Nguyên nhân là tỷ lệ mất cân bằng ở đây chỉ ở mức trung bình (<code class="docutils literal notranslate"><span class="pre">3.15:1</span></code>) và số lượng mẫu lớp thiểu số thật đã rất lớn (&gt;6.200 dòng); việc nội suy tuyến tính của SMOTE/ADASYN trên các đặc trưng đã Target-Encode và biến zero-inflated (<code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>) sinh ra các mẫu tổng hợp phi thực tế ở vùng biên chồng lấp, làm suy giảm Precision nặng hơn RUS.</p>
 </div></blockquote>
 </section>
 </section>
@@ -649,7 +690,7 @@ document.write(`
 <ul class="simple">
 <li><p><strong>Độ dài văn bản (Mann–Whitney U):</strong> Không có khác biệt ý nghĩa thống kê giữa <code class="docutils literal notranslate"><span class="pre">Negative</span></code> và <code class="docutils literal notranslate"><span class="pre">Positive</span></code> ở <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span> (số từ: <span class="math notranslate nohighlight">\(p = 0.0712\)</span>; số ký tự: <span class="math notranslate nohighlight">\(p = 0.2646\)</span>) <span class="math notranslate nohighlight">\(\rightarrow\)</span> độ dài không phải đặc trưng phân loại cảm xúc.</p></li>
 <li><p><strong>Định luật Zipf &amp; TTR:</strong> Toàn bộ <code class="docutils literal notranslate"><span class="pre">68.388</span></code> từ tuân thủ chặt đường tuyến tính log-log với <strong><span class="math notranslate nohighlight">\(R^2 = 0.9752\)</span></strong> và <span class="math notranslate nohighlight">\(\alpha = 1.6001\)</span>; <code class="docutils literal notranslate"><span class="pre">Positive</span></code> có từ vựng phong phú hơn nhẹ (<code class="docutils literal notranslate"><span class="pre">51.457</span></code> vs <code class="docutils literal notranslate"><span class="pre">48.806</span></code> types).</p></li>
-<li><p><strong>Pipeline làm sạch 5 bước:</strong> Xóa thẻ HTML (<code class="docutils literal notranslate"><span class="pre">br</span></code> từng đứng hạng 6 và hạng 8 trong dữ liệu thô!), URL, ký tự đặc biệt và chuẩn hóa khoảng trắng giúp cắt giảm <strong>70.07% kích thước từ vựng nhiễu</strong> (<code class="docutils literal notranslate"><span class="pre">244.628</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">73.219</span></code> từ).</p></li>
+<li><p><strong>Pipeline làm sạch 5 bước:</strong> Xóa thẻ HTML (<code class="docutils literal notranslate"><span class="pre">br</span></code> từng đứng hạng 6 và hạng 8 trong dữ liệu thô!), URL, ký tự đặc biệt và chuẩn hóa khoảng trắng (giữ dấu nháy đơn nội từ <code class="docutils literal notranslate"><span class="pre">don't</span></code>, <code class="docutils literal notranslate"><span class="pre">wasn't</span></code>) giúp cắt giảm <strong>69.68% kích thước từ vựng nhiễu</strong> (<code class="docutils literal notranslate"><span class="pre">244.628</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">74.171</span></code> từ).</p></li>
 </ul>
 </section>
 <section id="doi-chieu-tokenization-stop-words-chuan-hoa-goc-tu">
@@ -666,9 +707,9 @@ document.write(`
 <tbody>
 <tr class="row-even"><td class="text-left"><p><strong>Tokenization</strong></p></td>
 <td class="text-left"><p>Word-level (NLTK)</p></td>
-<td class="text-center"><p>64.073</p></td>
-<td class="text-center"><p>OOV = <code class="docutils literal notranslate"><span class="pre">0.88%</span></code></p></td>
-<td class="text-left"><p>Chuỗi gọn (<code class="docutils literal notranslate"><span class="pre">236.3</span></code> tokens) nhưng vẫn còn OOV</p></td>
+<td class="text-center"><p>62.247</p></td>
+<td class="text-center"><p>OOV = <code class="docutils literal notranslate"><span class="pre">0.84%</span></code></p></td>
+<td class="text-left"><p>Chuỗi gọn (<code class="docutils literal notranslate"><span class="pre">235.8</span></code> tokens) nhưng vẫn còn OOV</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p></p></td>
 <td class="text-left"><p>Sentence-level (NLTK)</p></td>
@@ -680,55 +721,55 @@ document.write(`
 <td class="text-left"><p>Character-level</p></td>
 <td class="text-center"><p>28</p></td>
 <td class="text-center"><p>OOV = <code class="docutils literal notranslate"><span class="pre">0.00%</span></code></p></td>
-<td class="text-left"><p>Chuỗi phình gấp 5.3× (<code class="docutils literal notranslate"><span class="pre">1.260.2</span></code> tokens)</p></td>
+<td class="text-left"><p>Chuỗi phình gấp 5.3× (<code class="docutils literal notranslate"><span class="pre">1.259.4</span></code> tokens)</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p></p></td>
 <td class="text-left"><p><strong>Subword BPE (HF, <span class="math notranslate nohighlight">\(V=10\text{k}\)</span>)</strong></p></td>
 <td class="text-center"><p><strong>10.000</strong></p></td>
 <td class="text-center"><p><strong>OOV = <code class="docutils literal notranslate"><span class="pre">0.00%</span></code></strong></p></td>
-<td class="text-left"><p>Giảm 84.4% vocab so với Word, chuỗi chỉ tăng 10.3% (<code class="docutils literal notranslate"><span class="pre">260.6</span></code>)</p></td>
+<td class="text-left"><p>Giảm 83.9% vocab so với Word, chuỗi chỉ tăng 12.1% (<code class="docutils literal notranslate"><span class="pre">264.3</span></code>)</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Stop words</strong></p></td>
 <td class="text-left"><p>Giữ nguyên</p></td>
-<td class="text-center"><p>66.119</p></td>
+<td class="text-center"><p>67.118</p></td>
 <td class="text-center"><p>Mean MI = <code class="docutils literal notranslate"><span class="pre">0.000798</span></code></p></td>
 <td class="text-left"><p>NB F1 = <code class="docutils literal notranslate"><span class="pre">0.8490</span></code> (Acc <code class="docutils literal notranslate"><span class="pre">0.8510</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p></p></td>
 <td class="text-left"><p>NLTK mặc định</p></td>
-<td class="text-center"><p>65.967</p></td>
-<td class="text-center"><p>Mean MI = <code class="docutils literal notranslate"><span class="pre">0.000726</span></code></p></td>
-<td class="text-left"><p>NB F1 = <code class="docutils literal notranslate"><span class="pre">0.8565</span></code> — <strong>phá vỡ câu phủ định</strong> (<code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">good</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">good</span></code>)</p></td>
+<td class="text-center"><p>66.926</p></td>
+<td class="text-center"><p>Mean MI = <code class="docutils literal notranslate"><span class="pre">0.000729</span></code></p></td>
+<td class="text-left"><p>NB F1 = <code class="docutils literal notranslate"><span class="pre">0.8571</span></code> — <strong>phá vỡ câu phủ định</strong> (<code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">good</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">good</span></code>)</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p></p></td>
 <td class="text-left"><p><strong>Tùy chỉnh (Giữ phủ định)</strong></p></td>
-<td class="text-center"><p>65.989</p></td>
-<td class="text-center"><p>Mean MI = <code class="docutils literal notranslate"><span class="pre">0.000740</span></code></p></td>
-<td class="text-left"><p><strong>NB F1 = <code class="docutils literal notranslate"><span class="pre">0.8594</span></code> (Acc <code class="docutils literal notranslate"><span class="pre">0.8600</span></code>) — cao nhất!</strong></p></td>
+<td class="text-center"><p>66.961</p></td>
+<td class="text-center"><p>Mean MI = <code class="docutils literal notranslate"><span class="pre">0.000742</span></code></p></td>
+<td class="text-left"><p><strong>NB F1 = <code class="docutils literal notranslate"><span class="pre">0.8588</span></code> (Acc <code class="docutils literal notranslate"><span class="pre">0.8598</span></code>) — cao nhất!</strong></p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Stem / Lemma</strong></p></td>
 <td class="text-left"><p>Không chuẩn hóa (Base)</p></td>
-<td class="text-center"><p>65.989</p></td>
+<td class="text-center"><p>66.961</p></td>
 <td class="text-center"><p>Collision = <code class="docutils literal notranslate"><span class="pre">0.00%</span></code></p></td>
-<td class="text-left"><p><strong>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8824</span> <span class="pre">±</span> <span class="pre">0.0025</span></code></strong></p></td>
+<td class="text-left"><p><strong>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8817</span> <span class="pre">±</span> <span class="pre">0.0031</span></code></strong></p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p></p></td>
 <td class="text-left"><p><strong>WordNet Lemmatizer</strong></p></td>
-<td class="text-center"><p>59.458</p></td>
-<td class="text-center"><p><strong>Collision = <code class="docutils literal notranslate"><span class="pre">9.90%</span></code></strong></p></td>
-<td class="text-left"><p><strong>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8795</span> <span class="pre">±</span> <span class="pre">0.0028</span></code></strong> (ít mất ngữ nghĩa nhất)</p></td>
+<td class="text-center"><p>60.413</p></td>
+<td class="text-center"><p><strong>Collision = <code class="docutils literal notranslate"><span class="pre">9.78%</span></code></strong></p></td>
+<td class="text-left"><p><strong>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8801</span> <span class="pre">±</span> <span class="pre">0.0026</span></code></strong> (mặc định <code class="docutils literal notranslate"><span class="pre">pos='n'</span></code>, ít mất nghĩa)</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p></p></td>
 <td class="text-left"><p>Snowball Stemmer</p></td>
-<td class="text-center"><p>41.752</p></td>
-<td class="text-center"><p>Collision = <code class="docutils literal notranslate"><span class="pre">36.73%</span></code></p></td>
-<td class="text-left"><p>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8764</span> <span class="pre">±</span> <span class="pre">0.0041</span></code> (<em>over-stemming</em>)</p></td>
+<td class="text-center"><p>41.893</p></td>
+<td class="text-center"><p>Collision = <code class="docutils literal notranslate"><span class="pre">37.44%</span></code></p></td>
+<td class="text-left"><p>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8758</span> <span class="pre">±</span> <span class="pre">0.0040</span></code> (<em>over-stemming</em>)</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p></p></td>
 <td class="text-left"><p>Porter Stemmer</p></td>
-<td class="text-center"><p>46.243</p></td>
-<td class="text-center"><p>Collision = <code class="docutils literal notranslate"><span class="pre">29.92%</span></code></p></td>
-<td class="text-left"><p>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8750</span> <span class="pre">±</span> <span class="pre">0.0038</span></code> (<em>over-stemming</em>)</p></td>
+<td class="text-center"><p>47.252</p></td>
+<td class="text-center"><p>Collision = <code class="docutils literal notranslate"><span class="pre">29.43%</span></code></p></td>
+<td class="text-left"><p>LR 5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.8749</span> <span class="pre">±</span> <span class="pre">0.0034</span></code> (<em>over-stemming</em>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -750,28 +791,28 @@ document.write(`
 <tr class="row-even"><td class="text-left"><p><strong>Truyền thống</strong> <em>(Test 1.600 mẫu)</em></p></td>
 <td class="text-left"><p>BoW (1-gram)</p></td>
 <td class="text-center"><p>20.000</p></td>
-<td class="text-center"><p>99.523%</p></td>
+<td class="text-center"><p>99.521%</p></td>
 <td class="text-center"><p>0.0063 <em>(True)</em></p></td>
 <td class="text-center"><p>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0056</span></code></p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p></p></td>
 <td class="text-left"><p>TF-IDF (1-gram)</p></td>
 <td class="text-center"><p>20.000</p></td>
-<td class="text-center"><p>99.523%</p></td>
+<td class="text-center"><p>99.521%</p></td>
 <td class="text-center"><p>0.0027 <em>(True)</em></p></td>
 <td class="text-center"><p>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0028</span></code></p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p></p></td>
 <td class="text-left"><p>TF-IDF (1–2 gram)</p></td>
 <td class="text-center"><p>25.000</p></td>
-<td class="text-center"><p>99.548%</p></td>
+<td class="text-center"><p>99.546%</p></td>
 <td class="text-center"><p>0.0022 <em>(True)</em></p></td>
 <td class="text-center"><p>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0023</span></code></p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p></p></td>
 <td class="text-left"><p>TF-IDF (1–3 gram)</p></td>
 <td class="text-center"><p>25.000</p></td>
-<td class="text-center"><p>99.547%</p></td>
+<td class="text-center"><p>99.545%</p></td>
 <td class="text-center"><p>0.0022 <em>(True)</em></p></td>
 <td class="text-center"><p>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0023</span></code></p></td>
 </tr>
@@ -779,8 +820,8 @@ document.write(`
 <td class="text-left"><p><strong>Word2Vec (100d, Train)</strong></p></td>
 <td class="text-center"><p><strong>100</strong></p></td>
 <td class="text-center"><p><strong>0.000%</strong></p></td>
-<td class="text-center"><p><strong>0.0748</strong> <em>(True)</em></p></td>
-<td class="text-center"><p><strong>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0303</span></code></strong></p></td>
+<td class="text-center"><p><strong>0.0749</strong> <em>(True)</em></p></td>
+<td class="text-center"><p><strong>Cosine Gap = <code class="docutils literal notranslate"><span class="pre">+0.0299</span></code></strong></p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code></strong> <em>(2.400 Tr / 600 Te)</em></p></td>
 <td class="text-left"><p><strong>TF-IDF (1–2 gram)</strong></p></td>
@@ -793,8 +834,8 @@ document.write(`
 <td class="text-left"><p><strong>Sentence Transformer (<code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>)</strong></p></td>
 <td class="text-center"><p><strong>384</strong></p></td>
 <td class="text-center"><p><strong>0.000%</strong></p></td>
-<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">0.0707</span></code></strong> <em>(K-Means, <strong>10×</strong>)</em> / <strong><code class="docutils literal notranslate"><span class="pre">0.0192</span></code></strong> <em>(True, <strong>7×</strong>)</em></p></td>
-<td class="text-center"><p>Linear SVM F1 = <code class="docutils literal notranslate"><span class="pre">0.7993</span></code> (Acc <code class="docutils literal notranslate"><span class="pre">0.7967</span></code>)</p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">0.0637</span></code></strong> <em>(K-Means, <strong>9×</strong>)</em> / <strong><code class="docutils literal notranslate"><span class="pre">0.0190</span></code></strong> <em>(True, <strong>7×</strong>)</em></p></td>
+<td class="text-center"><p>Linear SVM F1 = <code class="docutils literal notranslate"><span class="pre">0.8152</span></code> (Acc <code class="docutils literal notranslate"><span class="pre">0.8133</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -802,8 +843,8 @@ document.write(`
 <blockquote>
 <div><p><strong>Phân tích phê bình sâu sắc (TF-IDF vs <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code>):</strong></p>
 <ul class="simple">
-<li><p><strong>Phân cụm không giám sát (Clustering):</strong> <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> vượt trội <strong>10 lần về K-Means Silhouette (<code class="docutils literal notranslate"><span class="pre">0.0707</span></code> vs <code class="docutils literal notranslate"><span class="pre">0.0071</span></code>)</strong> và <strong>7 lần về True-Label Silhouette (<code class="docutils literal notranslate"><span class="pre">0.0192</span></code> vs <code class="docutils literal notranslate"><span class="pre">0.0027</span></code>)</strong> vì ánh xạ các câu đồng nghĩa vào cùng lân cận trong không gian dày đặc 384 chiều, thay vì trực giao hóa mọi từ khác mặt chữ như TF-IDF.</p></li>
-<li><p><strong>Phân loại có giám sát (Linear SVM) trên văn bản dài:</strong> TF-IDF (1–2 gram) lại nhỉnh hơn (<code class="docutils literal notranslate"><span class="pre">0.8465</span></code> vs <code class="docutils literal notranslate"><span class="pre">0.7993</span></code>) do hai nguyên nhân kỹ thuật rõ ràng: (1) <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> bị giới hạn ngữ cảnh <strong><code class="docutils literal notranslate"><span class="pre">max_seq_length</span> <span class="pre">=</span> <span class="pre">256</span> <span class="pre">tokens</span></code></strong>, cắt mất đoạn kết luận của các review IMDB dài (&gt;256 từ); và (2) mô hình MiniLM được huấn luyện tối ưu độ tương đồng <em>chủ đề ngữ nghĩa</em> (nên 2 review cùng chủ đề phim kinh dị nhưng trái chiều cảm xúc vẫn có thể ở gần nhau), trong khi Linear SVM trên 20.000 n-gram TF-IDF đọc trọn 100% văn bản và gán trọng số trực tiếp vào từ/cụm phân cực cảm xúc.</p></li>
+<li><p><strong>Phân cụm không giám sát (Clustering):</strong> <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> vượt trội <strong>9 lần về K-Means Silhouette (<code class="docutils literal notranslate"><span class="pre">0.0637</span></code> vs <code class="docutils literal notranslate"><span class="pre">0.0071</span></code>)</strong> và <strong>7 lần về True-Label Silhouette (<code class="docutils literal notranslate"><span class="pre">0.0190</span></code> vs <code class="docutils literal notranslate"><span class="pre">0.0027</span></code>)</strong> vì ánh xạ các câu đồng nghĩa vào cùng lân cận trong không gian dày đặc 384 chiều, thay vì trực giao hóa mọi từ khác mặt chữ như TF-IDF.</p></li>
+<li><p><strong>Phân loại có giám sát (Linear SVM) trên văn bản dài:</strong> Khi giữ đúng các từ phủ định viết tắt (<code class="docutils literal notranslate"><span class="pre">don't</span></code>, <code class="docutils literal notranslate"><span class="pre">wasn't</span></code>), <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> đạt <code class="docutils literal notranslate"><span class="pre">F1</span> <span class="pre">=</span> <span class="pre">0.8152</span></code>, nhưng TF-IDF (1–2 gram) vẫn nhỉnh hơn (<code class="docutils literal notranslate"><span class="pre">0.8465</span></code>) do hai nguyên nhân kỹ thuật rõ ràng: (1) <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> bị giới hạn ngữ cảnh <strong><code class="docutils literal notranslate"><span class="pre">max_seq_length</span> <span class="pre">=</span> <span class="pre">256</span> <span class="pre">tokens</span></code></strong>, cắt mất đoạn kết luận của các review IMDB dài (&gt;256 từ); và (2) mô hình MiniLM được huấn luyện tối ưu độ tương đồng <em>chủ đề ngữ nghĩa</em> (nên 2 review cùng chủ đề phim kinh dị nhưng trái chiều cảm xúc vẫn có thể ở gần nhau), trong khi Linear SVM trên 20.000 n-gram TF-IDF đọc trọn 100% văn bản và gán trọng số trực tiếp vào từ/cụm phân cực cảm xúc.</p></li>
 </ul>
 </div></blockquote>
 </section>
@@ -815,7 +856,7 @@ document.write(`
 <h3>3.1. Bốn đánh đổi cốt lõi rút ra từ đồ án<a class="headerlink" href="#bon-danh-doi-cot-loi-rut-ra-tu-do-an" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p><strong>Độ chính xác dự báo vs Khả năng diễn giải &amp; Chi phí tính toán:</strong> Trong dữ liệu bảng, MICE đạt RMSE điền khuyết tốt nhất nhưng nặng hơn Mean/Median; Target Encoding (13 chiều) và Binary Encoding (31 chiều) giảm mạnh số chiều so với One-Hot (81 chiều) nhưng đòi hỏi thiết kế Out-of-Fold CV chặt chẽ. Trong văn bản, TF-IDF chạy tính bằng giây trên CPU và đọc trọn văn bản dài, trong khi Sentence Transformer tốn tài nguyên hơn gấp hàng chục lần nhưng vượt trội về phân cụm ngữ nghĩa.</p></li>
-<li><p><strong>Bảo toàn thông tin vs Loại nhiễu:</strong> Xóa ngoại lai theo IQR làm mất 41.66% dữ liệu và đánh mất lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>; xóa stop words mặc định làm mất từ phủ định; Stemming mạnh (Snowball, collision 36.73%) làm mất sắc thái từ. Mọi bước “làm sạch” đều phải được <strong>kiểm chứng định lượng</strong> trên tập kiểm định thay vì áp dụng theo thói quen.</p></li>
+<li><p><strong>Bảo toàn thông tin vs Loại nhiễu:</strong> Xóa ngoại lai theo IQR làm mất 41.66% dữ liệu và đánh mất lớp <code class="docutils literal notranslate"><span class="pre">&gt;50K</span></code>; xóa stop words mặc định làm mất từ phủ định; Stemming mạnh (Snowball, collision 37.44%) làm mất sắc thái từ. Mọi bước “làm sạch” đều phải được <strong>kiểm chứng định lượng</strong> trên tập kiểm định thay vì áp dụng theo thói quen.</p></li>
 <li><p><strong>Precision vs Recall trong dữ liệu mất cân bằng:</strong> Resampling (SMOTE, ADASYN, RUS) luôn dịch chuyển ranh giới quyết định theo hướng tăng Recall và giảm Precision. Việc lựa chọn phụ thuộc trực tiếp vào chi phí sai số nghiệp vụ (False Negative vs False Positive), và không phải lúc nào oversampling tổng hợp cũng thắng under-sampling hay hiệu chỉnh ngưỡng (<em>threshold tuning</em>).</p></li>
 <li><p><strong>Tính thưa (Sparsity) vs Độ dài ngữ cảnh:</strong> Không gian thưa (BoW/TF-IDF, sparsity &gt; 99.5%) không bị giới hạn chiều dài tài liệu nhưng mù ngữ nghĩa đồng nghĩa; không gian dày đặc (MiniLM, sparsity 0%) hiểu ngữ nghĩa sâu nhưng chịu trần độ dài token (trừ khi áp dụng <em>chunking + pooling</em>).</p></li>
 </ol>
