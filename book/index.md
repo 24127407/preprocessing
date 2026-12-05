@@ -29,11 +29,11 @@ Chào mừng đến với cuốn **Jupyter Book** tổng hợp toàn bộ quá t
 ## 3. Tóm tắt các Phát hiện Định lượng Nổi bật
 
 - **Dữ liệu bảng (Adult Census Income):**
-  - Toàn bộ 6/6 thuộc tính số đều phi chuẩn; `education` $\leftrightarrow$ `education.num` dư thừa 1–1 tuyệt đối; Little's MCAR test bác bỏ hoàn toàn MCAR ($d^2 = 1194.03, p = 6.93 \times 10^{-233}$).
-  - **MICE** đạt RMSE điền khuyết thấp nhất (`1.0195`); **Binary Encoding** giảm 62% số chiều so với One-Hot (`31` vs `81`, hạ Max VIF từ `105.85`); **Random Under-sampling** đạt F1 lớp `>50K` cao nhất (`0.6766`) và AUC-ROC `0.9109` trên tập Test gốc, vượt SMOTE và ADASYN.
+  - Toàn bộ 6/6 thuộc tính số đều phi chuẩn; `education` $\leftrightarrow$ `education.num` dư thừa 1–1 tuyệt đối; Little's MCAR test bác bỏ hoàn toàn MCAR ($d^2 = 1180.50, \text{df}=24, p = 3.51 \times 10^{-234}$).
+  - **MICE** đạt RMSE điền khuyết thấp nhất (`1.0195`); **Binary Encoding** giảm 62% số chiều so với One-Hot (`31` vs `81`, hạ Max VIF từ `105.85`); **Random Under-sampling** đạt F1 lớp `>50K` cao nhất trên cả Logistic Regression (`0.6651`) và Random Forest (`0.6766`, AUC-ROC `0.9109`), vượt SMOTE và ADASYN.
 - **Dữ liệu văn bản (IMDB Movie Reviews):**
-  - Văn bản tuân thủ chặt định luật Zipf ($R^2 = 0.9752, \alpha = 1.6001$); làm sạch 5 bước cắt giảm **70.07%** từ vựng nhiễu (bao gồm thẻ HTML `br`); **Subword BPE** giảm 84.4% từ vựng so với Word-level và đưa OOV về đúng `0.00%`.
-  - Lọc stop words **giữ lại từ phủ định** cho Naive Bayes F1 cao nhất (`0.8594`); **`all-MiniLM-L6-v2`** đạt **K-Means Silhouette gấp 10 lần TF-IDF** (`0.0707` vs `0.0071`), trong khi **TF-IDF (1–2 gram) + Linear SVM** đạt F1 phân loại cao hơn (`0.8465` vs `0.7993`) do đọc trọn review dài vượt ngưỡng 256 tokens.
+  - Văn bản tuân thủ chặt định luật Zipf ($R^2 = 0.9752, \alpha = 1.6001$); làm sạch 5 bước cắt giảm **69.68%** từ vựng nhiễu (bao gồm thẻ HTML `br`, giữ nguyên viết tắt `don't`/`wasn't`); **Subword BPE** giảm 83.9% từ vựng so với Word-level và đưa OOV về đúng `0.00%`.
+  - Lọc stop words **giữ lại từ phủ định** cho Naive Bayes F1 cao nhất (`0.8588`); **`all-MiniLM-L6-v2`** đạt **K-Means Silhouette gấp 9 lần TF-IDF** (`0.0637` vs `0.0071`), trong khi **TF-IDF (1–2 gram) + Linear SVM** đạt F1 phân loại cao hơn (`0.8465` vs `0.8152`) do đọc trọn review dài vượt ngưỡng 256 tokens.
 
 ---
 

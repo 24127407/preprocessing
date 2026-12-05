@@ -14,7 +14,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 | **Phân phối 6 biến số** | D'Agostino–Pearson ($n = 32{,}561$) | **0/6 chuẩn** ($p \ll 0.05$); `capital.gain` Skew = `11.95`, Kurt = `154.78` | Tránh giả định chuẩn; ưu tiên Quantile/Z-score có kiểm định |
 | **Tương quan đa biến** | Pearson & Spearman | **0 cặp số** có $\|r\| > 0.9$ ($\max\|r\| = 0.148$, $\max\|\rho\| = 0.167$) | Không có đa cộng tuyến tuyến tính giữa 6 biến số |
 | **Dư thừa cấu trúc** | Ánh xạ chéo phân loại–số | `education` $\leftrightarrow$ `education.num` **tương ứng 1–1 tuyệt đối** | Loại bỏ `education` tránh $\text{VIF} = \infty$ khi mã hóa |
-| **Cơ chế khuyết thiếu** | Little's MCAR Test ($J = 5$) | $d^2 = 1194.03$, $\text{df} = 29$, $p = 6.93 \times 10^{-233}$ | **Bác bỏ MCAR**; chứng minh **MAR** (`workclass`/`occupation` trùng khớp 100%) + **MNAR** (`native.country`) |
+| **Cơ chế khuyết thiếu** | Little's MCAR Test ($J = 5, p = 6$) | $d^2 = 1180.50$, $\text{df} = 24$, $p = 3.51 \times 10^{-234}$ | **Bác bỏ MCAR**; chứng minh **MAR** (`workclass`/`occupation` trùng khớp 100%) + **MNAR** (`native.country`) |
 | **Mất cân bằng lớp** | Tỷ lệ nhãn `income` | `<=50K`: `75.92%` vs `>50K`: `24.08%` (`3.15 : 1`) | Đánh giá bằng F1-macro, Precision/Recall lớp thiểu số & AUC-ROC |
 
 ### 1.2. Đối chiếu định lượng 6 khối kỹ thuật tiền xử lý (Chương 2)
@@ -60,17 +60,21 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 *\*Trong Binary Encoding, 2 cột bit của biến nhị phân 2 mức (`sex`) tạo đa cộng tuyến hoàn hảo và dễ dàng loại bỏ; đối với biến high-cardinality `native.country` (41 quốc gia), Binary Encoding nén hiệu quả từ 40 cột One-Hot xuống chỉ còn 6 bit.*
 
 #### (4) Lựa chọn & Giảm chiều 3 tầng + `[Nâng cao]` Mất cân bằng lớp
-- **Lựa chọn & Giảm chiều:** ANOVA F-test chứng minh `fnlwgt` hoàn toàn không có ý nghĩa thống kê ($F = 1.19, p = 0.276 > 0.05$). Cả Filter (MI), Embedded (RF, GB) và Wrapper (RFE-CV, $k^* = 14$, 5-Fold CV F1 = `0.6520`) đều đồng thuận nhóm đặc trưng chủ chốt là `relationship`, `marital.status`, `education.num`, `capital.gain`, `age` và `occupation`. Về giảm chiều, **PCA** cần **11 PC** để giữ $\ge 90\%$ phương sai (`12 PC` cho $\ge 95\%$); **t-SNE** và **UMAP** bóc tách cụm phi tuyến rõ hơn hẳn PCA 2D (`31.12%` phương sai).
+- **Lựa chọn & Giảm chiều:** ANOVA F-test chứng minh `fnlwgt` hoàn toàn không có ý nghĩa thống kê ($F = 1.19, p = 0.276 > 0.05$). Chi-square contingency test khẳng định `relationship` ($\chi^2 = 5422.08$, Cramér's $V = 0.4564$) và `marital.status` ($\chi^2 = 5249.45$, $V = 0.4491$) là biến phân loại mạnh nhất. Khi đặt `SmoothedTargetEncoder` bên trong `Pipeline` từng fold CV chống *nested leakage*, **RFE-CV** chọn tối ưu **$k^* = 12$ đặc trưng** (**5-Fold CV F1 = `0.6539`**). Về giảm chiều, **PCA** cần **11 PC** để giữ $\ge 90\%$ phương sai (`12 PC` cho $\ge 95\%$); **t-SNE** và **UMAP** bóc tách cụm phi tuyến rõ hơn hẳn PCA 2D (`31.12%` phương sai).
 - **`[Nâng cao]` Imbalanced Learning (đánh giá trên Tập Test gốc 6.508 mẫu chưa tái cân bằng):**
 
-| Chiến lược Resampling (chỉ trên Train) | Cỡ Train | Precision (`>50K`) | Recall (`>50K`) | F1-macro | F1 (`>50K`) | AUC-ROC |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline (No Resampling)** | 26.029 | **0.7837** | 0.5823 | **0.7900** | 0.6681 | **0.9126** |
-| **Random Under-sampling (RUS)** | **12.542** | 0.5605 | 0.8533 | 0.7677 | **0.6766** | 0.9109 |
-| SMOTE | 39.516 | 0.4956 | 0.8999 | 0.7270 | 0.6392 | 0.8907 |
-| ADASYN | 39.116 | 0.4731 | **0.9101** | 0.7087 | 0.6226 | 0.8707 |
+| Mô hình | Chiến lược Resampling (chỉ trên Train) | Cỡ Train | Precision (`>50K`) | Recall (`>50K`) | F1-macro | F1 (`>50K`) | AUC-ROC |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Logistic Regression** | Baseline (No Resampling) | 26.029 | **0.7250** | 0.5816 | **0.7736** | 0.6454 | 0.8967 |
+| | **Random Under-sampling (RUS)** | **12.542** | 0.5606 | 0.8176 | 0.7621 | **0.6651** | **0.8972** |
+| | SMOTE | 39.516 | 0.5598 | 0.8087 | 0.7602 | 0.6616 | 0.8965 |
+| | ADASYN | 39.116 | 0.5215 | **0.8737** | 0.7441 | 0.6532 | 0.8949 |
+| **Random Forest** | **Baseline (No Resampling)** | 26.029 | **0.7837** | 0.5823 | **0.7900** | 0.6681 | **0.9126** |
+| | **Random Under-sampling (RUS)** | **12.542** | 0.5605 | 0.8533 | 0.7677 | **0.6766** | 0.9109 |
+| | SMOTE | 39.516 | 0.4956 | 0.8999 | 0.7270 | 0.6392 | 0.8907 |
+| | ADASYN | 39.116 | 0.4731 | **0.9101** | 0.7087 | 0.6226 | 0.8707 |
 
-> **Phân tích phê bình sâu sắc:** Trái với định kiến phổ biến rằng SMOTE/ADASYN luôn tốt hơn Under-sampling, trên Adult Census **Random Under-sampling (RUS) vượt SMOTE và ADASYN trên cả 3 chỉ số F1-macro (`0.7677`), F1 lớp `>50K` (`0.6766` – cao nhất toàn bảng) và AUC-ROC (`0.9109`)** với thời gian huấn luyện giảm 3 lần. Nguyên nhân là tỷ lệ mất cân bằng ở đây chỉ ở mức trung bình (`3.15:1`) và số lượng mẫu lớp thiểu số thật đã rất lớn (>6.200 dòng); việc nội suy tuyến tính của SMOTE/ADASYN trên các đặc trưng đã Target-Encode và biến zero-inflated (`capital.gain`) sinh ra các mẫu tổng hợp phi thực tế ở vùng biên chồng lấp, làm suy giảm Precision nặng hơn RUS.
+> **Phân tích phê bình sâu sắc:** Trái với định kiến phổ biến rằng SMOTE/ADASYN luôn tốt hơn Under-sampling, trên **cả Logistic Regression lẫn Random Forest**, **Random Under-sampling (RUS)** đều đạt **F1 lớp `>50K` cao nhất (`0.6651` trên LR và `0.6766` trên RF)** và **AUC-ROC vượt trội SMOTE/ADASYN (`0.8972` trên LR và `0.9109` trên RF)** với thời gian huấn luyện giảm 3 lần. Nguyên nhân là tỷ lệ mất cân bằng ở đây chỉ ở mức trung bình (`3.15:1`) và số lượng mẫu lớp thiểu số thật đã rất lớn (>6.200 dòng); việc nội suy tuyến tính của SMOTE/ADASYN trên các đặc trưng đã Target-Encode và biến zero-inflated (`capital.gain`) sinh ra các mẫu tổng hợp phi thực tế ở vùng biên chồng lấp, làm suy giảm Precision nặng hơn RUS.
 
 ---
 
@@ -79,39 +83,39 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 ### 2.1. Chẩn đoán Text EDA, Zipf & Làm sạch 5 bước (Chương 3)
 - **Độ dài văn bản (Mann–Whitney U):** Không có khác biệt ý nghĩa thống kê giữa `Negative` và `Positive` ở $\alpha = 0.05$ (số từ: $p = 0.0712$; số ký tự: $p = 0.2646$) $\rightarrow$ độ dài không phải đặc trưng phân loại cảm xúc.
 - **Định luật Zipf & TTR:** Toàn bộ `68.388` từ tuân thủ chặt đường tuyến tính log-log với **$R^2 = 0.9752$** và $\alpha = 1.6001$; `Positive` có từ vựng phong phú hơn nhẹ (`51.457` vs `48.806` types).
-- **Pipeline làm sạch 5 bước:** Xóa thẻ HTML (`br` từng đứng hạng 6 và hạng 8 trong dữ liệu thô!), URL, ký tự đặc biệt và chuẩn hóa khoảng trắng giúp cắt giảm **70.07% kích thước từ vựng nhiễu** (`244.628` $\rightarrow$ `73.219` từ).
+- **Pipeline làm sạch 5 bước:** Xóa thẻ HTML (`br` từng đứng hạng 6 và hạng 8 trong dữ liệu thô!), URL, ký tự đặc biệt và chuẩn hóa khoảng trắng (giữ dấu nháy đơn nội từ `don't`, `wasn't`) giúp cắt giảm **69.68% kích thước từ vựng nhiễu** (`244.628` $\rightarrow$ `74.171` từ).
 
 ### 2.2. Đối chiếu Tokenization, Stop words & Chuẩn hóa gốc từ
 
 | Kỹ thuật | Biến thể | Vocab Size | Chỉ số cốt lõi | Hiệu năng / Nhận xét |
 | :--- | :--- | :---: | :---: | :--- |
-| **Tokenization** | Word-level (NLTK) | 64.073 | OOV = `0.88%` | Chuỗi gọn (`236.3` tokens) nhưng vẫn còn OOV |
+| **Tokenization** | Word-level (NLTK) | 62.247 | OOV = `0.84%` | Chuỗi gọn (`235.8` tokens) nhưng vẫn còn OOV |
 | | Sentence-level (NLTK) | 191.166 | OOV = `96.46%` | Không tái sử dụng được làm đơn vị từ vựng |
-| | Character-level | 28 | OOV = `0.00%` | Chuỗi phình gấp 5.3× (`1.260.2` tokens) |
-| | **Subword BPE (HF, $V=10\text{k}$)** | **10.000** | **OOV = `0.00%`** | Giảm 84.4% vocab so với Word, chuỗi chỉ tăng 10.3% (`260.6`) |
-| **Stop words** | Giữ nguyên | 66.119 | Mean MI = `0.000798` | NB F1 = `0.8490` (Acc `0.8510`) |
-| | NLTK mặc định | 65.967 | Mean MI = `0.000726` | NB F1 = `0.8565` — **phá vỡ câu phủ định** (`not good` $\rightarrow$ `good`) |
-| | **Tùy chỉnh (Giữ phủ định)** | 65.989 | Mean MI = `0.000740` | **NB F1 = `0.8594` (Acc `0.8600`) — cao nhất!** |
-| **Stem / Lemma** | Không chuẩn hóa (Base) | 65.989 | Collision = `0.00%` | **LR 5-Fold CV F1 = `0.8824 ± 0.0025`** |
-| | **WordNet Lemmatizer** | 59.458 | **Collision = `9.90%`** | **LR 5-Fold CV F1 = `0.8795 ± 0.0028`** (ít mất ngữ nghĩa nhất) |
-| | Snowball Stemmer | 41.752 | Collision = `36.73%` | LR 5-Fold CV F1 = `0.8764 ± 0.0041` (*over-stemming*) |
-| | Porter Stemmer | 46.243 | Collision = `29.92%` | LR 5-Fold CV F1 = `0.8750 ± 0.0038` (*over-stemming*) |
+| | Character-level | 28 | OOV = `0.00%` | Chuỗi phình gấp 5.3× (`1.259.4` tokens) |
+| | **Subword BPE (HF, $V=10\text{k}$)** | **10.000** | **OOV = `0.00%`** | Giảm 83.9% vocab so với Word, chuỗi chỉ tăng 12.1% (`264.3`) |
+| **Stop words** | Giữ nguyên | 67.118 | Mean MI = `0.000798` | NB F1 = `0.8490` (Acc `0.8510`) |
+| | NLTK mặc định | 66.926 | Mean MI = `0.000729` | NB F1 = `0.8571` — **phá vỡ câu phủ định** (`not good` $\rightarrow$ `good`) |
+| | **Tùy chỉnh (Giữ phủ định)** | 66.961 | Mean MI = `0.000742` | **NB F1 = `0.8588` (Acc `0.8598`) — cao nhất!** |
+| **Stem / Lemma** | Không chuẩn hóa (Base) | 66.961 | Collision = `0.00%` | **LR 5-Fold CV F1 = `0.8817 ± 0.0031`** |
+| | **WordNet Lemmatizer** | 60.413 | **Collision = `9.78%`** | **LR 5-Fold CV F1 = `0.8801 ± 0.0026`** (mặc định `pos='n'`, ít mất nghĩa) |
+| | Snowball Stemmer | 41.893 | Collision = `37.44%` | LR 5-Fold CV F1 = `0.8758 ± 0.0040` (*over-stemming*) |
+| | Porter Stemmer | 47.252 | Collision = `29.43%` | LR 5-Fold CV F1 = `0.8749 ± 0.0034` (*over-stemming*) |
 
 ### 2.3. Đối chiếu Không gian Biểu diễn & `[Nâng cao]` Sentence Transformer (`all-MiniLM-L6-v2`)
 
 | Giai đoạn đánh giá | Biểu diễn văn bản | Số chiều | Sparsity (%) | Silhouette Score | Cosine Gap / Linear SVM F1 |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Truyền thống** *(Test 1.600 mẫu)* | BoW (1-gram) | 20.000 | 99.523% | 0.0063 *(True)* | Cosine Gap = `+0.0056` |
-| | TF-IDF (1-gram) | 20.000 | 99.523% | 0.0027 *(True)* | Cosine Gap = `+0.0028` |
-| | TF-IDF (1–2 gram) | 25.000 | 99.548% | 0.0022 *(True)* | Cosine Gap = `+0.0023` |
-| | TF-IDF (1–3 gram) | 25.000 | 99.547% | 0.0022 *(True)* | Cosine Gap = `+0.0023` |
-| | **Word2Vec (100d, Train)** | **100** | **0.000%** | **0.0748** *(True)* | **Cosine Gap = `+0.0303`** |
+| **Truyền thống** *(Test 1.600 mẫu)* | BoW (1-gram) | 20.000 | 99.521% | 0.0063 *(True)* | Cosine Gap = `+0.0056` |
+| | TF-IDF (1-gram) | 20.000 | 99.521% | 0.0027 *(True)* | Cosine Gap = `+0.0028` |
+| | TF-IDF (1–2 gram) | 25.000 | 99.546% | 0.0022 *(True)* | Cosine Gap = `+0.0023` |
+| | TF-IDF (1–3 gram) | 25.000 | 99.545% | 0.0022 *(True)* | Cosine Gap = `+0.0023` |
+| | **Word2Vec (100d, Train)** | **100** | **0.000%** | **0.0749** *(True)* | **Cosine Gap = `+0.0299`** |
 | **`[Nâng cao]`** *(2.400 Tr / 600 Te)* | **TF-IDF (1–2 gram)** | 20.000 | 98.963% | `0.0071` *(K-Means)* / `0.0027` *(True)* | **Linear SVM F1 = `0.8465`** (Acc `0.8417`) |
-| | **Sentence Transformer (`all-MiniLM-L6-v2`)** | **384** | **0.000%** | **`0.0707`** *(K-Means, **10×**)* / **`0.0192`** *(True, **7×**)* | Linear SVM F1 = `0.7993` (Acc `0.7967`) |
+| | **Sentence Transformer (`all-MiniLM-L6-v2`)** | **384** | **0.000%** | **`0.0637`** *(K-Means, **9×**)* / **`0.0190`** *(True, **7×**)* | Linear SVM F1 = `0.8152` (Acc `0.8133`) |
 
 > **Phân tích phê bình sâu sắc (TF-IDF vs `all-MiniLM-L6-v2`):**
-> - **Phân cụm không giám sát (Clustering):** `all-MiniLM-L6-v2` vượt trội **10 lần về K-Means Silhouette (`0.0707` vs `0.0071`)** và **7 lần về True-Label Silhouette (`0.0192` vs `0.0027`)** vì ánh xạ các câu đồng nghĩa vào cùng lân cận trong không gian dày đặc 384 chiều, thay vì trực giao hóa mọi từ khác mặt chữ như TF-IDF.
-> - **Phân loại có giám sát (Linear SVM) trên văn bản dài:** TF-IDF (1–2 gram) lại nhỉnh hơn (`0.8465` vs `0.7993`) do hai nguyên nhân kỹ thuật rõ ràng: (1) `all-MiniLM-L6-v2` bị giới hạn ngữ cảnh **`max_seq_length = 256 tokens`**, cắt mất đoạn kết luận của các review IMDB dài (>256 từ); và (2) mô hình MiniLM được huấn luyện tối ưu độ tương đồng *chủ đề ngữ nghĩa* (nên 2 review cùng chủ đề phim kinh dị nhưng trái chiều cảm xúc vẫn có thể ở gần nhau), trong khi Linear SVM trên 20.000 n-gram TF-IDF đọc trọn 100% văn bản và gán trọng số trực tiếp vào từ/cụm phân cực cảm xúc.
+> - **Phân cụm không giám sát (Clustering):** `all-MiniLM-L6-v2` vượt trội **9 lần về K-Means Silhouette (`0.0637` vs `0.0071`)** và **7 lần về True-Label Silhouette (`0.0190` vs `0.0027`)** vì ánh xạ các câu đồng nghĩa vào cùng lân cận trong không gian dày đặc 384 chiều, thay vì trực giao hóa mọi từ khác mặt chữ như TF-IDF.
+> - **Phân loại có giám sát (Linear SVM) trên văn bản dài:** Khi giữ đúng các từ phủ định viết tắt (`don't`, `wasn't`), `all-MiniLM-L6-v2` đạt `F1 = 0.8152`, nhưng TF-IDF (1–2 gram) vẫn nhỉnh hơn (`0.8465`) do hai nguyên nhân kỹ thuật rõ ràng: (1) `all-MiniLM-L6-v2` bị giới hạn ngữ cảnh **`max_seq_length = 256 tokens`**, cắt mất đoạn kết luận của các review IMDB dài (>256 từ); và (2) mô hình MiniLM được huấn luyện tối ưu độ tương đồng *chủ đề ngữ nghĩa* (nên 2 review cùng chủ đề phim kinh dị nhưng trái chiều cảm xúc vẫn có thể ở gần nhau), trong khi Linear SVM trên 20.000 n-gram TF-IDF đọc trọn 100% văn bản và gán trọng số trực tiếp vào từ/cụm phân cực cảm xúc.
 
 ---
 
@@ -119,7 +123,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 
 ### 3.1. Bốn đánh đổi cốt lõi rút ra từ đồ án
 1. **Độ chính xác dự báo vs Khả năng diễn giải & Chi phí tính toán:** Trong dữ liệu bảng, MICE đạt RMSE điền khuyết tốt nhất nhưng nặng hơn Mean/Median; Target Encoding (13 chiều) và Binary Encoding (31 chiều) giảm mạnh số chiều so với One-Hot (81 chiều) nhưng đòi hỏi thiết kế Out-of-Fold CV chặt chẽ. Trong văn bản, TF-IDF chạy tính bằng giây trên CPU và đọc trọn văn bản dài, trong khi Sentence Transformer tốn tài nguyên hơn gấp hàng chục lần nhưng vượt trội về phân cụm ngữ nghĩa.
-2. **Bảo toàn thông tin vs Loại nhiễu:** Xóa ngoại lai theo IQR làm mất 41.66% dữ liệu và đánh mất lớp `>50K`; xóa stop words mặc định làm mất từ phủ định; Stemming mạnh (Snowball, collision 36.73%) làm mất sắc thái từ. Mọi bước "làm sạch" đều phải được **kiểm chứng định lượng** trên tập kiểm định thay vì áp dụng theo thói quen.
+2. **Bảo toàn thông tin vs Loại nhiễu:** Xóa ngoại lai theo IQR làm mất 41.66% dữ liệu và đánh mất lớp `>50K`; xóa stop words mặc định làm mất từ phủ định; Stemming mạnh (Snowball, collision 37.44%) làm mất sắc thái từ. Mọi bước "làm sạch" đều phải được **kiểm chứng định lượng** trên tập kiểm định thay vì áp dụng theo thói quen.
 3. **Precision vs Recall trong dữ liệu mất cân bằng:** Resampling (SMOTE, ADASYN, RUS) luôn dịch chuyển ranh giới quyết định theo hướng tăng Recall và giảm Precision. Việc lựa chọn phụ thuộc trực tiếp vào chi phí sai số nghiệp vụ (False Negative vs False Positive), và không phải lúc nào oversampling tổng hợp cũng thắng under-sampling hay hiệu chỉnh ngưỡng (*threshold tuning*).
 4. **Tính thưa (Sparsity) vs Độ dài ngữ cảnh:** Không gian thưa (BoW/TF-IDF, sparsity > 99.5%) không bị giới hạn chiều dài tài liệu nhưng mù ngữ nghĩa đồng nghĩa; không gian dày đặc (MiniLM, sparsity 0%) hiểu ngữ nghĩa sâu nhưng chịu trần độ dài token (trừ khi áp dụng *chunking + pooling*).
 
