@@ -30,7 +30,7 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 | 6 | k-NN ($k = 5$) | 1.0912 | Phương sai nội suy tăng khi $k$ giảm |
 | 7 | k-NN ($k = 3$) | 1.1595 | Kém nhất do phương sai cao trong không gian 6 chiều có ngoại lai cực trị |
 
-> **Phân tích phê bình:** Một phát hiện thú vị là **k-NN ($k=3, 5$) có RMSE kém hơn cả Mean đơn giản**. Nguyên nhân đến từ Chương 1: 6 biến số có tương quan cặp rất yếu ($\max |r| = 0.148$) kèm ngoại lai cực đại ở `capital.gain`, khiến khoảng cách Euclidean giữa các điểm kém tin cậy khi chỉ lấy 3–5 láng giềng. Trong pipeline thực tế, vì 3 cột khuyết tự nhiên (`workclass`, `occupation`, `native.country`) đều là biến phân loại theo cơ chế **MAR**, ta kết hợp **Mode Imputation** (fit trên Train) cùng biến cờ nhị phân **`is_workclass_missing`** để không đánh mất tín hiệu dự báo từ chính việc khuyết dữ liệu.
+> **Phân tích phê bình:**  **k-NN ($k=3, 5$) có RMSE kém hơn cả Mean đơn giản**. Nguyên nhân đến từ Chương 1: 6 biến số có tương quan cặp rất yếu ($\max |r| = 0.148$) kèm ngoại lai cực đại ở `capital.gain`, khiến khoảng cách Euclidean giữa các điểm kém tin cậy khi chỉ lấy 3–5 láng giềng. Trong pipeline thực tế, vì 3 cột khuyết tự nhiên (`workclass`, `occupation`, `native.country`) đều là biến phân loại theo cơ chế **MAR**, ta kết hợp **Mode Imputation** (fit trên Train) cùng biến cờ nhị phân **`is_workclass_missing`** để không đánh mất tín hiệu dự báo từ chính việc khuyết dữ liệu.
 
 #### (2) Phát hiện ngoại lai (4 nhóm phương pháp + Jaccard + KS Test)
 | Phương pháp | Tỷ lệ ngoại lai (%) | Tỷ lệ `>50K` trong ngoại lai (%) | Số biến dịch chuyển trên KS ($p < 0.05$) |
@@ -57,11 +57,9 @@ Toàn bộ các quyết định thiết kế pipeline ở Chương 2 đều xu�
 | Frequency Encoding | **13** | 1.27 | 1.13 | 2.25 | **0 / 0** |
 | Ordinal Encoding | **13** | 1.14 | 1.04 | 1.67 | **0 / 0** |
 
-*\*Trong Binary Encoding, 2 cột bit của biến nhị phân 2 mức (`sex`) tạo đa cộng tuyến hoàn hảo và dễ dàng loại bỏ; đối với biến high-cardinality `native.country` (41 quốc gia), Binary Encoding nén hiệu quả từ 40 cột One-Hot xuống chỉ còn 6 bit.*
-
-#### (4) Lựa chọn & Giảm chiều 3 tầng + `[Nâng cao]` Mất cân bằng lớp
+#### (4) Lựa chọn & Giảm chiều 3 tầng + Mất cân bằng lớp
 - **Lựa chọn & Giảm chiều:** ANOVA F-test chứng minh `fnlwgt` hoàn toàn không có ý nghĩa thống kê ($F = 1.19, p = 0.276 > 0.05$). Chi-square contingency test khẳng định `relationship` ($\chi^2 = 5422.08$, Cramér's $V = 0.4564$) và `marital.status` ($\chi^2 = 5249.45$, $V = 0.4491$) là biến phân loại mạnh nhất. Khi đặt `SmoothedTargetEncoder` bên trong `Pipeline` từng fold CV chống *nested leakage*, **RFE-CV** chọn tối ưu **$k^* = 12$ đặc trưng** (**5-Fold CV F1 = `0.6539`**). Về giảm chiều, **PCA** cần **11 PC** để giữ $\ge 90\%$ phương sai (`12 PC` cho $\ge 95\%$); **t-SNE** và **UMAP** bóc tách cụm phi tuyến rõ hơn hẳn PCA 2D (`31.12%` phương sai).
-- **`[Nâng cao]` Imbalanced Learning (đánh giá trên Tập Test gốc 6.508 mẫu chưa tái cân bằng):**
+- **Imbalanced Learning (đánh giá trên Tập Test gốc 6.508 mẫu chưa tái cân bằng):**
 
 | Mô hình | Chiến lược Resampling (chỉ trên Train) | Cỡ Train | Precision (`>50K`) | Recall (`>50K`) | F1-macro | F1 (`>50K`) | AUC-ROC |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

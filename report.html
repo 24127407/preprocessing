@@ -348,7 +348,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dien-khuyet-co-kiem-soat-10-mcar-nhan-tao">(1) Điền khuyết có kiểm soát (+10% MCAR nhân tạo)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phat-hien-ngoai-lai-4-nhom-phuong-phap-jaccard-ks-test">(2) Phát hiện ngoại lai (4 nhóm phương pháp + Jaccard + KS Test)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-hoa-levene-s-test-ma-hoa-bien-phan-loai-vif">(3) Chuẩn hóa (Levene’s Test) &amp; Mã hóa biến phân loại (VIF)</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop">(4) Lựa chọn &amp; Giảm chiều 3 tầng + <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Mất cân bằng lớp</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lua-chon-giam-chieu-3-tang-mat-can-bang-lop">(4) Lựa chọn &amp; Giảm chiều 3 tầng + Mất cân bằng lớp</a></li>
 </ul>
 </li>
 </ul>
@@ -475,7 +475,7 @@ document.write(`
 </table>
 </div>
 <blockquote>
-<div><p><strong>Phân tích phê bình:</strong> Một phát hiện thú vị là <strong>k-NN (<span class="math notranslate nohighlight">\(k=3, 5\)</span>) có RMSE kém hơn cả Mean đơn giản</strong>. Nguyên nhân đến từ Chương 1: 6 biến số có tương quan cặp rất yếu (<span class="math notranslate nohighlight">\(\max |r| = 0.148\)</span>) kèm ngoại lai cực đại ở <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>, khiến khoảng cách Euclidean giữa các điểm kém tin cậy khi chỉ lấy 3–5 láng giềng. Trong pipeline thực tế, vì 3 cột khuyết tự nhiên (<code class="docutils literal notranslate"><span class="pre">workclass</span></code>, <code class="docutils literal notranslate"><span class="pre">occupation</span></code>, <code class="docutils literal notranslate"><span class="pre">native.country</span></code>) đều là biến phân loại theo cơ chế <strong>MAR</strong>, ta kết hợp <strong>Mode Imputation</strong> (fit trên Train) cùng biến cờ nhị phân <strong><code class="docutils literal notranslate"><span class="pre">is_workclass_missing</span></code></strong> để không đánh mất tín hiệu dự báo từ chính việc khuyết dữ liệu.</p>
+<div><p><strong>Phân tích phê bình:</strong>  <strong>k-NN (<span class="math notranslate nohighlight">\(k=3, 5\)</span>) có RMSE kém hơn cả Mean đơn giản</strong>. Nguyên nhân đến từ Chương 1: 6 biến số có tương quan cặp rất yếu (<span class="math notranslate nohighlight">\(\max |r| = 0.148\)</span>) kèm ngoại lai cực đại ở <code class="docutils literal notranslate"><span class="pre">capital.gain</span></code>, khiến khoảng cách Euclidean giữa các điểm kém tin cậy khi chỉ lấy 3–5 láng giềng. Trong pipeline thực tế, vì 3 cột khuyết tự nhiên (<code class="docutils literal notranslate"><span class="pre">workclass</span></code>, <code class="docutils literal notranslate"><span class="pre">occupation</span></code>, <code class="docutils literal notranslate"><span class="pre">native.country</span></code>) đều là biến phân loại theo cơ chế <strong>MAR</strong>, ta kết hợp <strong>Mode Imputation</strong> (fit trên Train) cùng biến cờ nhị phân <strong><code class="docutils literal notranslate"><span class="pre">is_workclass_missing</span></code></strong> để không đánh mất tín hiệu dự báo từ chính việc khuyết dữ liệu.</p>
 </div></blockquote>
 </section>
 <section id="phat-hien-ngoai-lai-4-nhom-phuong-phap-jaccard-ks-test">
@@ -580,13 +580,12 @@ document.write(`
 </tbody>
 </table>
 </div>
-<p><em>*Trong Binary Encoding, 2 cột bit của biến nhị phân 2 mức (<code class="docutils literal notranslate"><span class="pre">sex</span></code>) tạo đa cộng tuyến hoàn hảo và dễ dàng loại bỏ; đối với biến high-cardinality <code class="docutils literal notranslate"><span class="pre">native.country</span></code> (41 quốc gia), Binary Encoding nén hiệu quả từ 40 cột One-Hot xuống chỉ còn 6 bit.</em></p>
 </section>
-<section id="lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop">
-<h4>(4) Lựa chọn &amp; Giảm chiều 3 tầng + <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Mất cân bằng lớp<a class="headerlink" href="#lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop" title="Link to this heading">#</a></h4>
+<section id="lua-chon-giam-chieu-3-tang-mat-can-bang-lop">
+<h4>(4) Lựa chọn &amp; Giảm chiều 3 tầng + Mất cân bằng lớp<a class="headerlink" href="#lua-chon-giam-chieu-3-tang-mat-can-bang-lop" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p><strong>Lựa chọn &amp; Giảm chiều:</strong> ANOVA F-test chứng minh <code class="docutils literal notranslate"><span class="pre">fnlwgt</span></code> hoàn toàn không có ý nghĩa thống kê (<span class="math notranslate nohighlight">\(F = 1.19, p = 0.276 &gt; 0.05\)</span>). Chi-square contingency test khẳng định <code class="docutils literal notranslate"><span class="pre">relationship</span></code> (<span class="math notranslate nohighlight">\(\chi^2 = 5422.08\)</span>, Cramér’s <span class="math notranslate nohighlight">\(V = 0.4564\)</span>) và <code class="docutils literal notranslate"><span class="pre">marital.status</span></code> (<span class="math notranslate nohighlight">\(\chi^2 = 5249.45\)</span>, <span class="math notranslate nohighlight">\(V = 0.4491\)</span>) là biến phân loại mạnh nhất. Khi đặt <code class="docutils literal notranslate"><span class="pre">SmoothedTargetEncoder</span></code> bên trong <code class="docutils literal notranslate"><span class="pre">Pipeline</span></code> từng fold CV chống <em>nested leakage</em>, <strong>RFE-CV</strong> chọn tối ưu <strong><span class="math notranslate nohighlight">\(k^* = 12\)</span> đặc trưng</strong> (<strong>5-Fold CV F1 = <code class="docutils literal notranslate"><span class="pre">0.6539</span></code></strong>). Về giảm chiều, <strong>PCA</strong> cần <strong>11 PC</strong> để giữ <span class="math notranslate nohighlight">\(\ge 90\%\)</span> phương sai (<code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">PC</span></code> cho <span class="math notranslate nohighlight">\(\ge 95\%\)</span>); <strong>t-SNE</strong> và <strong>UMAP</strong> bóc tách cụm phi tuyến rõ hơn hẳn PCA 2D (<code class="docutils literal notranslate"><span class="pre">31.12%</span></code> phương sai).</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Imbalanced Learning (đánh giá trên Tập Test gốc 6.508 mẫu chưa tái cân bằng):</strong></p></li>
+<li><p><strong>Imbalanced Learning (đánh giá trên Tập Test gốc 6.508 mẫu chưa tái cân bằng):</strong></p></li>
 </ul>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -940,7 +939,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#dien-khuyet-co-kiem-soat-10-mcar-nhan-tao">(1) Điền khuyết có kiểm soát (+10% MCAR nhân tạo)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#phat-hien-ngoai-lai-4-nhom-phuong-phap-jaccard-ks-test">(2) Phát hiện ngoại lai (4 nhóm phương pháp + Jaccard + KS Test)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#chuan-hoa-levene-s-test-ma-hoa-bien-phan-loai-vif">(3) Chuẩn hóa (Levene’s Test) &amp; Mã hóa biến phân loại (VIF)</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lua-chon-giam-chieu-3-tang-nang-cao-mat-can-bang-lop">(4) Lựa chọn &amp; Giảm chiều 3 tầng + <code class="docutils literal notranslate"><span class="pre">[Nâng</span> <span class="pre">cao]</span></code> Mất cân bằng lớp</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lua-chon-giam-chieu-3-tang-mat-can-bang-lop">(4) Lựa chọn &amp; Giảm chiều 3 tầng + Mất cân bằng lớp</a></li>
 </ul>
 </li>
 </ul>
