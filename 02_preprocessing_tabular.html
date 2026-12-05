@@ -390,7 +390,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="chuong-2-pipeline-tien-xu-ly-du-lieu-bang-xu-ly-mat-can-bang">
 <h1>Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng &amp; Xử lý Mất cân bằng<a class="headerlink" href="#chuong-2-pipeline-tien-xu-ly-du-lieu-bang-xu-ly-mat-can-bang" title="Link to this heading">#</a></h1>
-<p>Dựa trên các phát hiện thống kê từ Chương 1 (toàn bộ 6 thuộc tính số đều phi chuẩn, <code class="docutils literal notranslate"><span class="pre">education</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">education.num</span></code> dư thừa 1–1, cơ chế khuyết thiếu không phải MCAR với <span class="math notranslate nohighlight">\(p = 6.93 \times 10^{-233}\)</span>, và mất cân bằng lớp <span class="math notranslate nohighlight">\(3.15:1\)</span>), Chương 2 triển khai đầy đủ pipeline tiền xử lý định lượng kèm kiểm định thống kê trên tập <strong>Adult Census Income</strong>:</p>
+<p>Dựa trên các phát hiện thống kê từ Chương 1 (toàn bộ 6 thuộc tính số đều phi chuẩn, <code class="docutils literal notranslate"><span class="pre">education</span></code> <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">education.num</span></code> dư thừa 1–1, cơ chế khuyết thiếu không phải MCAR với <span class="math notranslate nohighlight">\(p = 3.51 \times 10^{-234}\)</span>, và mất cân bằng lớp <span class="math notranslate nohighlight">\(3.15:1\)</span>), Chương 2 triển khai đầy đủ pipeline tiền xử lý định lượng kèm kiểm định thống kê trên tập <strong>Adult Census Income</strong>:</p>
 <ol class="arabic simple">
 <li><p><strong>Nguyên tắc chống rò rỉ dữ liệu (Anti-Leakage):</strong> Tách tập <code class="docutils literal notranslate"><span class="pre">Train</span> <span class="pre">/</span> <span class="pre">Test</span></code> phân tầng (<span class="math notranslate nohighlight">\(80\% / 20\%\)</span>) ngay từ đầu; mọi bộ biến đổi có học tham số đều chỉ <code class="docutils literal notranslate"><span class="pre">fit</span></code> trên tập <code class="docutils literal notranslate"><span class="pre">Train</span></code>.</p></li>
 <li><p><strong>Điền khuyết có kiểm soát (5 chiến lược):</strong> Mean, Median, Mode, k-NN (<span class="math notranslate nohighlight">\(k \in \{3, 5, 10\}\)</span>) và MICE — đánh giá bằng RMSE trên 10% giá trị thiếu nhân tạo MCAR.</p></li>
@@ -674,13 +674,13 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
     <tr>
       <th>3</th>
       <td>k-NN (k=10)</td>
-      <td>1.0481</td>
-      <td>13.12</td>
-      <td>114066.15</td>
-      <td>2.55</td>
-      <td>9079.72</td>
-      <td>428.54</td>
-      <td>12.03</td>
+      <td>1.0504</td>
+      <td>13.16</td>
+      <td>115401.75</td>
+      <td>2.57</td>
+      <td>9042.29</td>
+      <td>428.93</td>
+      <td>11.98</td>
     </tr>
     <tr>
       <th>4</th>
@@ -696,28 +696,28 @@ Chiến lược tốt nhất                 : MICE (IterativeImputer) (Standard
     <tr>
       <th>5</th>
       <td>k-NN (k=5)</td>
-      <td>1.0931</td>
-      <td>13.84</td>
-      <td>119731.43</td>
-      <td>2.65</td>
-      <td>9460.87</td>
-      <td>444.80</td>
-      <td>12.45</td>
+      <td>1.0953</td>
+      <td>13.87</td>
+      <td>120598.71</td>
+      <td>2.68</td>
+      <td>9380.41</td>
+      <td>446.42</td>
+      <td>12.48</td>
     </tr>
     <tr>
       <th>6</th>
       <td>k-NN (k=3)</td>
-      <td>1.1595</td>
-      <td>14.62</td>
-      <td>120543.73</td>
+      <td>1.1598</td>
+      <td>14.68</td>
+      <td>120059.13</td>
       <td>3.12</td>
-      <td>9773.73</td>
+      <td>9774.26</td>
       <td>443.24</td>
-      <td>13.96</td>
+      <td>13.98</td>
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/c88ac2811f52472c02d9609c02f1bcb1abfdbd0a81f7ddef00a7170e5a67d8f1.png" src="_images/c88ac2811f52472c02d9609c02f1bcb1abfdbd0a81f7ddef00a7170e5a67d8f1.png" />
+</div></div><img alt="_images/77a80be0162bb8046822991a7757db6c8432d019f9f86454d173aa3264898f98.png" src="_images/77a80be0162bb8046822991a7757db6c8432d019f9f86454d173aa3264898f98.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Kiểm tra số giá trị thiếu còn lại — Train: 0, Test: 0
 </pre></div>
 </div>
